@@ -1,5 +1,6 @@
 import { Users, CalendarDays, Music, Wrench, LayoutDashboard, Settings } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
+import logo1640 from "@/assets/logo-1640.png";
 import {
   Sidebar,
   SidebarContent,
@@ -31,13 +32,13 @@ export function AppSidebar() {
         <div className={`${collapsed ? "px-2 mb-12" : "px-6 mb-16"}`}>
           {!collapsed ? (
             <div>
-              <span className="text-[11px] font-mono text-muted-foreground tracking-[0.3em]">EST. 2025</span>
-              <h1 className="text-4xl font-display font-bold tracking-tighter text-foreground -mt-1">
-                1640
-              </h1>
+              <img src={logo1640} alt="1640" className="h-12 w-auto" />
+              <span className="text-[9px] font-mono text-muted-foreground tracking-[0.3em] mt-1 block">
+                EST. 2025
+              </span>
             </div>
           ) : (
-            <h1 className="text-xl font-display font-bold text-foreground text-center tracking-tighter">16</h1>
+            <img src={logo1640} alt="1640" className="h-6 w-auto mx-auto" />
           )}
         </div>
 
