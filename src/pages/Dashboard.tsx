@@ -62,7 +62,16 @@ function Clock() {
 
 export default function Dashboard() {
   return (
-    <div className="p-4 lg:p-6">
+    <div className="p-4 lg:p-6 relative">
+      {/* Ethereal Shadow Background */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <EtherealShadow
+          color="hsla(233, 87%, 49%, 0.15)"
+          animation={{ scale: 30, speed: 15 }}
+          noise={{ opacity: 0.04, scale: 1 }}
+        />
+      </div>
+      <div className="relative z-10">
       {/* ═══ HEADER ═══ */}
       <div className="flex items-start justify-between mb-6">
         <div>
