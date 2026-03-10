@@ -130,8 +130,8 @@ export default function Dashboard() {
                     <div className="w-8 h-8 border border-foreground/30 overflow-hidden">
                       <img
                         src={
-                          studio.member === "María López" ? member02 :
-                          studio.member === "Carlos Ruiz" ? member01 :
+                          studio.member === "María López" ? memberOnyx :
+                          studio.member === "Carlos Ruiz" ? memberOctavio :
                           member06
                         }
                         alt={studio.member}
