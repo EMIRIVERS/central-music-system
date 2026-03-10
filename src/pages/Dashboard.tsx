@@ -65,10 +65,7 @@ export default function Dashboard() {
       {/* ═══ HEADER ═══ */}
       <div className="flex items-start justify-between mb-6">
         <div>
-          <span className="text-[10px] font-mono text-muted-foreground tracking-[0.3em]">1640</span>
-          <h1 className="text-[clamp(4rem,12vw,9rem)] font-display font-bold tracking-[-0.06em] text-foreground leading-[0.8] -mt-1">
-            1640
-          </h1>
+          <img src={logo1640} alt="1640" className="h-[clamp(4rem,12vw,9rem)] w-auto" />
         </div>
         <div className="text-right">
           <p className="text-[clamp(1.1rem,3vw,2.2rem)] font-display font-bold tracking-tight text-foreground leading-[1.1]">
