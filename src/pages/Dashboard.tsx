@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-
+import logo1640 from "@/assets/logo-1640.png";
 
 // Studio images
 import studioBeige from "@/assets/studio-beige.jpg";
