@@ -9,18 +9,12 @@ import studioRojo from "@/assets/studio-rojo.jpg";
 import studioPodcast from "@/assets/studio-podcast.jpg";
 
 // Member images
+import memberOctavio from "@/assets/member-octavio.jpg";
+import memberOnyx from "@/assets/member-onyx.jpg";
 import member01 from "@/assets/member-01.jpg";
-import member02 from "@/assets/member-02.jpg";
-import member03 from "@/assets/member-03.jpg";
 import member04 from "@/assets/member-04.jpg";
-import member05 from "@/assets/member-05.jpg";
 import member06 from "@/assets/member-06.jpg";
-import member07 from "@/assets/member-07.jpg";
 import member08 from "@/assets/member-08.jpg";
-import member09 from "@/assets/member-09.jpg";
-import member10 from "@/assets/member-10.jpg";
-import member11 from "@/assets/member-11.jpg";
-import member12 from "@/assets/member-12.jpg";
 
 const studios = [
   { id: "01", name: "BEIGE", type: "GRABACIÓN", status: "en_uso" as const, member: "María López", role: "VOCALIST", image: studioBeige, specs: { INGENIERO: "2.4", ENGENIERO: "18 V", ARUE: "1.2 MB/s", ARTIST: "4800 KHz" } },
@@ -32,18 +26,12 @@ const studios = [
 ];
 
 const members = [
-  { name: "María López", role: "Vocalist", status: "activo" as const, verified: true, img: member02 },
-  { name: "Carlos Ruiz", role: "Producer / DJ", status: "activo" as const, verified: true, img: member01 },
+  { name: "Octavio Cuadras", role: "Producer / DJ", status: "activo" as const, verified: true, img: memberOctavio },
+  { name: "Onyx OD", role: "Vocalist", status: "activo" as const, verified: true, img: memberOnyx },
   { name: "Ana Martínez", role: "Producer", status: "activo" as const, verified: true, img: member06 },
   { name: "Sofía Chen", role: "Sound Engineer", status: "activo" as const, verified: true, img: member04 },
-  { name: "Diego Hernández", role: "Instrumentalist", status: "inactivo" as const, verified: false, img: member05 },
-  { name: "Luis Morales", role: "Rapper", status: "pendiente" as const, verified: false, img: member07 },
+  { name: "Carlos Ruiz", role: "Beatmaker", status: "activo" as const, verified: true, img: member01 },
   { name: "Valentina Ríos", role: "DJ", status: "activo" as const, verified: true, img: member08 },
-  { name: "Pablo Serrano", role: "Beatmaker", status: "activo" as const, verified: true, img: member09 },
-  { name: "Camila Torres", role: "Vocalist", status: "activo" as const, verified: true, img: member10 },
-  { name: "Roberto Díaz", role: "Engineer", status: "activo" as const, verified: true, img: member03 },
-  { name: "Elena Fuentes", role: "Producer", status: "pendiente" as const, verified: false, img: member12 },
-  { name: "Marco Vega", role: "Guitarist", status: "activo" as const, verified: true, img: member11 },
 ];
 
 const statusConfig = {
@@ -142,8 +130,8 @@ export default function Dashboard() {
                     <div className="w-8 h-8 border border-foreground/30 overflow-hidden">
                       <img
                         src={
-                          studio.member === "María López" ? member02 :
-                          studio.member === "Carlos Ruiz" ? member01 :
+                          studio.member === "María López" ? memberOnyx :
+                          studio.member === "Carlos Ruiz" ? memberOctavio :
                           member06
                         }
                         alt={studio.member}
