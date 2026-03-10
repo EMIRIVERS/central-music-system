@@ -9,18 +9,12 @@ import studioRojo from "@/assets/studio-rojo.jpg";
 import studioPodcast from "@/assets/studio-podcast.jpg";
 
 // Member images
+import memberOctavio from "@/assets/member-octavio.jpg";
+import memberOnyx from "@/assets/member-onyx.jpg";
 import member01 from "@/assets/member-01.jpg";
-import member02 from "@/assets/member-02.jpg";
-import member03 from "@/assets/member-03.jpg";
 import member04 from "@/assets/member-04.jpg";
-import member05 from "@/assets/member-05.jpg";
 import member06 from "@/assets/member-06.jpg";
-import member07 from "@/assets/member-07.jpg";
 import member08 from "@/assets/member-08.jpg";
-import member09 from "@/assets/member-09.jpg";
-import member10 from "@/assets/member-10.jpg";
-import member11 from "@/assets/member-11.jpg";
-import member12 from "@/assets/member-12.jpg";
 
 const studios = [
   { id: "01", name: "BEIGE", type: "GRABACIÓN", status: "en_uso" as const, member: "María López", role: "VOCALIST", image: studioBeige, specs: { INGENIERO: "2.4", ENGENIERO: "18 V", ARUE: "1.2 MB/s", ARTIST: "4800 KHz" } },
