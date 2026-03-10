@@ -63,21 +63,18 @@ export default function Dashboard() {
   return (
     <div className="p-4 lg:p-6">
       {/* ═══ HEADER ═══ */}
-      <div className="flex items-start justify-between mb-6">
+      <div className="flex items-end justify-between mb-6">
         <div>
-          <img src={logo1640} alt="1640" className="h-[clamp(4rem,12vw,9rem)] w-auto" />
-        </div>
-        <div className="text-right">
           <p className="text-[clamp(1.1rem,3vw,2.2rem)] font-display font-bold tracking-tight text-foreground leading-[1.1]">
             CASA CREATIVA DE
           </p>
           <p className="text-[clamp(1.1rem,3vw,2.2rem)] font-display font-bold tracking-tight text-foreground leading-[1.1]">
             PRODUCCIÓN CULTURAL ®
           </p>
-          <p className="text-[clamp(0.75rem,1.5vw,1.1rem)] font-mono text-muted-foreground tracking-[0.4em] mt-3">
-            EST. 2025 &nbsp;&nbsp; CDMX
-          </p>
         </div>
+        <p className="text-[clamp(0.65rem,1.2vw,0.9rem)] font-mono text-muted-foreground tracking-[0.4em]">
+          CDMX 19.4326° N
+        </p>
       </div>
 
       {/* ═══ PANEL DE CONTROL DE ESTUDIOS ═══ */}
