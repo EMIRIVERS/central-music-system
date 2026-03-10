@@ -5,82 +5,52 @@
 @tailwind utilities;
 
 /*
-  1640 — CASA CREATIVA DE RESONANCIA CULTURAL
-  Boutique aesthetic: Apple-like precision, generous whitespace, soft depth
-  Palette: Azul de Oregón #1036E7 | Naranja Chispa #F7A746
-           Off Black #000B13 | Off White #F8FCFD | Gris Nube #DDDDDD
+  1640 — BRUTALISTA MODERNO
+  No cards. No boxes. No rounded corners. No shadows.
+  Raw typography on dark void. Full-width dividers.
+  Palette: #000B13 base | #1036E7 Azul Oregón | #F7A746 Naranja Chispa | #F8FCFD Off White
 */
 
 @layer base {
   :root {
-    --background: 200 50% 98%;         /* Warm off-white */
-    --foreground: 207 100% 4%;         /* #000B13 */
+    --background: 207 100% 4%;         /* #000B13 */
+    --foreground: 192 71% 98%;         /* #F8FCFD */
 
-    --card: 0 0% 100%;
-    --card-foreground: 207 100% 4%;
+    --card: 207 100% 4%;
+    --card-foreground: 192 71% 98%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 207 100% 4%;
+    --popover: 207 60% 6%;
+    --popover-foreground: 192 71% 98%;
 
-    --primary: 233 87% 49%;            /* #1036E7 Azul de Oregón */
-    --primary-foreground: 0 0% 100%;
+    --primary: 233 87% 49%;            /* #1036E7 */
+    --primary-foreground: 192 71% 98%;
 
-    --secondary: 200 20% 95%;
-    --secondary-foreground: 207 100% 4%;
+    --secondary: 207 30% 10%;
+    --secondary-foreground: 192 71% 98%;
 
-    --muted: 200 15% 94%;
-    --muted-foreground: 210 10% 50%;
+    --muted: 207 30% 10%;
+    --muted-foreground: 210 10% 45%;
 
-    --accent: 35 91% 62%;              /* #F7A746 Naranja Chispa */
+    --accent: 35 91% 62%;              /* #F7A746 */
     --accent-foreground: 207 100% 4%;
 
     --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive-foreground: 192 71% 98%;
 
-    --border: 210 15% 92%;
-    --input: 210 15% 92%;
+    --border: 207 30% 14%;
+    --input: 207 30% 14%;
     --ring: 233 87% 49%;
 
-    --radius: 1rem;
+    --radius: 0px;
 
-    --sidebar-background: 207 100% 4%;
-    --sidebar-foreground: 0 0% 100%;
+    --sidebar-background: 207 100% 2%;
+    --sidebar-foreground: 192 71% 98%;
     --sidebar-primary: 35 91% 62%;
     --sidebar-primary-foreground: 207 100% 4%;
-    --sidebar-accent: 207 50% 10%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 207 40% 12%;
+    --sidebar-accent: 207 40% 8%;
+    --sidebar-accent-foreground: 192 71% 98%;
+    --sidebar-border: 207 30% 12%;
     --sidebar-ring: 233 87% 49%;
-  }
-
-  .dark {
-    --background: 207 100% 3%;
-    --foreground: 200 50% 98%;
-    --card: 207 40% 6%;
-    --card-foreground: 200 50% 98%;
-    --popover: 207 40% 6%;
-    --popover-foreground: 200 50% 98%;
-    --primary: 233 87% 60%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 207 20% 12%;
-    --secondary-foreground: 200 50% 98%;
-    --muted: 207 20% 12%;
-    --muted-foreground: 210 10% 55%;
-    --accent: 35 91% 55%;
-    --accent-foreground: 207 100% 4%;
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 200 50% 98%;
-    --border: 207 20% 14%;
-    --input: 207 20% 14%;
-    --ring: 233 87% 60%;
-    --sidebar-background: 207 100% 2%;
-    --sidebar-foreground: 200 50% 98%;
-    --sidebar-primary: 35 91% 55%;
-    --sidebar-primary-foreground: 207 100% 4%;
-    --sidebar-accent: 207 30% 8%;
-    --sidebar-accent-foreground: 200 50% 98%;
-    --sidebar-border: 207 30% 8%;
-    --sidebar-ring: 233 87% 60%;
   }
 }
 
@@ -91,29 +61,36 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-weight: 400;
+    font-family: 'Space Grotesk', sans-serif;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-    letter-spacing: -0.025em;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.04em;
   }
 
   .font-mono {
-    font-family: 'Space Mono', ui-monospace, monospace;
+    font-family: 'Space Mono', monospace;
   }
 }
 
-/* Boutique card hover */
-.card-boutique {
-  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+/* Pulsing status dots */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
 }
-.card-boutique:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 20px 40px -12px hsl(207 100% 4% / 0.08),
-              0 8px 16px -8px hsl(207 100% 4% / 0.04);
+
+.dot-pulse {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.dot-pulse-fast {
+  animation: pulse-dot 1s ease-in-out infinite;
+}
+
+/* Selection */
+::selection {
+  background: hsl(233 87% 49%);
+  color: hsl(192 71% 98%);
 }

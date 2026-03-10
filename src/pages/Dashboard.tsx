@@ -1,60 +1,69 @@
-import { Users, Clock, Music, TrendingUp } from "lucide-react";
-import { MetricCard } from "@/components/MetricCard";
+import { Users, Clock, Music, Zap } from "lucide-react";
 
-const recentActivity = [
-  { id: 1, action: "Nueva reserva", detail: "Estudio Negro — María López", time: "Hace 2h" },
-  { id: 2, action: "Pago registrado", detail: "Membresía — Carlos Ruiz", time: "Hace 4h" },
-  { id: 3, action: "Evento creado", detail: "Showcase Marzo 2026", time: "Ayer" },
-  { id: 4, action: "Nuevo miembro", detail: "Ana Martínez — Producer", time: "Hace 2 días" },
-  { id: 5, action: "Mantenimiento", detail: "Minilogue XD — Estudio Verde", time: "Hace 3 días" },
+const activity = [
+  { action: "RESERVA", detail: "Estudio Negro — María López", time: "2H", live: true },
+  { action: "PAGO", detail: "Membresía — Carlos Ruiz", time: "4H", live: false },
+  { action: "EVENTO", detail: "Showcase Marzo 2026", time: "1D", live: false },
+  { action: "MIEMBRO", detail: "Ana Martínez — Producer", time: "2D", live: false },
+  { action: "MANT.", detail: "Minilogue XD — Estudio Verde", time: "3D", live: false },
 ];
 
 export default function Dashboard() {
   return (
-    <div className="space-y-10 pt-4">
-      <div className="animate-fade-in">
-        <h1 className="text-[32px] font-display font-bold text-foreground tracking-tight">
-          Buenos días
+    <div className="px-8 py-10">
+      {/* Hero metrics — massive typography */}
+      <div className="border-b border-border pb-10 mb-0">
+        <span className="text-[10px] font-mono text-muted-foreground tracking-[0.3em]">OVERVIEW</span>
+        <h1 className="text-[clamp(3rem,8vw,7rem)] font-display font-bold tracking-tighter text-foreground leading-[0.85] mt-2">
+          1640
         </h1>
-        <p className="text-muted-foreground mt-1 font-light">
-          Vista general de tu espacio creativo
+        <p className="text-[clamp(1rem,2vw,1.25rem)] text-muted-foreground font-light mt-2 tracking-tight">
+          Casa Creativa de Resonancia Cultural
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 animate-fade-in" style={{ animationDelay: "0.1s" }}>
-        <MetricCard title="Miembros activos" value={38} subtitle="de 50 lugares" icon={Users} />
-        <MetricCard title="Cupos abiertos" value={12} subtitle="disponibles" icon={TrendingUp} />
-        <MetricCard title="Horas usadas" value="624" subtitle="este mes" icon={Clock} />
-        <MetricCard title="Eventos" value={5} subtitle="2 próximos" icon={Music} />
+      {/* Key numbers — raw, massive, no boxes */}
+      <div className="grid grid-cols-2 lg:grid-cols-4">
+        {[
+          { label: "MIEMBROS", value: "43", sub: "/50", icon: Users, pulse: true },
+          { label: "CUPOS", value: "07", sub: "", icon: Zap, pulse: false },
+          { label: "HORAS", value: "624", sub: "h", icon: Clock, pulse: true },
+          { label: "EVENTOS", value: "05", sub: "", icon: Music, pulse: false },
+        ].map((m, i) => (
+          <div key={m.label} className={`py-10 ${i < 3 ? "border-r border-border" : ""} border-b border-border px-6`}>
+            <div className="flex items-center gap-2 mb-4">
+              {m.pulse && <div className="w-1.5 h-1.5 rounded-full bg-primary dot-pulse" />}
+              <span className="text-[10px] font-mono text-muted-foreground tracking-[0.25em]">{m.label}</span>
+            </div>
+            <div className="flex items-baseline">
+              <span className="text-[clamp(2.5rem,5vw,4.5rem)] font-display font-bold text-foreground tracking-tighter leading-none">
+                {m.value}
+              </span>
+              {m.sub && (
+                <span className="text-[clamp(1rem,2vw,1.5rem)] text-muted-foreground font-light ml-1">{m.sub}</span>
+              )}
+            </div>
+          </div>
+        ))}
       </div>
 
-      <div className="animate-fade-in" style={{ animationDelay: "0.2s" }}>
-        <h2 className="text-lg font-display font-semibold text-foreground mb-5">
-          Actividad reciente
-        </h2>
-        <div className="bg-card rounded-2xl shadow-soft border border-border/50 overflow-hidden">
-          {recentActivity.map((item, i) => (
-            <div
-              key={item.id}
-              className={`px-7 py-5 flex items-center justify-between hover:bg-muted/30 transition-colors duration-200 ${
-                i !== recentActivity.length - 1 ? "border-b border-border/50" : ""
-              }`}
-            >
-              <div className="flex items-center gap-4">
-                <div className="w-2 h-2 rounded-full bg-primary/60" />
-                <div>
-                  <p className="text-[14px] font-medium text-foreground">
-                    {item.action}
-                  </p>
-                  <p className="text-[13px] text-muted-foreground font-light mt-0.5">{item.detail}</p>
-                </div>
-              </div>
-              <span className="text-[12px] text-muted-foreground/70 font-light whitespace-nowrap">
-                {item.time}
-              </span>
-            </div>
-          ))}
+      {/* Activity feed — raw list */}
+      <div className="pt-0">
+        <div className="py-6 border-b border-border">
+          <span className="text-[10px] font-mono text-muted-foreground tracking-[0.25em]">ACTIVIDAD</span>
         </div>
+        {activity.map((item, i) => (
+          <div key={i} className="flex items-center justify-between py-5 border-b border-border group hover:border-primary/30 transition-colors">
+            <div className="flex items-center gap-4">
+              <div className={`w-1.5 h-1.5 rounded-full ${item.live ? "bg-accent dot-pulse-fast" : "bg-muted-foreground/30"}`} />
+              <div>
+                <span className="text-[10px] font-mono text-primary tracking-[0.2em]">{item.action}</span>
+                <p className="text-[14px] text-foreground/80 font-light mt-0.5">{item.detail}</p>
+              </div>
+            </div>
+            <span className="text-[11px] font-mono text-muted-foreground/40 tracking-wider">{item.time}</span>
+          </div>
+        ))}
       </div>
     </div>
   );

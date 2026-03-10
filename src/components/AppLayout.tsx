@@ -5,13 +5,16 @@ import { Outlet } from "react-router-dom";
 export function AppLayout() {
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex w-full">
+      <div className="min-h-screen flex w-full bg-background">
         <AppSidebar />
         <div className="flex-1 flex flex-col min-w-0">
-          <header className="h-14 flex items-center px-6 backdrop-blur-sm bg-background/80 sticky top-0 z-10">
+          <header className="h-12 flex items-center px-8 border-b border-border">
             <SidebarTrigger className="text-muted-foreground hover:text-foreground transition-colors" />
+            <span className="ml-auto text-[9px] font-mono text-muted-foreground/30 tracking-[0.3em]">
+              SISTEMA INTERNO V1.0
+            </span>
           </header>
-          <main className="flex-1 px-6 md:px-10 lg:px-12 pb-12 max-w-[1200px]">
+          <main className="flex-1 overflow-auto">
             <Outlet />
           </main>
         </div>
