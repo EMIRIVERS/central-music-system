@@ -13,7 +13,7 @@
 
 @layer base {
   :root {
-    --background: 207 100% 4%;         /* #000B13 */
+    --background: 0 0% 7%;              /* #111111 Off Black */
     --foreground: 192 71% 98%;         /* #F8FCFD */
 
     --card: 207 100% 4%;
