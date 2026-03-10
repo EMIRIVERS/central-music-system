@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 
 // Studio images
-import studio01 from "@/assets/studio-01.jpg";
-import studio02 from "@/assets/studio-02.jpg";
-import studio03 from "@/assets/studio-03.jpg";
+import studioBeige from "@/assets/studio-beige.jpg";
+import studioNegro from "@/assets/studio-negro.jpg";
+import studioBlanco from "@/assets/studio-blanco.jpg";
 import studio04 from "@/assets/studio-04.jpg";
-import studio05 from "@/assets/studio-05.jpg";
+import studioRojo from "@/assets/studio-rojo.jpg";
 import studioPodcast from "@/assets/studio-podcast.jpg";
 
 // Member images
