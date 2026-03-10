@@ -13,7 +13,7 @@ export default {
     extend: {
       fontFamily: {
         display: ["'BB Torso Pro'", "'Space Grotesk'", "sans-serif"],
-        mono: ["'Space Mono'", "monospace"],
+        mono: ["'Apercu Mono Pro'", "monospace"],
         sans: ["'BB Torso Pro'", "'Space Grotesk'", "sans-serif"],
       },
       colors: {
