@@ -26,18 +26,12 @@ const studios = [
 ];
 
 const members = [
-  { name: "María López", role: "Vocalist", status: "activo" as const, verified: true, img: member02 },
-  { name: "Carlos Ruiz", role: "Producer / DJ", status: "activo" as const, verified: true, img: member01 },
+  { name: "Octavio Cuadras", role: "Producer / DJ", status: "activo" as const, verified: true, img: memberOctavio },
+  { name: "Onyx OD", role: "Vocalist", status: "activo" as const, verified: true, img: memberOnyx },
   { name: "Ana Martínez", role: "Producer", status: "activo" as const, verified: true, img: member06 },
   { name: "Sofía Chen", role: "Sound Engineer", status: "activo" as const, verified: true, img: member04 },
-  { name: "Diego Hernández", role: "Instrumentalist", status: "inactivo" as const, verified: false, img: member05 },
-  { name: "Luis Morales", role: "Rapper", status: "pendiente" as const, verified: false, img: member07 },
+  { name: "Carlos Ruiz", role: "Beatmaker", status: "activo" as const, verified: true, img: member01 },
   { name: "Valentina Ríos", role: "DJ", status: "activo" as const, verified: true, img: member08 },
-  { name: "Pablo Serrano", role: "Beatmaker", status: "activo" as const, verified: true, img: member09 },
-  { name: "Camila Torres", role: "Vocalist", status: "activo" as const, verified: true, img: member10 },
-  { name: "Roberto Díaz", role: "Engineer", status: "activo" as const, verified: true, img: member03 },
-  { name: "Elena Fuentes", role: "Producer", status: "pendiente" as const, verified: false, img: member12 },
-  { name: "Marco Vega", role: "Guitarist", status: "activo" as const, verified: true, img: member11 },
 ];
 
 const statusConfig = {
