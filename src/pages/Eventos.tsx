@@ -1,116 +1,95 @@
 import { useState } from "react";
-import { Plus, CalendarDays, MapPin, Users, ArrowRight } from "lucide-react";
+import { Plus, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type EventType = "showcase" | "workshop" | "residencia" | "listening";
 
 interface Event {
-  id: string;
-  name: string;
-  type: EventType;
-  date: string;
-  time: string;
-  location: string;
-  capacity: number;
-  attendees: number;
-  description: string;
+  id: string; name: string; type: EventType; date: string; time: string;
+  location: string; capacity: number; attendees: number; description: string;
 }
 
 const mockEvents: Event[] = [
   { id: "1", name: "Showcase Marzo", type: "showcase", date: "2026-03-15", time: "20:00", location: "Galería", capacity: 80, attendees: 54, description: "Showcase mensual de miembros con set en vivo." },
   { id: "2", name: "Workshop: Mezcla en Dolby Atmos", type: "workshop", date: "2026-03-18", time: "16:00", location: "Estudio Beige", capacity: 12, attendees: 10, description: "Taller práctico de mezcla inmersiva." },
   { id: "3", name: "Residencia: Colectivo Noche", type: "residencia", date: "2026-03-22", time: "10:00", location: "Estudio Negro", capacity: 4, attendees: 4, description: "Residencia de 5 días para producción de EP." },
-  { id: "4", name: "Listening Session: Álbum Preview", type: "listening", date: "2026-03-28", time: "19:00", location: "Lounge", capacity: 30, attendees: 12, description: "Escucha privada del nuevo álbum de María López." },
-  { id: "5", name: "Workshop: Síntesis Modular", type: "workshop", date: "2026-04-02", time: "15:00", location: "Estudio Verde", capacity: 8, attendees: 3, description: "Introducción a síntesis modular con equipo de la casa." },
+  { id: "4", name: "Listening Session: Álbum Preview", type: "listening", date: "2026-03-28", time: "19:00", location: "Lounge", capacity: 30, attendees: 12, description: "Escucha privada del nuevo álbum." },
+  { id: "5", name: "Workshop: Síntesis Modular", type: "workshop", date: "2026-04-02", time: "15:00", location: "Estudio Verde", capacity: 8, attendees: 3, description: "Introducción a síntesis modular." },
 ];
 
-const typeLabels: Record<EventType, string> = {
-  showcase: "Showcase",
-  workshop: "Workshop",
-  residencia: "Residencia",
-  listening: "Listening",
-};
-
 const typeDot: Record<EventType, string> = {
-  showcase: "bg-primary",
-  workshop: "bg-accent",
+  showcase: "bg-primary dot-pulse",
+  workshop: "bg-accent dot-pulse",
   residencia: "bg-emerald-400",
-  listening: "bg-muted-foreground",
+  listening: "bg-muted-foreground/40",
 };
 
 export default function Eventos() {
   const [filter, setFilter] = useState<EventType | "all">("all");
-  const filtered = filter === "all" ? mockEvents : mockEvents.filter((e) => e.type === filter);
+  const filtered = filter === "all" ? mockEvents : mockEvents.filter(e => e.type === filter);
 
   return (
-    <div className="space-y-8 pt-4">
-      <div className="flex items-end justify-between animate-fade-in">
-        <div>
-          <h1 className="text-[32px] font-display font-bold text-foreground tracking-tight">Eventos</h1>
-          <p className="text-muted-foreground mt-1 font-light">Showcases, workshops y programas</p>
-        </div>
-        <Button className="rounded-full px-5 gap-2 shadow-soft h-10">
-          <Plus className="h-4 w-4" />
-          Nuevo evento
-        </Button>
+    <div className="px-8 py-10">
+      <div className="border-b border-border pb-10">
+        <span className="text-[10px] font-mono text-muted-foreground tracking-[0.3em]">PROGRAMAS</span>
+        <h1 className="text-[clamp(2rem,5vw,4rem)] font-display font-bold tracking-tighter text-foreground leading-none mt-2">
+          Eventos
+        </h1>
+        <p className="text-muted-foreground font-light mt-2 text-[15px]">
+          Showcases · Workshops · Residencias · Listening Sessions
+        </p>
       </div>
 
-      <div className="flex gap-2 flex-wrap animate-fade-in" style={{ animationDelay: "0.1s" }}>
-        {(["all", "showcase", "workshop", "residencia", "listening"] as const).map((type) => (
+      {/* Filters */}
+      <div className="flex items-center gap-6 py-6 border-b border-border">
+        {(["all", "showcase", "workshop", "residencia", "listening"] as const).map(type => (
           <button
             key={type}
             onClick={() => setFilter(type)}
-            className={`px-4 py-2 rounded-full text-[13px] font-medium transition-all duration-200 ${
-              filter === type
-                ? "bg-foreground text-background shadow-medium"
-                : "bg-card text-muted-foreground border border-border/50 hover:border-border shadow-soft"
+            className={`text-[11px] font-mono tracking-[0.2em] transition-colors ${
+              filter === type ? "text-foreground" : "text-muted-foreground/30 hover:text-muted-foreground"
             }`}
           >
-            {type === "all" ? "Todos" : typeLabels[type]}
+            {type === "all" ? "TODOS" : type.toUpperCase()}
           </button>
         ))}
+        <Button variant="ghost" className="ml-auto text-[10px] font-mono tracking-[0.2em] text-primary hover:text-accent hover:bg-transparent gap-2 px-0">
+          <Plus className="h-3 w-3" />
+          NUEVO
+        </Button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 animate-fade-in" style={{ animationDelay: "0.15s" }}>
-        {filtered.map((event) => (
-          <div
-            key={event.id}
-            className="bg-card rounded-2xl border border-border/50 shadow-soft card-boutique cursor-pointer p-7 group"
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <div className={`w-2 h-2 rounded-full ${typeDot[event.type]}`} />
-              <span className="text-[12px] text-muted-foreground font-medium">
-                {typeLabels[event.type]}
-              </span>
-              <span className="ml-auto text-[12px] text-muted-foreground/60 flex items-center gap-1">
-                <Users className="h-3 w-3" />
-                {event.attendees}/{event.capacity}
-              </span>
-            </div>
-
-            <h3 className="font-display font-semibold text-[18px] text-foreground tracking-tight mb-2 group-hover:text-primary transition-colors">
-              {event.name}
-            </h3>
-            <p className="text-[13px] text-muted-foreground font-light leading-relaxed mb-5 line-clamp-2">
-              {event.description}
-            </p>
-
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4 text-[12px] text-muted-foreground">
-                <span className="flex items-center gap-1.5">
-                  <CalendarDays className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  {new Date(event.date).toLocaleDateString("es-MX", { day: "numeric", month: "short" })} · {event.time}
+      {/* Events list */}
+      {filtered.map(event => (
+        <div key={event.id} className="py-8 border-b border-border group cursor-pointer hover:border-primary/30 transition-colors">
+          <div className="flex items-start justify-between">
+            <div className="flex-1">
+              <div className="flex items-center gap-3 mb-3">
+                <div className={`w-1.5 h-1.5 rounded-full ${typeDot[event.type]}`} />
+                <span className="text-[10px] font-mono text-muted-foreground tracking-[0.2em]">
+                  {event.type.toUpperCase()}
                 </span>
-                <span className="flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  {event.location}
+                <span className="text-[10px] font-mono text-muted-foreground/30 tracking-wider">
+                  {new Date(event.date).toLocaleDateString("es-MX", { day: "2-digit", month: "short" }).toUpperCase()} · {event.time}
                 </span>
               </div>
-              <ArrowRight className="h-4 w-4 text-muted-foreground/30 group-hover:text-primary group-hover:translate-x-1 transition-all" />
+              <h3 className="text-[22px] font-display font-semibold text-foreground tracking-tight group-hover:text-primary transition-colors">
+                {event.name}
+              </h3>
+              <p className="text-[14px] text-muted-foreground font-light mt-2 max-w-xl leading-relaxed">
+                {event.description}
+              </p>
+              <div className="flex items-center gap-6 mt-4">
+                <span className="text-[11px] font-mono text-muted-foreground/40 tracking-wider">{event.location.toUpperCase()}</span>
+                <span className="text-[11px] font-mono text-muted-foreground/40 tracking-wider">
+                  {event.attendees}/{event.capacity} ASISTENTES
+                </span>
+              </div>
             </div>
+            <ArrowUpRight className="h-5 w-5 text-muted-foreground/10 group-hover:text-primary transition-colors mt-1 shrink-0" />
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </div>
   );
 }
