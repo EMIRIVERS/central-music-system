@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 
 type EquipmentStatus = "disponible" | "en_uso" | "mantenimiento";
 type Category = "interfaces" | "midi" | "synths" | "mics" | "monitors" | "instruments" | "fx" | "preamps" | "headphones" | "console";
@@ -30,10 +29,10 @@ const categoryLabels: Record<Category, string> = {
   console: "Consola Digital",
 };
 
-const statusStyles: Record<EquipmentStatus, string> = {
-  disponible: "bg-emerald-50 text-emerald-800 border-emerald-300",
-  en_uso: "bg-primary/10 text-primary border-primary/30",
-  mantenimiento: "bg-accent/15 text-accent-foreground border-accent/30",
+const statusDot: Record<EquipmentStatus, string> = {
+  disponible: "bg-emerald-400",
+  en_uso: "bg-primary",
+  mantenimiento: "bg-accent",
 };
 
 const statusLabels: Record<EquipmentStatus, string> = {
@@ -42,7 +41,6 @@ const statusLabels: Record<EquipmentStatus, string> = {
   mantenimiento: "Mantenimiento",
 };
 
-// Real equipment from the membership deck
 const mockEquipment: Equipment[] = [
   { id: "1", name: "Apollo x4", brand: "Universal Audio", model: "Apollo x4", serial: "UA-001", category: "interfaces", status: "en_uso", assignedSpace: "Estudio Beige" },
   { id: "2", name: "Apollo x8", brand: "Universal Audio", model: "Apollo x8", serial: "UA-002", category: "interfaces", status: "en_uso", assignedSpace: "Estudio Negro" },
@@ -58,27 +56,26 @@ const mockEquipment: Equipment[] = [
   { id: "12", name: "Model D", brand: "Behringer", model: "Model D", serial: "BH-003", category: "synths", status: "disponible", assignedSpace: "Estudio Rojo" },
   { id: "13", name: "DM2000", brand: "Yamaha", model: "DM2000", serial: "YM-001", category: "console", status: "en_uso", assignedSpace: "Estudio Beige" },
   { id: "14", name: "1073 SPX", brand: "Neve", model: "1073 SPX", serial: "NV-001", category: "preamps", status: "en_uso", assignedSpace: "Estudio Beige" },
-  { id: "15", name: "C-1 Dual Valve", brand: "TL Audio", model: "C-1 Dual Valve Pre-amp & Compressor", serial: "TL-001", category: "preamps", status: "disponible", assignedSpace: "Estudio Negro" },
+  { id: "15", name: "C-1 Dual Valve", brand: "TL Audio", model: "C-1 Dual Valve", serial: "TL-001", category: "preamps", status: "disponible", assignedSpace: "Estudio Negro" },
   { id: "16", name: "SM7B", brand: "Shure", model: "SM7B", serial: "SH-001", category: "mics", status: "en_uso", assignedSpace: "Estudio Beige" },
   { id: "17", name: "SM7B", brand: "Shure", model: "SM7B", serial: "SH-002", category: "mics", status: "disponible", assignedSpace: "Estudio Negro" },
   { id: "18", name: "SM57", brand: "Shure", model: "SM57", serial: "SH-003", category: "mics", status: "disponible", assignedSpace: "Estudio Beige" },
   { id: "19", name: "KM184", brand: "Neumann", model: "KM184", serial: "NM-001", category: "mics", status: "en_uso", assignedSpace: "Estudio Beige" },
   { id: "20", name: "C414 Stereo Pair", brand: "AKG", model: "C414", serial: "AK-001", category: "mics", status: "disponible", assignedSpace: "Estudio Negro" },
-  { id: "21", name: "Manley Reference Cardioid", brand: "Manley", model: "Reference Cardioid", serial: "ML-001", category: "mics", status: "disponible", assignedSpace: "Estudio Beige" },
+  { id: "21", name: "Manley Reference", brand: "Manley", model: "Reference Cardioid", serial: "ML-001", category: "mics", status: "disponible", assignedSpace: "Estudio Beige" },
   { id: "22", name: "RE 20", brand: "Electro-Voice", model: "RE 20", serial: "EV-001", category: "mics", status: "en_uso", assignedSpace: "Cabina Podcast" },
-  { id: "23", name: "Symetrix S28E", brand: "Symetrix", model: "S28E", serial: "SY-001", category: "mics", status: "disponible", assignedSpace: "Estudio Negro" },
-  { id: "24", name: "A8H", brand: "Adam Audio", model: "A8H", serial: "AA-001", category: "monitors", status: "en_uso", assignedSpace: "Estudio Beige" },
-  { id: "25", name: "T5V", brand: "Adam Audio", model: "T5V", serial: "AA-002", category: "monitors", status: "en_uso", assignedSpace: "Estudio Negro" },
-  { id: "26", name: "A4V", brand: "Adam Audio", model: "A4V", serial: "AA-003", category: "monitors", status: "en_uso", assignedSpace: "Estudio Verde" },
-  { id: "27", name: "Shape 40", brand: "Focal", model: "Shape 40", serial: "FC-001", category: "monitors", status: "en_uso", assignedSpace: "Cabina Podcast" },
-  { id: "28", name: "ATH-M50x", brand: "Audio-Technica", model: "ATH-M50xA", serial: "AT-001", category: "headphones", status: "disponible", assignedSpace: "Estudio Beige" },
-  { id: "29", name: "ATH-M50x", brand: "Audio-Technica", model: "ATH-M50xA", serial: "AT-002", category: "headphones", status: "disponible", assignedSpace: "Estudio Negro" },
-  { id: "30", name: "GT1000", brand: "Boss", model: "GT1000", serial: "BS-001", category: "fx", status: "disponible", assignedSpace: "Estudio Rojo" },
-  { id: "31", name: "Space Echo RE-201", brand: "Roland", model: "RE-201 Space Echo", serial: "RL-002", category: "fx", status: "disponible", assignedSpace: "Estudio Beige" },
-  { id: "32", name: "Les Paul", brand: "Gibson", model: "Les Paul", serial: "GB-001", category: "instruments", status: "disponible", assignedSpace: "Estudio Rojo" },
-  { id: "33", name: "D-X2E", brand: "Martin", model: "D-X2E", serial: "MR-001", category: "instruments", status: "disponible", assignedSpace: "Estudio Beige" },
-  { id: "34", name: "Jazzmaster", brand: "Fender", model: "Jazzmaster", serial: "FD-001", category: "instruments", status: "en_uso", assignedSpace: "Estudio Rojo" },
-  { id: "35", name: "Docerola", brand: "Takamine", model: "Docerola", serial: "TK-001", category: "instruments", status: "disponible", assignedSpace: "Estudio Beige" },
+  { id: "23", name: "A8H", brand: "Adam Audio", model: "A8H", serial: "AA-001", category: "monitors", status: "en_uso", assignedSpace: "Estudio Beige" },
+  { id: "24", name: "T5V", brand: "Adam Audio", model: "T5V", serial: "AA-002", category: "monitors", status: "en_uso", assignedSpace: "Estudio Negro" },
+  { id: "25", name: "A4V", brand: "Adam Audio", model: "A4V", serial: "AA-003", category: "monitors", status: "en_uso", assignedSpace: "Estudio Verde" },
+  { id: "26", name: "Shape 40", brand: "Focal", model: "Shape 40", serial: "FC-001", category: "monitors", status: "en_uso", assignedSpace: "Cabina Podcast" },
+  { id: "27", name: "ATH-M50x", brand: "Audio-Technica", model: "ATH-M50xA", serial: "AT-001", category: "headphones", status: "disponible", assignedSpace: "Estudio Beige" },
+  { id: "28", name: "ATH-M50x", brand: "Audio-Technica", model: "ATH-M50xA", serial: "AT-002", category: "headphones", status: "disponible", assignedSpace: "Estudio Negro" },
+  { id: "29", name: "GT1000", brand: "Boss", model: "GT1000", serial: "BS-001", category: "fx", status: "disponible", assignedSpace: "Estudio Rojo" },
+  { id: "30", name: "Space Echo RE-201", brand: "Roland", model: "RE-201", serial: "RL-002", category: "fx", status: "disponible", assignedSpace: "Estudio Beige" },
+  { id: "31", name: "Les Paul", brand: "Gibson", model: "Les Paul", serial: "GB-001", category: "instruments", status: "disponible", assignedSpace: "Estudio Rojo" },
+  { id: "32", name: "D-X2E", brand: "Martin", model: "D-X2E", serial: "MR-001", category: "instruments", status: "disponible", assignedSpace: "Estudio Beige" },
+  { id: "33", name: "Jazzmaster", brand: "Fender", model: "Jazzmaster", serial: "FD-001", category: "instruments", status: "en_uso", assignedSpace: "Estudio Rojo" },
+  { id: "34", name: "Docerola", brand: "Takamine", model: "Docerola", serial: "TK-001", category: "instruments", status: "disponible", assignedSpace: "Estudio Beige" },
 ];
 
 export default function Equipamiento() {
@@ -101,26 +98,31 @@ export default function Equipamiento() {
   }, {});
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-display font-bold text-foreground tracking-tight">Equipamiento</h1>
-        <p className="text-xs font-mono text-muted-foreground mt-2 tracking-wider uppercase">
-          Catálogo de equipo — {mockEquipment.length} unidades
+    <div className="space-y-8 pt-4">
+      <div className="animate-fade-in">
+        <h1 className="text-[32px] font-display font-bold text-foreground tracking-tight">Equipamiento</h1>
+        <p className="text-muted-foreground mt-1 font-light">
+          {mockEquipment.length} unidades en catálogo
         </p>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-4">
-        <div className="relative max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Buscar equipo o espacio..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9 rounded-sm font-mono text-sm" />
+      <div className="flex flex-col gap-4 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+        <div className="relative max-w-md">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input
+            placeholder="Buscar equipo o espacio..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="pl-11 h-11 rounded-xl bg-card border-border/50 shadow-soft text-sm"
+          />
         </div>
-        <div className="flex gap-1.5 flex-wrap">
+        <div className="flex gap-2 flex-wrap">
           <button
             onClick={() => setSelectedCategory("all")}
-            className={`px-3 py-1.5 rounded-sm text-[10px] font-mono uppercase tracking-wider transition-all border ${
+            className={`px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-all duration-200 ${
               selectedCategory === "all"
-                ? "bg-foreground text-background border-foreground"
-                : "bg-card text-muted-foreground border-border hover:border-foreground/30"
+                ? "bg-foreground text-background"
+                : "bg-card text-muted-foreground border border-border/50 hover:border-border"
             }`}
           >
             Todos
@@ -129,10 +131,10 @@ export default function Equipamiento() {
             <button
               key={key}
               onClick={() => setSelectedCategory(key as Category)}
-              className={`px-3 py-1.5 rounded-sm text-[10px] font-mono uppercase tracking-wider transition-all border ${
+              className={`px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-all duration-200 ${
                 selectedCategory === key
-                  ? "bg-foreground text-background border-foreground"
-                  : "bg-card text-muted-foreground border-border hover:border-foreground/30"
+                  ? "bg-foreground text-background"
+                  : "bg-card text-muted-foreground border border-border/50 hover:border-border"
               }`}
             >
               {label}
@@ -141,35 +143,41 @@ export default function Equipamiento() {
         </div>
       </div>
 
-      {Object.entries(grouped).map(([catKey, items]) => (
-        <div key={catKey}>
-          <h2 className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-muted-foreground mb-3 pb-2 border-b border-border">
-            {categoryLabels[catKey as Category]} — {items.length}
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-            {items.map((item) => (
-              <div
-                key={item.id}
-                className="bg-card border border-border rounded-sm shadow-card p-4 hover:shadow-card-hover transition-shadow"
-              >
-                <div className="flex items-start justify-between mb-2">
-                  <div>
-                    <h3 className="font-mono font-bold text-sm text-foreground">{item.name}</h3>
-                    <p className="text-xs text-muted-foreground">{item.brand} · {item.model}</p>
+      <div className="space-y-10 animate-fade-in" style={{ animationDelay: "0.15s" }}>
+        {Object.entries(grouped).map(([catKey, items]) => (
+          <div key={catKey}>
+            <div className="flex items-center gap-3 mb-4">
+              <h2 className="text-[15px] font-display font-semibold text-foreground">
+                {categoryLabels[catKey as Category]}
+              </h2>
+              <span className="text-[12px] text-muted-foreground/60 font-light">{items.length}</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {items.map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-card rounded-2xl border border-border/50 shadow-soft card-boutique p-5"
+                >
+                  <div className="flex items-start justify-between mb-3">
+                    <div>
+                      <h3 className="font-semibold text-[14px] text-foreground">{item.name}</h3>
+                      <p className="text-[13px] text-muted-foreground font-light mt-0.5">{item.brand}</p>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <div className={`w-1.5 h-1.5 rounded-full ${statusDot[item.status]}`} />
+                      <span className="text-[11px] text-muted-foreground">{statusLabels[item.status]}</span>
+                    </div>
                   </div>
-                  <Badge variant="outline" className={`${statusStyles[item.status]} rounded-sm font-mono text-[9px] uppercase tracking-wider`}>
-                    {statusLabels[item.status]}
-                  </Badge>
+                  <div className="flex items-center justify-between text-[11px] text-muted-foreground/60 mt-4 pt-3 border-t border-border/30">
+                    <span className="font-mono">{item.serial}</span>
+                    <span>{item.assignedSpace}</span>
+                  </div>
                 </div>
-                <div className="flex items-center justify-between text-[10px] text-muted-foreground font-mono tracking-wider mt-3 pt-2 border-t border-border">
-                  <span>{item.serial}</span>
-                  <span className="uppercase">{item.assignedSpace}</span>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }

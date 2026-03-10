@@ -8,13 +8,10 @@ export function AppLayout() {
       <div className="min-h-screen flex w-full">
         <AppSidebar />
         <div className="flex-1 flex flex-col min-w-0">
-          <header className="h-12 flex items-center border-b border-border px-4">
-            <SidebarTrigger className="text-muted-foreground hover:text-foreground" />
-            <span className="ml-auto text-[10px] font-mono text-muted-foreground tracking-widest uppercase">
-              Sistema Interno
-            </span>
+          <header className="h-14 flex items-center px-6 backdrop-blur-sm bg-background/80 sticky top-0 z-10">
+            <SidebarTrigger className="text-muted-foreground hover:text-foreground transition-colors" />
           </header>
-          <main className="flex-1 p-6 md:p-8 overflow-auto">
+          <main className="flex-1 px-6 md:px-10 lg:px-12 pb-12 max-w-[1200px]">
             <Outlet />
           </main>
         </div>

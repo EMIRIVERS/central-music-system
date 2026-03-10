@@ -1,6 +1,5 @@
 import { Users, CalendarDays, Music, Wrench, LayoutDashboard, Settings } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
-import { useLocation } from "react-router-dom";
 import {
   Sidebar,
   SidebarContent,
@@ -26,21 +25,21 @@ export function AppSidebar() {
   const collapsed = state === "collapsed";
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-sidebar-border">
-      <SidebarContent>
+    <Sidebar collapsible="icon" className="border-r-0">
+      <SidebarContent className="px-3 py-6">
         {/* Brand */}
-        <div className="p-6 pb-8">
+        <div className={`${collapsed ? "px-1 mb-8" : "px-4 mb-10"}`}>
           {!collapsed ? (
-            <>
-              <h1 className="font-display text-3xl font-bold tracking-tighter text-sidebar-foreground">
+            <div>
+              <h1 className="text-2xl font-display font-bold tracking-tight text-sidebar-foreground">
                 1640
               </h1>
-              <p className="text-[10px] text-sidebar-foreground/50 font-mono mt-1 tracking-[0.25em] uppercase">
+              <p className="text-[11px] text-sidebar-foreground/40 mt-0.5 font-light tracking-wide">
                 Casa Creativa
               </p>
-            </>
+            </div>
           ) : (
-            <h1 className="font-display text-lg font-bold text-sidebar-foreground text-center">
+            <h1 className="text-base font-display font-bold text-sidebar-foreground text-center">
               16
             </h1>
           )}
@@ -48,18 +47,18 @@ export function AppSidebar() {
 
         <SidebarGroup>
           <SidebarGroupContent>
-            <SidebarMenu>
+            <SidebarMenu className="space-y-1">
               {navItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
                     <NavLink
                       to={item.url}
                       end={item.url === "/"}
-                      className="flex items-center gap-3 px-4 py-2.5 rounded-sm text-[13px] font-mono text-sidebar-foreground/60 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
-                      activeClassName="bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary hover:text-sidebar-primary-foreground font-bold"
+                      className="flex items-center gap-3 px-4 py-2.5 rounded-lg text-[13px] font-medium text-sidebar-foreground/50 transition-all duration-200 hover:text-sidebar-foreground hover:bg-sidebar-accent"
+                      activeClassName="!bg-sidebar-primary !text-sidebar-primary-foreground hover:!bg-sidebar-primary"
                     >
-                      <item.icon className="h-4 w-4 shrink-0" />
-                      {!collapsed && <span className="uppercase tracking-wider">{item.title}</span>}
+                      <item.icon className="h-[18px] w-[18px] shrink-0" strokeWidth={1.5} />
+                      {!collapsed && <span>{item.title}</span>}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -70,12 +69,12 @@ export function AppSidebar() {
 
         {/* Footer */}
         {!collapsed && (
-          <div className="mt-auto p-6 pt-0">
-            <div className="border-t border-sidebar-border pt-4">
-              <p className="text-[9px] font-mono text-sidebar-foreground/30 tracking-[0.2em] uppercase">
+          <div className="mt-auto px-4">
+            <div className="border-t border-sidebar-border/50 pt-5">
+              <p className="text-[10px] text-sidebar-foreground/25 font-light tracking-wide">
                 Resonancia Cultural ®
               </p>
-              <p className="text-[9px] font-mono text-sidebar-foreground/20 mt-1">
+              <p className="text-[10px] text-sidebar-foreground/15 mt-0.5">
                 CDMX — 2025
               </p>
             </div>
