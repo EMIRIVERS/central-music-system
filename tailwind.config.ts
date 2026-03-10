@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        mono: ["'Roboto Mono'", "monospace"],
-        sans: ["'Source Sans 3'", "sans-serif"],
+        display: ["'Space Grotesk'", "sans-serif"],
+        mono: ["'Space Mono'", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -62,12 +62,9 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
       },
-      spacing: {
-        "1640": "8px",
-      },
       boxShadow: {
-        "card": "var(--shadow-card)",
-        "card-focus": "var(--shadow-card-focus)",
+        card: "var(--shadow-card)",
+        "card-hover": "var(--shadow-card-hover)",
       },
       borderRadius: {
         lg: "var(--radius)",

@@ -1,86 +1,98 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/*
+  1640 — CASA CREATIVA DE RESONANCIA CULTURAL
+  Identity: BB Torso Pro → Space Grotesk (closest available geometric display)
+            Apercu Mono → Space Mono (closest available monospaced)
+  Palette:  Azul de Oregón #1036E7 | Naranja Chispa #F7A746 | Gris Nube #DDDDDD
+            Off Black #000B13 | Off White #F8FCFD
+  Direction: Modernismo brutalista, sofisticación e impacto, inmersivo no saturado
+*/
+
 @layer base {
   :root {
-    /* 1640 Identity */
-    --background: 40 33% 97%;        /* #F8F7F4 Blanco Hueso */
-    --foreground: 0 0% 11%;           /* #1D1D1D Casi Negro */
+    /* Off White background */
+    --background: 192 71% 98%;         /* #F8FCFD */
+    --foreground: 207 100% 4%;         /* #000B13 Off Black */
 
-    --card: 0 0% 100%;                /* #FFFFFF */
-    --card-foreground: 0 0% 11%;
+    --card: 0 0% 100%;                 /* Pure white cards */
+    --card-foreground: 207 100% 4%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 11%;
+    --popover-foreground: 207 100% 4%;
 
-    --primary: 220 100% 50%;          /* #0052FF Azul Eléctrico */
-    --primary-foreground: 0 0% 100%;
+    /* Azul de Oregón */
+    --primary: 233 87% 49%;            /* #1036E7 */
+    --primary-foreground: 192 71% 98%;
 
-    --secondary: 220 14% 90%;         /* #E5E7EB Gris claro */
-    --secondary-foreground: 0 0% 11%;
+    /* Gris Nube */
+    --secondary: 0 0% 87%;             /* #DDDDDD */
+    --secondary-foreground: 207 100% 4%;
 
-    --muted: 220 14% 90%;
-    --muted-foreground: 217 10% 47%;  /* #6B7280 */
+    --muted: 0 0% 93%;
+    --muted-foreground: 207 20% 40%;
 
-    --accent: 220 100% 50%;
-    --accent-foreground: 0 0% 100%;
+    /* Naranja Chispa for accent */
+    --accent: 35 91% 62%;              /* #F7A746 */
+    --accent-foreground: 207 100% 4%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 84% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 14% 86%;
-    --input: 220 14% 86%;
-    --ring: 220 100% 50%;
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 233 87% 49%;
 
-    --radius: 0.5rem;
+    --radius: 0.25rem;
 
-    --sidebar-background: 220 14% 96%;
-    --sidebar-foreground: 0 0% 11%;
-    --sidebar-primary: 220 100% 50%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 14% 90%;
-    --sidebar-accent-foreground: 0 0% 11%;
-    --sidebar-border: 220 14% 86%;
-    --sidebar-ring: 220 100% 50%;
+    --sidebar-background: 207 100% 4%;  /* Off Black sidebar */
+    --sidebar-foreground: 192 71% 98%;
+    --sidebar-primary: 35 91% 62%;      /* Naranja Chispa active */
+    --sidebar-primary-foreground: 207 100% 4%;
+    --sidebar-accent: 207 50% 12%;
+    --sidebar-accent-foreground: 192 71% 98%;
+    --sidebar-border: 207 50% 10%;
+    --sidebar-ring: 233 87% 49%;
 
-    /* Custom 1640 tokens */
-    --shadow-card: 4px 4px 0px 0px hsl(0 0% 11% / 0.08);
-    --shadow-card-focus: 6px 6px 0px 0px hsl(220 100% 50% / 0.15);
+    /* 1640 custom tokens */
+    --shadow-card: 3px 3px 0px 0px hsl(207 100% 4% / 0.12);
+    --shadow-card-hover: 5px 5px 0px 0px hsl(233 87% 49% / 0.2);
   }
 
   .dark {
-    --background: 0 0% 7%;
-    --foreground: 40 33% 97%;
-    --card: 0 0% 11%;
-    --card-foreground: 40 33% 97%;
-    --popover: 0 0% 11%;
-    --popover-foreground: 40 33% 97%;
-    --primary: 220 100% 55%;
+    --background: 207 100% 3%;
+    --foreground: 192 71% 98%;
+    --card: 207 50% 7%;
+    --card-foreground: 192 71% 98%;
+    --popover: 207 50% 7%;
+    --popover-foreground: 192 71% 98%;
+    --primary: 233 87% 55%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 10% 20%;
-    --secondary-foreground: 40 33% 97%;
-    --muted: 220 10% 20%;
-    --muted-foreground: 217 10% 60%;
-    --accent: 220 100% 55%;
-    --accent-foreground: 0 0% 100%;
+    --secondary: 207 20% 15%;
+    --secondary-foreground: 192 71% 98%;
+    --muted: 207 20% 15%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 35 91% 55%;
+    --accent-foreground: 207 100% 4%;
     --destructive: 0 62% 30%;
-    --destructive-foreground: 40 33% 97%;
-    --border: 220 10% 20%;
-    --input: 220 10% 20%;
-    --ring: 220 100% 55%;
-    --sidebar-background: 0 0% 9%;
-    --sidebar-foreground: 40 33% 97%;
-    --sidebar-primary: 220 100% 55%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 10% 15%;
-    --sidebar-accent-foreground: 40 33% 97%;
-    --sidebar-border: 220 10% 15%;
-    --sidebar-ring: 220 100% 55%;
-    --shadow-card: 4px 4px 0px 0px hsl(0 0% 0% / 0.3);
-    --shadow-card-focus: 6px 6px 0px 0px hsl(220 100% 55% / 0.3);
+    --destructive-foreground: 192 71% 98%;
+    --border: 207 20% 15%;
+    --input: 207 20% 15%;
+    --ring: 233 87% 55%;
+    --sidebar-background: 207 100% 2%;
+    --sidebar-foreground: 192 71% 98%;
+    --sidebar-primary: 35 91% 55%;
+    --sidebar-primary-foreground: 207 100% 4%;
+    --sidebar-accent: 207 30% 10%;
+    --sidebar-accent-foreground: 192 71% 98%;
+    --sidebar-border: 207 30% 8%;
+    --sidebar-ring: 233 87% 55%;
+    --shadow-card: 3px 3px 0px 0px hsl(0 0% 0% / 0.4);
+    --shadow-card-hover: 5px 5px 0px 0px hsl(233 87% 55% / 0.3);
   }
 }
 
@@ -91,18 +103,19 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: -0.01em;
   }
 
-  h1, h2, h3, h4, h5, h6,
-  .font-mono {
-    font-family: 'Roboto Mono', monospace;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.03em;
   }
 }
 
-/* 1640 Focus Active Effect */
+/* 1640 Brutalista Focus Effect */
 .card-focus-container:focus-within {
   border-color: hsl(var(--primary));
-  box-shadow: var(--shadow-card-focus);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--shadow-card-hover);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
