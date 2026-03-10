@@ -3,12 +3,12 @@ import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const spaces = [
-  { id: "estudio-beige", name: "Estudio Beige", color: "bg-[#D4C5A9]" },
-  { id: "estudio-negro", name: "Estudio Negro", color: "bg-foreground" },
-  { id: "estudio-blanco", name: "Estudio Blanco", color: "bg-card border border-border" },
-  { id: "cabina-podcast", name: "Cabina Podcast", color: "bg-muted-foreground" },
-  { id: "estudio-verde", name: "Estudio Verde", color: "bg-emerald-600" },
-  { id: "estudio-rojo", name: "Estudio Rojo", color: "bg-red-600" },
+  { id: "estudio-beige", name: "Beige", color: "bg-[#D4C5A9]" },
+  { id: "estudio-negro", name: "Negro", color: "bg-foreground" },
+  { id: "estudio-blanco", name: "Blanco", color: "bg-white border border-border" },
+  { id: "cabina-podcast", name: "Podcast", color: "bg-muted-foreground" },
+  { id: "estudio-verde", name: "Verde", color: "bg-emerald-500" },
+  { id: "estudio-rojo", name: "Rojo", color: "bg-red-500" },
 ];
 
 const hours = Array.from({ length: 14 }, (_, i) => i + 8);
@@ -34,7 +34,7 @@ const mockBookings: Booking[] = [
   { id: "9", spaceId: "estudio-verde", member: "Luis Morales", startHour: 10, duration: 4, day: 2 },
 ];
 
-const weekDays = ["LUN", "MAR", "MIÉ", "JUE", "VIE", "SÁB", "DOM"];
+const weekDays = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 
 export default function Reservas() {
   const [selectedSpace, setSelectedSpace] = useState<string>("estudio-beige");
@@ -53,30 +53,28 @@ export default function Reservas() {
   const spaceBookings = mockBookings.filter((b) => b.spaceId === selectedSpace);
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="space-y-8 pt-4">
+      <div className="flex items-end justify-between animate-fade-in">
         <div>
-          <h1 className="text-3xl font-display font-bold text-foreground tracking-tight">Reservas</h1>
-          <p className="text-xs font-mono text-muted-foreground mt-2 tracking-wider uppercase">
-            Gestión de estudios y espacios
-          </p>
+          <h1 className="text-[32px] font-display font-bold text-foreground tracking-tight">Reservas</h1>
+          <p className="text-muted-foreground mt-1 font-light">Gestión de estudios y espacios</p>
         </div>
-        <Button className="gap-2 rounded-sm font-mono text-xs uppercase tracking-wider">
+        <Button className="rounded-full px-5 gap-2 shadow-soft h-10">
           <Plus className="h-4 w-4" />
           Nueva reserva
         </Button>
       </div>
 
-      {/* Space Tabs */}
-      <div className="flex gap-2 flex-wrap">
+      {/* Space pills */}
+      <div className="flex gap-2 flex-wrap animate-fade-in" style={{ animationDelay: "0.1s" }}>
         {spaces.map((space) => (
           <button
             key={space.id}
             onClick={() => setSelectedSpace(space.id)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-sm text-xs font-mono uppercase tracking-wider transition-all border ${
+            className={`flex items-center gap-2.5 px-4 py-2.5 rounded-full text-[13px] font-medium transition-all duration-200 ${
               selectedSpace === space.id
-                ? "bg-foreground text-background border-foreground"
-                : "bg-card text-muted-foreground border-border hover:border-foreground/30"
+                ? "bg-foreground text-background shadow-medium"
+                : "bg-card text-muted-foreground border border-border/50 hover:border-border shadow-soft"
             }`}
           >
             <span className={`w-2.5 h-2.5 rounded-full ${space.color} shrink-0`} />
@@ -85,48 +83,61 @@ export default function Reservas() {
         ))}
       </div>
 
-      {/* Week Nav */}
-      <div className="flex items-center gap-4">
-        <Button variant="outline" size="icon" className="rounded-sm h-8 w-8" onClick={() => setWeekOffset((w) => w - 1)}>
-          <ChevronLeft className="h-4 w-4" />
-        </Button>
-        <span className="font-mono text-sm text-foreground tracking-wide">
-          {getDateForDay(0).toLocaleDateString("es-MX", { month: "short", day: "numeric" })}
+      {/* Week nav */}
+      <div className="flex items-center gap-3 animate-fade-in" style={{ animationDelay: "0.15s" }}>
+        <button
+          onClick={() => setWeekOffset((w) => w - 1)}
+          className="w-8 h-8 rounded-full border border-border/50 flex items-center justify-center hover:bg-muted/50 transition-colors"
+        >
+          <ChevronLeft className="h-4 w-4 text-muted-foreground" />
+        </button>
+        <span className="text-[14px] font-medium text-foreground min-w-[200px] text-center">
+          {getDateForDay(0).toLocaleDateString("es-MX", { month: "long", day: "numeric" })}
           {" — "}
-          {getDateForDay(6).toLocaleDateString("es-MX", { month: "short", day: "numeric", year: "numeric" })}
+          {getDateForDay(6).toLocaleDateString("es-MX", { month: "long", day: "numeric" })}
         </span>
-        <Button variant="outline" size="icon" className="rounded-sm h-8 w-8" onClick={() => setWeekOffset((w) => w + 1)}>
-          <ChevronRight className="h-4 w-4" />
-        </Button>
+        <button
+          onClick={() => setWeekOffset((w) => w + 1)}
+          className="w-8 h-8 rounded-full border border-border/50 flex items-center justify-center hover:bg-muted/50 transition-colors"
+        >
+          <ChevronRight className="h-4 w-4 text-muted-foreground" />
+        </button>
         {weekOffset !== 0 && (
-          <Button variant="ghost" size="sm" onClick={() => setWeekOffset(0)} className="text-[10px] font-mono uppercase tracking-wider">
+          <button
+            onClick={() => setWeekOffset(0)}
+            className="text-[12px] text-primary font-medium hover:underline ml-1"
+          >
             Hoy
-          </Button>
+          </button>
         )}
       </div>
 
       {/* Calendar */}
-      <div className="bg-card border border-border rounded-sm shadow-card overflow-auto">
+      <div className="bg-card rounded-2xl shadow-soft border border-border/50 overflow-auto animate-fade-in" style={{ animationDelay: "0.2s" }}>
         <div className="min-w-[800px]">
-          <div className="grid grid-cols-[72px_repeat(7,1fr)] border-b-2 border-foreground/10">
-            <div className="p-3" />
+          <div className="grid grid-cols-[64px_repeat(7,1fr)] border-b border-border/50">
+            <div className="p-4" />
             {weekDays.map((day, i) => {
               const date = getDateForDay(i);
               const isToday = date.toDateString() === today.toDateString();
               return (
-                <div key={day} className={`p-3 text-center border-l border-border ${isToday ? "bg-primary/5" : ""}`}>
-                  <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-muted-foreground">{day}</p>
-                  <p className={`text-xl font-display font-bold mt-0.5 ${isToday ? "text-primary" : "text-foreground"}`}>
-                    {date.getDate()}
-                  </p>
+                <div key={day} className="p-4 text-center border-l border-border/30">
+                  <p className="text-[11px] text-muted-foreground font-medium">{day}</p>
+                  <div className={`mt-1 w-8 h-8 mx-auto rounded-full flex items-center justify-center ${
+                    isToday ? "bg-primary text-primary-foreground" : ""
+                  }`}>
+                    <span className={`text-[15px] font-semibold ${isToday ? "" : "text-foreground"}`}>
+                      {date.getDate()}
+                    </span>
+                  </div>
                 </div>
               );
             })}
           </div>
 
           {hours.map((hour) => (
-            <div key={hour} className="grid grid-cols-[72px_repeat(7,1fr)] border-b border-border last:border-b-0">
-              <div className="p-2 text-[11px] font-mono text-muted-foreground text-right pr-3 pt-3">
+            <div key={hour} className="grid grid-cols-[64px_repeat(7,1fr)] border-b border-border/20 last:border-b-0">
+              <div className="p-2 text-[11px] text-muted-foreground/60 text-right pr-3 pt-3 font-light">
                 {hour}:00
               </div>
               {weekDays.map((_, dayIndex) => {
@@ -138,14 +149,14 @@ export default function Reservas() {
                 return (
                   <div
                     key={dayIndex}
-                    className={`border-l border-border p-0.5 min-h-[48px] ${
-                      booking ? "bg-primary/5" : "hover:bg-muted/30"
+                    className={`border-l border-border/20 p-0.5 min-h-[48px] transition-colors ${
+                      booking ? "bg-primary/[0.03]" : "hover:bg-muted/20"
                     }`}
                   >
                     {isStart && (
-                      <div className="bg-foreground text-background rounded-sm px-2 py-1.5 text-[11px] font-mono">
-                        <p className="font-bold truncate uppercase tracking-wider">{booking.member}</p>
-                        <p className="opacity-60 text-[10px]">{booking.duration}h</p>
+                      <div className="bg-primary text-primary-foreground rounded-lg px-2.5 py-1.5 text-[12px] mx-0.5 shadow-soft">
+                        <p className="font-medium truncate">{booking.member}</p>
+                        <p className="opacity-70 text-[11px] font-light">{booking.duration}h</p>
                       </div>
                     )}
                   </div>

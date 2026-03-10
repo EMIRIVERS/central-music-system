@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,93 +6,81 @@
 
 /*
   1640 — CASA CREATIVA DE RESONANCIA CULTURAL
-  Identity: BB Torso Pro → Space Grotesk (closest available geometric display)
-            Apercu Mono → Space Mono (closest available monospaced)
-  Palette:  Azul de Oregón #1036E7 | Naranja Chispa #F7A746 | Gris Nube #DDDDDD
-            Off Black #000B13 | Off White #F8FCFD
-  Direction: Modernismo brutalista, sofisticación e impacto, inmersivo no saturado
+  Boutique aesthetic: Apple-like precision, generous whitespace, soft depth
+  Palette: Azul de Oregón #1036E7 | Naranja Chispa #F7A746
+           Off Black #000B13 | Off White #F8FCFD | Gris Nube #DDDDDD
 */
 
 @layer base {
   :root {
-    /* Off White background */
-    --background: 192 71% 98%;         /* #F8FCFD */
-    --foreground: 207 100% 4%;         /* #000B13 Off Black */
+    --background: 200 50% 98%;         /* Warm off-white */
+    --foreground: 207 100% 4%;         /* #000B13 */
 
-    --card: 0 0% 100%;                 /* Pure white cards */
+    --card: 0 0% 100%;
     --card-foreground: 207 100% 4%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 207 100% 4%;
 
-    /* Azul de Oregón */
-    --primary: 233 87% 49%;            /* #1036E7 */
-    --primary-foreground: 192 71% 98%;
+    --primary: 233 87% 49%;            /* #1036E7 Azul de Oregón */
+    --primary-foreground: 0 0% 100%;
 
-    /* Gris Nube */
-    --secondary: 0 0% 87%;             /* #DDDDDD */
+    --secondary: 200 20% 95%;
     --secondary-foreground: 207 100% 4%;
 
-    --muted: 0 0% 93%;
-    --muted-foreground: 207 20% 40%;
+    --muted: 200 15% 94%;
+    --muted-foreground: 210 10% 50%;
 
-    /* Naranja Chispa for accent */
-    --accent: 35 91% 62%;              /* #F7A746 */
+    --accent: 35 91% 62%;              /* #F7A746 Naranja Chispa */
     --accent-foreground: 207 100% 4%;
 
-    --destructive: 0 84% 50%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 85%;
-    --input: 0 0% 85%;
+    --border: 210 15% 92%;
+    --input: 210 15% 92%;
     --ring: 233 87% 49%;
 
-    --radius: 0.25rem;
+    --radius: 1rem;
 
-    --sidebar-background: 207 100% 4%;  /* Off Black sidebar */
-    --sidebar-foreground: 192 71% 98%;
-    --sidebar-primary: 35 91% 62%;      /* Naranja Chispa active */
+    --sidebar-background: 207 100% 4%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 35 91% 62%;
     --sidebar-primary-foreground: 207 100% 4%;
-    --sidebar-accent: 207 50% 12%;
-    --sidebar-accent-foreground: 192 71% 98%;
-    --sidebar-border: 207 50% 10%;
+    --sidebar-accent: 207 50% 10%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 207 40% 12%;
     --sidebar-ring: 233 87% 49%;
-
-    /* 1640 custom tokens */
-    --shadow-card: 3px 3px 0px 0px hsl(207 100% 4% / 0.12);
-    --shadow-card-hover: 5px 5px 0px 0px hsl(233 87% 49% / 0.2);
   }
 
   .dark {
     --background: 207 100% 3%;
-    --foreground: 192 71% 98%;
-    --card: 207 50% 7%;
-    --card-foreground: 192 71% 98%;
-    --popover: 207 50% 7%;
-    --popover-foreground: 192 71% 98%;
-    --primary: 233 87% 55%;
+    --foreground: 200 50% 98%;
+    --card: 207 40% 6%;
+    --card-foreground: 200 50% 98%;
+    --popover: 207 40% 6%;
+    --popover-foreground: 200 50% 98%;
+    --primary: 233 87% 60%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 207 20% 15%;
-    --secondary-foreground: 192 71% 98%;
-    --muted: 207 20% 15%;
-    --muted-foreground: 0 0% 60%;
+    --secondary: 207 20% 12%;
+    --secondary-foreground: 200 50% 98%;
+    --muted: 207 20% 12%;
+    --muted-foreground: 210 10% 55%;
     --accent: 35 91% 55%;
     --accent-foreground: 207 100% 4%;
     --destructive: 0 62% 30%;
-    --destructive-foreground: 192 71% 98%;
-    --border: 207 20% 15%;
-    --input: 207 20% 15%;
-    --ring: 233 87% 55%;
+    --destructive-foreground: 200 50% 98%;
+    --border: 207 20% 14%;
+    --input: 207 20% 14%;
+    --ring: 233 87% 60%;
     --sidebar-background: 207 100% 2%;
-    --sidebar-foreground: 192 71% 98%;
+    --sidebar-foreground: 200 50% 98%;
     --sidebar-primary: 35 91% 55%;
     --sidebar-primary-foreground: 207 100% 4%;
-    --sidebar-accent: 207 30% 10%;
-    --sidebar-accent-foreground: 192 71% 98%;
+    --sidebar-accent: 207 30% 8%;
+    --sidebar-accent-foreground: 200 50% 98%;
     --sidebar-border: 207 30% 8%;
-    --sidebar-ring: 233 87% 55%;
-    --shadow-card: 3px 3px 0px 0px hsl(0 0% 0% / 0.4);
-    --shadow-card-hover: 5px 5px 0px 0px hsl(233 87% 55% / 0.3);
+    --sidebar-ring: 233 87% 60%;
   }
 }
 
@@ -102,20 +90,30 @@
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-family: 'Space Mono', monospace;
-    letter-spacing: -0.01em;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
-    letter-spacing: -0.03em;
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono {
+    font-family: 'Space Mono', ui-monospace, monospace;
   }
 }
 
-/* 1640 Brutalista Focus Effect */
-.card-focus-container:focus-within {
-  border-color: hsl(var(--primary));
-  box-shadow: var(--shadow-card-hover);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+/* Boutique card hover */
+.card-boutique {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.card-boutique:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -12px hsl(207 100% 4% / 0.08),
+              0 8px 16px -8px hsl(207 100% 4% / 0.04);
 }

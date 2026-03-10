@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { Search, Plus, MoreHorizontal } from "lucide-react";
+import { Search, Plus, ChevronRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
@@ -34,16 +33,16 @@ const mockMembers: Member[] = [
   { id: "6", name: "Luis Morales", artistProfile: "Rapper / Lyricist", status: "pendiente", paymentStatus: "pendiente", joinDate: "2026-03-05", hoursUsed: 0, email: "luis@email.com", phone: "+52 55 6789 0123" },
 ];
 
-const statusStyles: Record<MemberStatus, string> = {
-  activo: "bg-primary/10 text-primary border-primary/30",
-  inactivo: "bg-secondary text-muted-foreground border-border",
-  pendiente: "bg-accent/15 text-accent-foreground border-accent/30",
+const statusDot: Record<MemberStatus, string> = {
+  activo: "bg-emerald-400",
+  inactivo: "bg-muted-foreground/30",
+  pendiente: "bg-accent",
 };
 
-const paymentStyles: Record<PaymentStatus, string> = {
-  pagado: "bg-emerald-50 text-emerald-800 border-emerald-300",
-  pendiente: "bg-accent/15 text-accent-foreground border-accent/30",
-  vencido: "bg-destructive/10 text-destructive border-destructive/30",
+const paymentDot: Record<PaymentStatus, string> = {
+  pagado: "bg-emerald-400",
+  pendiente: "bg-accent",
+  vencido: "bg-destructive",
 };
 
 export default function Miembros() {
@@ -57,66 +56,76 @@ export default function Miembros() {
   );
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="space-y-8 pt-4">
+      <div className="flex items-end justify-between animate-fade-in">
         <div>
-          <h1 className="text-3xl font-display font-bold text-foreground tracking-tight">Miembros</h1>
-          <p className="text-xs font-mono text-muted-foreground mt-2 tracking-wider uppercase">
-            {mockMembers.filter((m) => m.status === "activo").length}/50 activos
+          <h1 className="text-[32px] font-display font-bold text-foreground tracking-tight">Miembros</h1>
+          <p className="text-muted-foreground mt-1 font-light">
+            {mockMembers.filter((m) => m.status === "activo").length} de 50 lugares ocupados
           </p>
         </div>
-        <Button className="gap-2 rounded-sm font-mono text-xs uppercase tracking-wider">
+        <Button className="rounded-full px-5 gap-2 shadow-soft h-10">
           <Plus className="h-4 w-4" />
           Nuevo miembro
         </Button>
       </div>
 
-      <div className="relative max-w-sm">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+      <div className="relative max-w-md animate-fade-in" style={{ animationDelay: "0.1s" }}>
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
-          placeholder="Buscar..."
+          placeholder="Buscar por nombre o perfil artístico..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="pl-9 rounded-sm font-mono text-sm"
+          className="pl-11 h-11 rounded-xl bg-card border-border/50 shadow-soft text-sm"
         />
       </div>
 
-      <div className="bg-card border border-border rounded-sm shadow-card overflow-hidden">
+      <div className="bg-card rounded-2xl shadow-soft border border-border/50 overflow-hidden animate-fade-in" style={{ animationDelay: "0.15s" }}>
         <Table>
           <TableHeader>
-            <TableRow className="hover:bg-transparent border-b-2 border-foreground/10">
-              <TableHead className="font-mono text-[10px] uppercase tracking-[0.2em] font-bold">Nombre</TableHead>
-              <TableHead className="font-mono text-[10px] uppercase tracking-[0.2em] font-bold">Perfil</TableHead>
-              <TableHead className="font-mono text-[10px] uppercase tracking-[0.2em] font-bold">Estado</TableHead>
-              <TableHead className="font-mono text-[10px] uppercase tracking-[0.2em] font-bold">Pago</TableHead>
-              <TableHead className="font-mono text-[10px] uppercase tracking-[0.2em] font-bold text-right">Horas</TableHead>
-              <TableHead className="w-10"></TableHead>
+            <TableRow className="hover:bg-transparent border-b border-border/50">
+              <TableHead className="text-[12px] text-muted-foreground font-medium h-12 pl-7">Nombre</TableHead>
+              <TableHead className="text-[12px] text-muted-foreground font-medium h-12">Perfil</TableHead>
+              <TableHead className="text-[12px] text-muted-foreground font-medium h-12">Estado</TableHead>
+              <TableHead className="text-[12px] text-muted-foreground font-medium h-12">Pago</TableHead>
+              <TableHead className="text-[12px] text-muted-foreground font-medium h-12 text-right pr-7">Horas</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filtered.map((member) => (
+            {filtered.map((member, i) => (
               <TableRow
                 key={member.id}
-                className="cursor-pointer"
+                className={`cursor-pointer hover:bg-muted/30 transition-colors duration-200 ${
+                  i !== filtered.length - 1 ? "border-b border-border/30" : "border-b-0"
+                }`}
                 onClick={() => setSelectedMember(member)}
               >
-                <TableCell className="font-mono font-bold text-sm">{member.name}</TableCell>
-                <TableCell className="text-muted-foreground text-sm">{member.artistProfile}</TableCell>
+                <TableCell className="py-4 pl-7">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-full bg-primary/8 flex items-center justify-center text-primary text-[13px] font-semibold">
+                      {member.name.split(" ").map(n => n[0]).join("")}
+                    </div>
+                    <span className="font-medium text-[14px]">{member.name}</span>
+                  </div>
+                </TableCell>
+                <TableCell className="text-muted-foreground text-[13px] font-light">{member.artistProfile}</TableCell>
                 <TableCell>
-                  <Badge variant="outline" className={`${statusStyles[member.status]} rounded-sm font-mono text-[10px] uppercase tracking-wider`}>
-                    {member.status}
-                  </Badge>
+                  <div className="flex items-center gap-2">
+                    <div className={`w-1.5 h-1.5 rounded-full ${statusDot[member.status]}`} />
+                    <span className="text-[13px] text-muted-foreground capitalize">{member.status}</span>
+                  </div>
                 </TableCell>
                 <TableCell>
-                  <Badge variant="outline" className={`${paymentStyles[member.paymentStatus]} rounded-sm font-mono text-[10px] uppercase tracking-wider`}>
-                    {member.paymentStatus}
-                  </Badge>
+                  <div className="flex items-center gap-2">
+                    <div className={`w-1.5 h-1.5 rounded-full ${paymentDot[member.paymentStatus]}`} />
+                    <span className="text-[13px] text-muted-foreground capitalize">{member.paymentStatus}</span>
+                  </div>
                 </TableCell>
-                <TableCell className="text-right font-mono text-sm font-bold">
-                  {member.hoursUsed}/40
-                </TableCell>
-                <TableCell>
-                  <MoreHorizontal className="h-4 w-4 text-muted-foreground" />
+                <TableCell className="text-right pr-7">
+                  <div className="flex items-center justify-end gap-3">
+                    <span className="text-[14px] font-medium tabular-nums">{member.hoursUsed}<span className="text-muted-foreground font-light">/40</span></span>
+                    <ChevronRight className="h-4 w-4 text-muted-foreground/40" />
+                  </div>
                 </TableCell>
               </TableRow>
             ))}
@@ -125,45 +134,45 @@ export default function Miembros() {
       </div>
 
       <Dialog open={!!selectedMember} onOpenChange={() => setSelectedMember(null)}>
-        <DialogContent className="max-w-lg rounded-sm">
+        <DialogContent className="max-w-lg rounded-2xl p-8">
           {selectedMember && (
             <>
               <DialogHeader>
-                <DialogTitle className="font-display text-2xl tracking-tight">{selectedMember.name}</DialogTitle>
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-primary/8 flex items-center justify-center text-primary text-xl font-bold">
+                    {selectedMember.name.split(" ").map(n => n[0]).join("")}
+                  </div>
+                  <div>
+                    <DialogTitle className="font-display text-2xl tracking-tight">{selectedMember.name}</DialogTitle>
+                    <p className="text-muted-foreground text-[14px] font-light mt-0.5">{selectedMember.artistProfile}</p>
+                  </div>
+                </div>
               </DialogHeader>
-              <div className="space-y-6 mt-4">
-                <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-6 mt-6">
+                <div className="grid grid-cols-2 gap-5">
                   {[
-                    { label: "Perfil artístico", value: selectedMember.artistProfile },
-                    { label: "Fecha de ingreso", value: selectedMember.joinDate },
                     { label: "Email", value: selectedMember.email },
                     { label: "Teléfono", value: selectedMember.phone },
+                    { label: "Ingreso", value: new Date(selectedMember.joinDate).toLocaleDateString("es-MX", { year: "numeric", month: "long", day: "numeric" }) },
+                    { label: "Estado", value: selectedMember.status },
                   ].map((field) => (
                     <div key={field.label}>
-                      <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-muted-foreground mb-1">{field.label}</p>
-                      <p className="text-sm">{field.value}</p>
+                      <p className="text-[12px] text-muted-foreground mb-1">{field.label}</p>
+                      <p className="text-[14px] font-medium capitalize">{field.value}</p>
                     </div>
                   ))}
                 </div>
-                <div className="flex gap-3">
-                  <Badge variant="outline" className={`${statusStyles[selectedMember.status]} rounded-sm font-mono text-[10px] uppercase`}>
-                    {selectedMember.status}
-                  </Badge>
-                  <Badge variant="outline" className={`${paymentStyles[selectedMember.paymentStatus]} rounded-sm font-mono text-[10px] uppercase`}>
-                    Pago: {selectedMember.paymentStatus}
-                  </Badge>
-                </div>
-                <div className="border border-border rounded-sm p-4">
-                  <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-muted-foreground mb-3">
-                    Horas de estudio — Mes actual
-                  </p>
-                  <div className="flex items-end gap-2">
-                    <span className="text-4xl font-display font-bold">{selectedMember.hoursUsed}</span>
-                    <span className="text-muted-foreground text-sm font-mono mb-1">/ 40h</span>
+
+                <div className="bg-muted/40 rounded-xl p-5">
+                  <div className="flex items-end justify-between mb-3">
+                    <p className="text-[13px] text-muted-foreground">Horas de estudio este mes</p>
+                    <p className="text-[13px] font-medium">
+                      {selectedMember.hoursUsed}<span className="text-muted-foreground font-light"> / 40h</span>
+                    </p>
                   </div>
-                  <div className="mt-3 h-1.5 bg-secondary rounded-sm overflow-hidden">
+                  <div className="h-2 bg-border/60 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-primary rounded-sm transition-all"
+                      className="h-full bg-primary rounded-full transition-all duration-500"
                       style={{ width: `${Math.min((selectedMember.hoursUsed / 40) * 100, 100)}%` }}
                     />
                   </div>
