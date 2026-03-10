@@ -85,7 +85,7 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'BB Torso Pro', 'Space Grotesk', sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
