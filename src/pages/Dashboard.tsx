@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { EtherealShadow } from "@/components/ui/etheral-shadow";
 import logo1640 from "@/assets/logo-1640.png";
 
 // Studio images
