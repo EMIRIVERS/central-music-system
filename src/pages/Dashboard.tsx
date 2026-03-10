@@ -66,7 +66,7 @@ export default function Dashboard() {
       {/* Ethereal Shadow Background */}
       <div className="fixed inset-0 pointer-events-none z-0">
         <EtherealShadow
-          color="hsla(233, 87%, 49%, 0.15)"
+          color="hsla(0, 0%, 0%, 0.3)"
           animation={{ scale: 30, speed: 15 }}
           noise={{ opacity: 0.04, scale: 1 }}
         />
