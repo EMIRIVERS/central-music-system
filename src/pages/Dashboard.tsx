@@ -23,11 +23,11 @@ import member11 from "@/assets/member-11.jpg";
 import member12 from "@/assets/member-12.jpg";
 
 const studios = [
-  { id: "01", name: "BEIGE", type: "GRABACIÓN", status: "en_uso" as const, member: "María López", role: "VOCALIST", image: studio01, specs: { INGENIERO: "2.4", ENGENIERO: "18 V", ARUE: "1.2 MB/s", ARTIST: "4800 KHz" } },
-  { id: "02", name: "NEGRO", type: "MEZCLA", status: "libre" as const, member: null, role: null, image: studio02, specs: { INGENIERO: "1.8", ENGENIERO: "15 V", ARUE: "0.0 MB/s", ARTIST: "2000 KHz" } },
-  { id: "03", name: "BLANCO", type: "MEZCLA", status: "libre" as const, member: null, role: null, image: studio03, specs: { INGENIERO: "1.8", ENGENIERO: "12 V", ARUE: "0.6 MB/s", ARTIST: "2600 KHz" } },
+  { id: "01", name: "BEIGE", type: "GRABACIÓN", status: "en_uso" as const, member: "María López", role: "VOCALIST", image: studioBeige, specs: { INGENIERO: "2.4", ENGENIERO: "18 V", ARUE: "1.2 MB/s", ARTIST: "4800 KHz" } },
+  { id: "02", name: "NEGRO", type: "MEZCLA", status: "libre" as const, member: null, role: null, image: studioNegro, specs: { INGENIERO: "1.8", ENGENIERO: "15 V", ARUE: "0.0 MB/s", ARTIST: "2000 KHz" } },
+  { id: "03", name: "BLANCO", type: "MEZCLA", status: "libre" as const, member: null, role: null, image: studioBlanco, specs: { INGENIERO: "1.8", ENGENIERO: "12 V", ARUE: "0.6 MB/s", ARTIST: "2600 KHz" } },
   { id: "04", name: "VERDE", type: "PRODUCCIÓN", status: "en_uso" as const, member: "Carlos Ruiz", role: "PRODUCER", image: studio04, specs: { INGENIERO: "3.1", ENGENIERO: "20 V", ARUE: "2.4 MB/s", ARTIST: "4400 KHz" } },
-  { id: "05", name: "ROJO", type: "MASTERING", status: "libre" as const, member: null, role: null, image: studio05, specs: { INGENIERO: "1.2", ENGENIERO: "10 V", ARUE: "0.0 MB/s", ARTIST: "1800 KHz" } },
+  { id: "05", name: "ROJO", type: "MASTERING", status: "libre" as const, member: null, role: null, image: studioRojo, specs: { INGENIERO: "1.2", ENGENIERO: "10 V", ARUE: "0.0 MB/s", ARTIST: "1800 KHz" } },
   { id: "06", name: "PODCAST", type: "CABINA", status: "en_uso" as const, member: "Ana Martínez", role: "LOCUTORA", image: studioPodcast, specs: { INGENIERO: "0.8", ENGENIERO: "8 V", ARUE: "0.4 MB/s", ARTIST: "1200 KHz" } },
 ];
 
