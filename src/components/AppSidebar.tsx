@@ -24,26 +24,25 @@ const navItems = [
 export function AppSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
-  const location = useLocation();
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-border">
+    <Sidebar collapsible="icon" className="border-r border-sidebar-border">
       <SidebarContent>
-        {/* Logo / Brand */}
-        <div className="p-6 pb-4">
+        {/* Brand */}
+        <div className="p-6 pb-8">
           {!collapsed ? (
-            <h1 className="font-mono text-2xl font-bold tracking-tight text-foreground">
-              1640
-            </h1>
+            <>
+              <h1 className="font-display text-3xl font-bold tracking-tighter text-sidebar-foreground">
+                1640
+              </h1>
+              <p className="text-[10px] text-sidebar-foreground/50 font-mono mt-1 tracking-[0.25em] uppercase">
+                Casa Creativa
+              </p>
+            </>
           ) : (
-            <h1 className="font-mono text-lg font-bold text-foreground text-center">
+            <h1 className="font-display text-lg font-bold text-sidebar-foreground text-center">
               16
             </h1>
-          )}
-          {!collapsed && (
-            <p className="text-xs text-muted-foreground font-mono mt-1 tracking-widest uppercase">
-              Casa Creativa
-            </p>
           )}
         </div>
 
@@ -56,11 +55,11 @@ export function AppSidebar() {
                     <NavLink
                       to={item.url}
                       end={item.url === "/"}
-                      className="flex items-center gap-3 px-4 py-2.5 rounded-md text-sm font-sans text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-                      activeClassName="bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground font-medium"
+                      className="flex items-center gap-3 px-4 py-2.5 rounded-sm text-[13px] font-mono text-sidebar-foreground/60 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
+                      activeClassName="bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary hover:text-sidebar-primary-foreground font-bold"
                     >
                       <item.icon className="h-4 w-4 shrink-0" />
-                      {!collapsed && <span>{item.title}</span>}
+                      {!collapsed && <span className="uppercase tracking-wider">{item.title}</span>}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -68,6 +67,20 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+
+        {/* Footer */}
+        {!collapsed && (
+          <div className="mt-auto p-6 pt-0">
+            <div className="border-t border-sidebar-border pt-4">
+              <p className="text-[9px] font-mono text-sidebar-foreground/30 tracking-[0.2em] uppercase">
+                Resonancia Cultural ®
+              </p>
+              <p className="text-[9px] font-mono text-sidebar-foreground/20 mt-1">
+                CDMX — 2025
+              </p>
+            </div>
+          </div>
+        )}
       </SidebarContent>
     </Sidebar>
   );

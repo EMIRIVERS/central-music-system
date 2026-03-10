@@ -1,44 +1,48 @@
-import { Users, CalendarDays, Music, Clock } from "lucide-react";
+import { Users, Clock, Music, TrendingUp } from "lucide-react";
 import { MetricCard } from "@/components/MetricCard";
 
 const recentActivity = [
-  { id: 1, action: "Nueva reserva", detail: "Cabina A — María López", time: "Hace 2h" },
-  { id: 2, action: "Pago registrado", detail: "Membresía Performer — Carlos Ruiz", time: "Hace 4h" },
-  { id: 3, action: "Evento creado", detail: "Showcase Marzo 2026", time: "Ayer" },
-  { id: 4, action: "Nuevo miembro", detail: "Ana Martínez — Producer", time: "Hace 2 días" },
+  { id: 1, action: "NUEVA RESERVA", detail: "Estudio Negro — María López", time: "2h" },
+  { id: 2, action: "PAGO REGISTRADO", detail: "Membresía — Carlos Ruiz", time: "4h" },
+  { id: 3, action: "EVENTO CREADO", detail: "Showcase Marzo 2026", time: "1d" },
+  { id: 4, action: "NUEVO MIEMBRO", detail: "Ana Martínez — Producer", time: "2d" },
+  { id: 5, action: "MANTENIMIENTO", detail: "Minilogue XD — Estudio Verde", time: "3d" },
 ];
 
 export default function Dashboard() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-mono font-bold text-foreground">Dashboard</h1>
-        <p className="text-muted-foreground mt-1">Vista general del sistema 1640</p>
+        <h1 className="text-3xl font-display font-bold text-foreground tracking-tight">Dashboard</h1>
+        <p className="text-xs font-mono text-muted-foreground mt-2 tracking-wider uppercase">
+          Vista general — 1640
+        </p>
       </div>
 
-      {/* Metrics Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <MetricCard title="Miembros activos" value={38} subtitle="de 50 lugares" icon={Users} />
-        <MetricCard title="Lugares disponibles" value={12} subtitle="cupos abiertos" icon={Users} />
+        <MetricCard title="Cupos abiertos" value={12} subtitle="disponibles" icon={TrendingUp} />
         <MetricCard title="Horas usadas" value="624" subtitle="este mes" icon={Clock} />
-        <MetricCard title="Eventos este mes" value={5} subtitle="2 próximos" icon={Music} />
+        <MetricCard title="Eventos" value={5} subtitle="2 próximos" icon={Music} />
       </div>
 
-      {/* Recent Activity */}
-      <div className="bg-card border border-border rounded-lg shadow-card">
-        <div className="p-6 border-b border-border">
-          <h2 className="text-sm font-mono font-semibold uppercase tracking-widest text-foreground">
+      {/* Activity */}
+      <div className="bg-card border border-border rounded-sm shadow-card">
+        <div className="px-6 py-4 border-b border-border">
+          <h2 className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-foreground">
             Actividad reciente
           </h2>
         </div>
         <div className="divide-y divide-border">
           {recentActivity.map((item) => (
-            <div key={item.id} className="px-6 py-4 flex items-center justify-between">
+            <div key={item.id} className="px-6 py-4 flex items-center justify-between hover:bg-muted/30 transition-colors">
               <div>
-                <p className="text-sm font-medium text-foreground">{item.action}</p>
-                <p className="text-sm text-muted-foreground">{item.detail}</p>
+                <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-foreground">
+                  {item.action}
+                </p>
+                <p className="text-sm text-muted-foreground mt-0.5">{item.detail}</p>
               </div>
-              <span className="text-xs font-mono text-muted-foreground whitespace-nowrap">
+              <span className="text-[10px] font-mono text-muted-foreground tracking-wider">
                 {item.time}
               </span>
             </div>
