@@ -12,9 +12,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["'Space Grotesk'", "sans-serif"],
+        display: ["'BB Torso Pro'", "'Space Grotesk'", "sans-serif"],
         mono: ["'Space Mono'", "monospace"],
-        sans: ["'Space Grotesk'", "sans-serif"],
+        sans: ["'BB Torso Pro'", "'Space Grotesk'", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
