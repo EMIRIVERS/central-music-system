@@ -1,6 +1,18 @@
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { Search, Grid3X3, List } from "lucide-react";
 import { Input } from "@/components/ui/input";
+
+// Category images
+import equipInterface from "@/assets/equip-interface.jpg";
+import equipSynth from "@/assets/equip-synth.jpg";
+import equipMic from "@/assets/equip-mic.jpg";
+import equipMonitor from "@/assets/equip-monitor.jpg";
+import equipMidi from "@/assets/equip-midi.jpg";
+import equipInstrument from "@/assets/equip-instrument.jpg";
+import equipFx from "@/assets/equip-fx.jpg";
+import equipPreamp from "@/assets/equip-preamp.jpg";
+import equipHeadphones from "@/assets/equip-headphones.jpg";
+import equipConsole from "@/assets/equip-console.jpg";
 
 type EquipmentStatus = "disponible" | "en_uso" | "mantenimiento";
 type Category = "interfaces" | "midi" | "synths" | "mics" | "monitors" | "instruments" | "fx" | "preamps" | "headphones" | "console";
@@ -16,8 +28,20 @@ const categoryLabels: Record<Category, string> = {
   headphones: "AUDÍFONOS", console: "CONSOLA",
 };
 
+const categoryImages: Record<Category, string> = {
+  interfaces: equipInterface, midi: equipMidi, synths: equipSynth, mics: equipMic,
+  monitors: equipMonitor, instruments: equipInstrument, fx: equipFx, preamps: equipPreamp,
+  headphones: equipHeadphones, console: equipConsole,
+};
+
 const statusDot: Record<EquipmentStatus, string> = {
   disponible: "bg-primary", en_uso: "bg-accent dot-pulse", mantenimiento: "bg-destructive dot-pulse-fast",
+};
+
+const statusBadge: Record<EquipmentStatus, { label: string; className: string }> = {
+  disponible: { label: "DISPONIBLE", className: "bg-primary text-primary-foreground" },
+  en_uso: { label: "EN USO", className: "bg-accent text-accent-foreground" },
+  mantenimiento: { label: "MANT.", className: "bg-destructive text-destructive-foreground" },
 };
 
 const mockEquipment: Equipment[] = [
@@ -58,6 +82,7 @@ const mockEquipment: Equipment[] = [
 export default function Equipamiento() {
   const [search, setSearch] = useState("");
   const [cat, setCat] = useState<Category | "all">("all");
+  const [view, setView] = useState<"gallery" | "table">("gallery");
 
   const filtered = mockEquipment.filter(e => {
     const ms = e.name.toLowerCase().includes(search.toLowerCase()) || e.brand.toLowerCase().includes(search.toLowerCase());
@@ -74,7 +99,7 @@ export default function Equipamiento() {
   const inUse = mockEquipment.filter(e => e.status === "en_uso").length;
 
   return (
-    <div className="px-8 py-10">
+    <div className="px-4 lg:px-8 py-10">
       {/* Hero */}
       <div className="border-b border-border pb-10">
         <span className="text-[10px] font-mono text-muted-foreground tracking-[0.3em]">INVENTARIO</span>
@@ -88,8 +113,8 @@ export default function Equipamiento() {
         </div>
       </div>
 
-      {/* Search + category filters */}
-      <div className="py-6 border-b border-border">
+      {/* Search + view toggle */}
+      <div className="flex items-center justify-between py-6 border-b border-border">
         <div className="relative max-w-sm">
           <Search className="absolute left-0 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
@@ -99,7 +124,23 @@ export default function Equipamiento() {
             className="pl-6 bg-transparent border-0 border-b border-border rounded-none text-foreground font-mono text-sm focus-visible:ring-0 focus-visible:border-primary h-9"
           />
         </div>
+        <div className="flex items-center border border-border">
+          <button
+            onClick={() => setView("gallery")}
+            className={`p-2 transition-colors ${view === "gallery" ? "bg-foreground/10 text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+          >
+            <Grid3X3 className="h-4 w-4" />
+          </button>
+          <button
+            onClick={() => setView("table")}
+            className={`p-2 transition-colors border-l border-border ${view === "table" ? "bg-foreground/10 text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+          >
+            <List className="h-4 w-4" />
+          </button>
+        </div>
       </div>
+
+      {/* Category filters */}
       <div className="flex items-center gap-4 py-4 border-b border-border overflow-x-auto">
         <button onClick={() => setCat("all")} className={`text-[10px] font-mono tracking-[0.2em] whitespace-nowrap transition-colors ${cat === "all" ? "text-foreground" : "text-muted-foreground/30 hover:text-muted-foreground"}`}>
           TODOS
@@ -111,34 +152,80 @@ export default function Equipamiento() {
         ))}
       </div>
 
-      {/* Equipment grouped */}
-      {Object.entries(grouped).map(([catKey, items]) => (
-        <div key={catKey}>
-          <div className="py-5 border-b border-border">
-            <span className="text-[10px] font-mono text-primary tracking-[0.25em]">
-              {categoryLabels[catKey as Category]}
-            </span>
-            <span className="text-[10px] font-mono text-muted-foreground/30 ml-3">{items.length}</span>
-          </div>
-          {items.map(item => (
-            <div key={item.id} className="flex items-center justify-between py-4 border-b border-border/40 group hover:border-primary/20 transition-colors">
-              <div className="flex items-center gap-4 flex-1 min-w-0">
-                <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${statusDot[item.status]}`} />
-                <div className="min-w-0">
-                  <span className="text-[14px] text-foreground font-medium">{item.name}</span>
-                  <span className="text-[12px] text-muted-foreground/40 ml-3">{item.brand}</span>
+      {/* ═══ GALLERY VIEW ═══ */}
+      {view === "gallery" && (
+        <div className="mt-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+            {filtered.map((item) => (
+              <div
+                key={item.id}
+                className="border border-foreground/15 group cursor-pointer hover:border-foreground/40 transition-colors"
+              >
+                {/* Category image */}
+                <div className="w-full aspect-square overflow-hidden relative">
+                  <img
+                    src={categoryImages[item.category]}
+                    alt={item.name}
+                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                  />
+                  {/* Brand overlay */}
+                  <div className="absolute bottom-0 left-0 right-0 bg-background/70 backdrop-blur-sm px-2 py-1.5">
+                    <p className="text-[10px] font-mono text-foreground truncate">{item.brand}</p>
+                  </div>
+                </div>
+
+                {/* Status badge */}
+                <div className={`w-full py-1 px-2 text-[8px] font-mono font-bold tracking-[0.1em] ${statusBadge[item.status].className}`}>
+                  {statusBadge[item.status].label} — {item.assignedSpace.toUpperCase()}
+                </div>
+
+                {/* Info */}
+                <div className="px-2 py-2 space-y-0.5">
+                  <p className="text-[10px] font-mono text-foreground truncate">{item.name}</p>
+                  <p className="text-[8px] font-mono text-muted-foreground tracking-wider">{item.serial}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-8 shrink-0">
-                <span className="text-[10px] font-mono text-muted-foreground/30 tracking-wider">{item.serial}</span>
-                <span className="text-[11px] font-mono text-muted-foreground/50 tracking-wider min-w-[100px] text-right">
-                  {item.assignedSpace.toUpperCase()}
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* ═══ TABLE VIEW ═══ */}
+      {view === "table" && (
+        <div className="mt-2">
+          {Object.entries(grouped).map(([catKey, items]) => (
+            <div key={catKey}>
+              <div className="py-5 border-b border-border">
+                <span className="text-[10px] font-mono text-primary tracking-[0.25em]">
+                  {categoryLabels[catKey as Category]}
                 </span>
+                <span className="text-[10px] font-mono text-muted-foreground/30 ml-3">{items.length}</span>
               </div>
+              {items.map(item => (
+                <div key={item.id} className="flex items-center justify-between py-4 border-b border-border/40 group hover:border-primary/20 transition-colors">
+                  <div className="flex items-center gap-4 flex-1 min-w-0">
+                    <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${statusDot[item.status]}`} />
+                    {/* Mini image */}
+                    <div className="w-10 h-10 border border-foreground/20 overflow-hidden shrink-0">
+                      <img src={categoryImages[item.category]} alt={item.name} className="w-full h-full object-cover grayscale" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[14px] text-foreground font-medium">{item.name}</span>
+                      <span className="text-[12px] text-muted-foreground/40 ml-3">{item.brand}</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-8 shrink-0">
+                    <span className="text-[10px] font-mono text-muted-foreground/30 tracking-wider">{item.serial}</span>
+                    <span className="text-[11px] font-mono text-muted-foreground/50 tracking-wider min-w-[100px] text-right">
+                      {item.assignedSpace.toUpperCase()}
+                    </span>
+                  </div>
+                </div>
+              ))}
             </div>
           ))}
         </div>
-      ))}
+      )}
     </div>
   );
 }
