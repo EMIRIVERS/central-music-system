@@ -14,7 +14,9 @@ const KIOSK_H = 820;
 // Aspect ratio de la imagen: 2752:1536
 const IMG_RATIO = 2752 / 1536;
 
-const HUE_STYLES: Record<string, React.CSSProperties> = {
+type Hue = "FOCUS" | "1640 VIBE" | "CYBERPUNK" | "OFF" | null;
+
+const HUE_STYLES: Record<Exclude<Hue, null>, React.CSSProperties> = {
   FOCUS: {
     background: `
       radial-gradient(ellipse at top, rgba(90,180,255,0.45) 0%, transparent 65%),
@@ -50,7 +52,6 @@ export default function KioskPreview() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState({ x: 1, y: 1 });
 
-  type Hue = "FOCUS" | "1640 VIBE" | "CYBERPUNK" | "OFF" | null;
   const [activeHue, setActiveHue] = useState<Hue>(null);
 
   useEffect(() => {
