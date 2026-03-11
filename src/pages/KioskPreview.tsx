@@ -19,30 +19,36 @@ type Hue = "FOCUS" | "1640 VIBE" | "CYBERPUNK" | "OFF" | null;
 const HUE_STYLES: Record<Exclude<Hue, null>, React.CSSProperties> = {
   FOCUS: {
     background: `
-      radial-gradient(ellipse at top, rgba(90,180,255,0.45) 0%, transparent 65%),
-      radial-gradient(ellipse at left, rgba(90,180,255,0.3) 0%, transparent 55%),
-      radial-gradient(ellipse at right, rgba(90,180,255,0.3) 0%, transparent 55%)
+      radial-gradient(ellipse 120% 90% at top,    rgba(90,180,255,0.85) 0%, transparent 70%),
+      radial-gradient(ellipse 80%  110% at left,  rgba(90,180,255,0.65) 0%, transparent 70%),
+      radial-gradient(ellipse 80%  110% at right, rgba(90,180,255,0.65) 0%, transparent 70%),
+      radial-gradient(ellipse 100% 80% at bottom, rgba(90,180,255,0.4)  0%, transparent 65%),
+      radial-gradient(ellipse 100% 100% at center,rgba(90,180,255,0.25) 0%, transparent 75%)
     `,
     mixBlendMode: "screen",
   },
   "1640 VIBE": {
     background: `
-      radial-gradient(ellipse at left, rgba(247,167,70,0.55) 0%, transparent 60%),
-      radial-gradient(ellipse at right, rgba(247,167,70,0.55) 0%, transparent 60%),
-      radial-gradient(ellipse at top, rgba(247,167,70,0.2) 0%, transparent 50%)
+      radial-gradient(ellipse 80%  110% at left,  rgba(247,167,70,0.9)  0%, transparent 70%),
+      radial-gradient(ellipse 80%  110% at right, rgba(247,167,70,0.9)  0%, transparent 70%),
+      radial-gradient(ellipse 120% 80%  at top,   rgba(247,167,70,0.6)  0%, transparent 65%),
+      radial-gradient(ellipse 100% 80%  at bottom,rgba(247,167,70,0.5)  0%, transparent 65%),
+      radial-gradient(ellipse 100% 100% at center,rgba(247,130,30,0.35) 0%, transparent 75%)
     `,
     mixBlendMode: "screen",
   },
   CYBERPUNK: {
     background: `
-      radial-gradient(ellipse at left, rgba(180,0,255,0.5) 0%, transparent 60%),
-      radial-gradient(ellipse at right, rgba(255,0,102,0.5) 0%, transparent 60%),
-      radial-gradient(ellipse at top, rgba(100,0,200,0.2) 0%, transparent 50%)
+      radial-gradient(ellipse 80%  110% at left,  rgba(180,0,255,0.85)  0%, transparent 70%),
+      radial-gradient(ellipse 80%  110% at right, rgba(255,0,102,0.85)  0%, transparent 70%),
+      radial-gradient(ellipse 120% 80%  at top,   rgba(120,0,200,0.55)  0%, transparent 65%),
+      radial-gradient(ellipse 100% 80%  at bottom,rgba(200,0,150,0.45)  0%, transparent 65%),
+      radial-gradient(ellipse 100% 100% at center,rgba(140,0,180,0.3)   0%, transparent 75%)
     `,
     mixBlendMode: "screen",
   },
   OFF: {
-    background: "rgba(0,0,0,0.55)",
+    background: "rgba(0,0,0,0.72)",
     mixBlendMode: "normal",
   },
 };
