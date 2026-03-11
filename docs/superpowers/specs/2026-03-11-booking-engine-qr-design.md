@@ -42,7 +42,7 @@ interface QRPayload {
   member_id: string
   studio_id: StudioId
   mode: SessionMode
-  expires_at: string            // ISO — valid 2h after booking date
+  expires_at: string            // ISO — valid until date+startHour+2h (reserva) or createdAt+24h (libre)
 }
 
 interface Booking {
@@ -115,6 +115,15 @@ Single source of truth for mock state. Exposes:
 
 State persists in `localStorage` under key `1640_bookings`.
 
+Member monthly hour balances persist in `localStorage` under key `1640_member_hours` as:
+```typescript
+// key: "memberId:YYYY-MM", value: hours used (number)
+interface MemberHoursStore {
+  [key: string]: number   // e.g. { "member-01:2025-03": 28 }
+}
+```
+`closeBooking()` calls an internal `deductMemberHours(memberId, month, hours)` that increments this store.
+
 ---
 
 ## File Structure
@@ -171,7 +180,7 @@ Two full-width buttons:
   1. `checkConflict()` — if conflict found, show error toast, stay on step 4
   2. `getMemberMonthlyHours()` — calculate extraCost
   3. Generate `id = "REV-" + random 4-digit`, generate `qrPayload`
-  4. `createBooking()` — save to store
+  4. `createBooking()` — saves to store with `status = "confirmada"` (not "pendiente" — admin-initiated bookings are auto-confirmed)
   5. Advance to step 5
 
 ### Step 5 — TICKET + QR
