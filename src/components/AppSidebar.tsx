@@ -1,4 +1,4 @@
-import { Users, CalendarDays, Music, Wrench, LayoutDashboard, Settings, Building, Banknote, FileText, MonitorSmartphone } from "lucide-react";
+import { Users, CalendarDays, Music, Wrench, LayoutDashboard, Settings, Building, Banknote, FileText, MonitorSmartphone, Package } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import logo1640 from "@/assets/logo-1640.png";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -21,6 +21,7 @@ const adminItems = [
   { title: "EVENTOS", url: "/eventos", icon: Music },
   { title: "EQUIPO", url: "/equipamiento", icon: Wrench },
   { title: "FINANZAS", url: "/finanzas", icon: Banknote },
+  { title: "PEDIDOS", url: "/pedidos", icon: Package },
   { title: "VAULT", url: "/documentacion", icon: FileText },
   { title: "CONFIG", url: "/configuracion", icon: Settings },
 ];
@@ -29,6 +30,7 @@ const userItems = [
   { title: "MI PORTAL", url: "/user/dashboard", icon: LayoutDashboard },
   { title: "RESERVAR", url: "/user/reservas", icon: CalendarDays },
   { title: "PAGOS", url: "/user/pagos", icon: Banknote },
+  { title: "PEDIDOS", url: "/user/pedidos", icon: Package },
   { title: "MIS DOCS", url: "/user/vault", icon: FileText },
   { title: "PERFIL", url: "/user/perfil", icon: Users },
 ];

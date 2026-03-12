@@ -16,11 +16,13 @@ import Espacios from "./pages/Espacios";
 import Documentacion from "./pages/Documentacion";
 import EspacioDetalle from "./pages/EspacioDetalle";
 import Finanzas from "./pages/Finanzas";
+import Pedidos from "./pages/Pedidos";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import UserDashboard from "./pages/user/UserDashboard";
 import UserReservas from "./pages/user/UserReservas";
 import UserPagos from "./pages/user/UserPagos";
+import UserPedidos from "./pages/user/UserPedidos";
 import UserVault from "./pages/user/UserVault";
 import UserPerfil from "./pages/user/UserPerfil";
 import StudioKiosk from "./pages/StudioKiosk";
@@ -51,6 +53,7 @@ const App = () => (
               <Route path="/eventos" element={<Eventos />} />
               <Route path="/equipamiento" element={<Equipamiento />} />
               <Route path="/finanzas" element={<Finanzas />} />
+              <Route path="/pedidos" element={<Pedidos />} />
               <Route path="/documentacion" element={<Documentacion />} />
                <Route path="/configuracion" element={<Configuracion />} />
               
@@ -58,6 +61,7 @@ const App = () => (
               <Route path="/user/dashboard" element={<UserDashboard />} />
               <Route path="/user/reservas" element={<UserReservas />} />
               <Route path="/user/pagos" element={<UserPagos />} />
+              <Route path="/user/pedidos" element={<UserPedidos />} />
               <Route path="/user/vault" element={<UserVault />} />
               <Route path="/user/perfil" element={<UserPerfil />} />
             </Route>
