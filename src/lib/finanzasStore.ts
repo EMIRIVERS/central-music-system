@@ -42,6 +42,7 @@ export interface Charge {
   speiClabe?:           string
   speiBank?:            string
   receivedBy?:          string
+  receivedDate?:        string
   items:                ChargeItem[]
   fiscalData?:          FiscalData
   history:              AuditEntry[]
@@ -298,10 +299,10 @@ const CHARGES_KEY = "1640_charges"
 function loadCharges(): Charge[] {
   try {
     const raw = localStorage.getItem(CHARGES_KEY)
-    if (!raw) return SEED_CHARGES
+    if (!raw) return [...SEED_CHARGES]
     return JSON.parse(raw) as Charge[]
   } catch {
-    return SEED_CHARGES
+    return [...SEED_CHARGES]
   }
 }
 
@@ -384,6 +385,8 @@ export function markAsPaid(id: string, data: PaymentData, actor = "Admin"): void
   if (idx === -1) return
 
   const prev = charges[idx]
+  if (prev.status === "PAGADO") return
+
   const actionLabel =
     data.method === "STRIPE"
       ? "PAGO CONFIRMADO VÍA STRIPE"
@@ -399,6 +402,7 @@ export function markAsPaid(id: string, data: PaymentData, actor = "Admin"): void
     speiClabe:           data.speiClabe,
     speiBank:            data.speiBank,
     receivedBy:          data.receivedBy,
+    receivedDate:        data.receivedDate,
     notes: data.notes ?? prev.notes,
     history: [
       ...prev.history,
