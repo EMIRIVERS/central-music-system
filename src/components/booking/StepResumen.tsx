@@ -13,6 +13,7 @@ interface StepResumenProps {
   onMemberChange: (memberId: string, memberName: string) => void
   onConfirm: () => void
   onBack: () => void
+  readonlyMember?: boolean
 }
 
 export default function StepResumen({
@@ -21,6 +22,7 @@ export default function StepResumen({
   onMemberChange,
   onConfirm,
   onBack,
+  readonlyMember = false,
 }: StepResumenProps) {
   const yearMonth = new Date().toISOString().slice(0, 7)
   const hoursUsed = getMemberMonthlyHours(selectedMemberId, yearMonth)
@@ -56,29 +58,42 @@ export default function StepResumen({
         RESUMEN DE RESERVA
       </div>
 
-      {/* Member selector */}
+      {/* Member selector / static name */}
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <label style={{ fontSize: 10, fontFamily: "monospace", letterSpacing: "0.15em", color: "rgba(248,252,253,0.4)" }}>
           MIEMBRO
         </label>
-        <Select
-          value={selectedMemberId}
-          onValueChange={(id) => {
-            const m = mockMembers.find((m: Member) => m.id === id)
-            if (m) onMemberChange(m.id, m.name)
-          }}
-        >
-          <SelectTrigger style={{ background: "transparent", border: "1px solid rgba(255,255,255,0.2)", color: "#f8fcfd", fontFamily: "monospace", fontSize: 13 }}>
-            <SelectValue placeholder="Selecciona un miembro" />
-          </SelectTrigger>
-          <SelectContent style={{ background: "#000b13", border: "1px solid rgba(255,255,255,0.15)" }}>
-            {mockMembers.map((m: Member) => (
-              <SelectItem key={m.id} value={m.id} style={{ color: "#f8fcfd", fontFamily: "monospace", fontSize: 12 }}>
-                {m.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        {readonlyMember ? (
+          <div style={{
+            padding: "10px 12px",
+            border: "1px solid rgba(255,255,255,0.12)",
+            fontFamily: "monospace",
+            fontSize: 13,
+            color: "#f8fcfd",
+            background: "rgba(255,255,255,0.03)",
+          }}>
+            {booking.memberName}
+          </div>
+        ) : (
+          <Select
+            value={selectedMemberId}
+            onValueChange={(id) => {
+              const m = mockMembers.find((m: Member) => m.id === id)
+              if (m) onMemberChange(m.id, m.name)
+            }}
+          >
+            <SelectTrigger style={{ background: "transparent", border: "1px solid rgba(255,255,255,0.2)", color: "#f8fcfd", fontFamily: "monospace", fontSize: 13 }}>
+              <SelectValue placeholder="Selecciona un miembro" />
+            </SelectTrigger>
+            <SelectContent style={{ background: "#000b13", border: "1px solid rgba(255,255,255,0.15)" }}>
+              {mockMembers.map((m: Member) => (
+                <SelectItem key={m.id} value={m.id} style={{ color: "#f8fcfd", fontFamily: "monospace", fontSize: 12 }}>
+                  {m.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
       </div>
 
       {/* Booking details */}

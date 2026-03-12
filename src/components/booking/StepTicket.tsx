@@ -8,9 +8,10 @@ import { formatDateES, formatHour } from "@/lib/bookingTypes"
 
 interface StepTicketProps {
   booking: Booking
+  backPath?: string
 }
 
-export default function StepTicket({ booking }: StepTicketProps) {
+export default function StepTicket({ booking, backPath = "/reservas" }: StepTicketProps) {
   const ticketRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
   const qrValue = JSON.stringify(booking.qrPayload)
@@ -109,7 +110,7 @@ export default function StepTicket({ booking }: StepTicketProps) {
       {/* Action buttons */}
       <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
         <ActionBtn onClick={handleDownload}>DESCARGAR TICKET</ActionBtn>
-        <ActionBtn onClick={() => navigate("/reservas")} primary>VOLVER AL CALENDARIO</ActionBtn>
+        <ActionBtn onClick={() => navigate(backPath)} primary>VOLVER AL CALENDARIO</ActionBtn>
       </div>
     </div>
   )
