@@ -30,7 +30,7 @@ function UserOrderDetail({ order, onClose, onRefresh }: UserOrderDetailProps) {
   // Reset state when order changes
   useEffect(() => {
     setConfirming(false)
-  }, [order?.id])
+  }, [order?.id, order?.status])
 
   if (!order) return null
 
@@ -40,7 +40,6 @@ function UserOrderDetail({ order, onClose, onRefresh }: UserOrderDetailProps) {
     setConfirming(true)
     advanceOrderStatus(order.id, "artist")
     onRefresh()
-    setConfirming(false)
     import("sonner").then(({ toast }) =>
       toast.success("RECEPCIÓN CONFIRMADA", { description: `${order.id} marcado como COMPLETADO` })
     )
