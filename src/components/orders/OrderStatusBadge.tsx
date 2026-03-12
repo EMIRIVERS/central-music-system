@@ -21,7 +21,7 @@ export function OrderStatusBadge({ status }: OrderStatusBadgeProps) {
         STATUS_STYLES[status],
       ].join(" ")}
     >
-      {status.replace("_", " ")}
+      {status.replaceAll("_", " ")}
     </span>
   )
 }

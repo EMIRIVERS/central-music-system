@@ -21,6 +21,7 @@ export function OrderProgressDots({ status, size = "sm" }: OrderProgressDotsProp
           return (
             <div key={s} className="flex items-center flex-1 last:flex-none">
               {/* Dot */}
+              {/* rounded-full intentional: dots are visually circular even though project uses --radius:0px */}
               <div
                 className={[
                   dotSz,
@@ -58,13 +59,13 @@ export function OrderProgressDots({ status, size = "sm" }: OrderProgressDotsProp
             <div key={s} className="flex flex-col items-center flex-1 last:flex-none">
               <span
                 className={[
-                  "text-[7px] font-mono tracking-widest text-center leading-tight",
+                  "text-[8px] font-mono tracking-widest text-center leading-tight",
                   !isCancelled && i === currentIdx
                     ? "text-foreground font-bold"
                     : "text-muted-foreground",
                 ].join(" ")}
               >
-                {s.replace("_", " ")}
+                {s.replaceAll("_", " ")}
               </span>
             </div>
           ))}
