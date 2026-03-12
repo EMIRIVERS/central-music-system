@@ -201,13 +201,13 @@ export function advanceOrderStatus(
   saveOrders(orders)
 }
 
-export function cancelOrder(id: string, note?: string): void {
+export function cancelOrder(id: string, note?: string, actor: "admin" | "artist" = "admin"): void {
   const orders = loadOrders()
   const idx = orders.findIndex((o) => o.id === id)
   if (idx === -1) return
   const order = orders[idx]
   if (order.status === "CANCELADO" || order.status === "COMPLETADO") return
-  const event: OrderEvent = { status: "CANCELADO", date: nowStr(), actor: "admin", note }
+  const event: OrderEvent = { status: "CANCELADO", date: nowStr(), actor, note }
   orders[idx] = { ...order, status: "CANCELADO", timeline: [...order.timeline, event] }
   saveOrders(orders)
 }
@@ -229,9 +229,11 @@ export function getActiveCount(): number {
 }
 
 export function getCompletedMTD(yearMonth: string): number {
-  return loadOrders().filter(
-    (o) => o.status === "COMPLETADO" && o.createdAt.startsWith(yearMonth)
-  ).length
+  return loadOrders().filter((o) => {
+    if (o.status !== "COMPLETADO") return false
+    const completedEvent = [...o.timeline].reverse().find((e) => e.status === "COMPLETADO")
+    return completedEvent ? completedEvent.date.startsWith(yearMonth) : false
+  }).length
 }
 
 export function getOverdueCount(): number {
