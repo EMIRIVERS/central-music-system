@@ -306,6 +306,18 @@ function loadCharges(): Charge[] {
   }
 }
 
+/** Like loadCharges but returns [] instead of SEED_CHARGES when no key exists.
+ *  Used by write operations so seed data is not persisted on first write. */
+function loadStoredCharges(): Charge[] {
+  try {
+    const raw = localStorage.getItem(CHARGES_KEY)
+    if (!raw) return []
+    return JSON.parse(raw) as Charge[]
+  } catch {
+    return []
+  }
+}
+
 function saveCharges(charges: Charge[]): void {
   localStorage.setItem(CHARGES_KEY, JSON.stringify(charges))
 }
@@ -340,7 +352,7 @@ export function createCharge(charge: Charge): { ok: boolean; error?: string } {
   if (!charge.client) return { ok: false, error: "Cliente requerido" }
   if (!charge.concept) return { ok: false, error: "Concepto requerido" }
   if (!charge.amount || charge.amount <= 0) return { ok: false, error: "Monto inválido" }
-  const charges = loadCharges()
+  const charges = loadStoredCharges()
   charges.unshift(charge) // newest first
   saveCharges(charges)
   return { ok: true }
