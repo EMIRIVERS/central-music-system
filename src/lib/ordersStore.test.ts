@@ -89,6 +89,7 @@ describe("advanceOrderStatus", () => {
     advanceOrderStatus("ORD-TEST", "admin")
     const order = getOrders().find((o) => o.id === "ORD-TEST")!
     expect(order.status).toBe("ENTREGADO") // unchanged
+    expect(order.timeline.length).toBe(2) // no new event appended — timeline.length should still be 2
   })
 
   it("allows artist to advance ENTREGADO → COMPLETADO", () => {
@@ -117,6 +118,7 @@ describe("cancelOrder", () => {
     expect(order.status).toBe("CANCELADO")
     expect(order.timeline.at(-1)?.status).toBe("CANCELADO")
     expect(order.timeline.at(-1)?.note).toBe("Cliente canceló")
+    expect(order.timeline.at(-1)?.actor).toBe("admin")
   })
 
   it("does not cancel a COMPLETADO order", () => {
@@ -142,6 +144,13 @@ describe("updateOrderNotes", () => {
     const order = getOrders().find((o) => o.id === "ORD-TEST")!
     expect(order.notes).toBe("Nota interna del admin")
     expect(order.timeline.length).toBe(1) // unchanged
+  })
+
+  it("does nothing for unknown id", () => {
+    createOrder(makeOrder())
+    updateOrderNotes("ORD-NOPE", "should not save")
+    const order = getOrders().find((o) => o.id === "ORD-TEST")!
+    expect(order.notes).toBeUndefined()
   })
 })
 
