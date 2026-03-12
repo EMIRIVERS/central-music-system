@@ -222,7 +222,7 @@ export function updateOrderNotes(id: string, notes: string): void {
 
 // ── Analytics helpers ─────────────────────────────────────────────────────────
 
-const ACTIVE_STATUSES: OrderStatus[] = ["SOLICITADO", "RECIBIDO", "EN_PROCESO", "ENTREGADO"]
+export const ACTIVE_STATUSES: OrderStatus[] = ["SOLICITADO", "RECIBIDO", "EN_PROCESO", "ENTREGADO"]
 
 export function getActiveCount(): number {
   return loadOrders().filter((o) => ACTIVE_STATUSES.includes(o.status)).length

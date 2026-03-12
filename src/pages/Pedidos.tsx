@@ -1,5 +1,5 @@
 // src/pages/Pedidos.tsx
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import {
   Package, Plus, ChevronRight,
@@ -13,9 +13,10 @@ import { EtherealShadow } from "@/components/ui/etheral-shadow"
 import {
   getOrders, createOrder, advanceOrderStatus, cancelOrder,
   updateOrderNotes, getActiveCount, getCompletedMTD, getOverdueCount,
-  generateOrderId, nextStatus,
+  generateOrderId, nextStatus, ACTIVE_STATUSES,
   type Order, type OrderStatus,
 } from "@/lib/ordersStore"
+import { nowStr } from "@/lib/finanzasStore"
 import { OrderProgressDots } from "@/components/orders/OrderProgressDots"
 import { OrderStatusBadge }  from "@/components/orders/OrderStatusBadge"
 
@@ -54,7 +55,7 @@ function NuevoPedidoSheet({ open, onOpenChange, onCreated }: NuevoPedidoSheetPro
       dueDate:     fechaLimite || undefined,
       chargeId:    chargeId   || undefined,
       notes:       notas      || undefined,
-      timeline: [{ status: "SOLICITADO", date: new Date().toISOString().replace("T", " ").substring(0, 16), actor: "admin" }],
+      timeline: [{ status: "SOLICITADO", date: nowStr(), actor: "admin" }],
     })
     if (result.ok) {
       onCreated()
@@ -119,15 +120,18 @@ function OrderDetailSheet({ order, onClose, onRefresh }: OrderDetailSheetProps) 
   const [adminNotes,       setAdminNotes]        = useState(order?.notes ?? "")
   const [notesSaved,       setNotesSaved]        = useState(false)
 
-  // Sync notes when order changes
-  if (order && adminNotes !== (order.notes ?? "") && !notesSaved) {
-    setAdminNotes(order.notes ?? "")
-  }
+  // Reset all local state when switching to a different order
+  useEffect(() => {
+    setAdminNotes(order?.notes ?? "")
+    setNotesSaved(false)
+    setShowDeliveryNote(false)
+    setDeliveryNote("")
+  }, [order?.id])
 
   if (!order) return null
 
   const next = nextStatus(order.status, "admin")
-  const canAdvance = next !== null && order.status !== "COMPLETADO" && order.status !== "CANCELADO"
+  const canAdvance = next !== null
   const advancingToEntregado = next === "ENTREGADO"
 
   const handleAdvance = () => {
@@ -306,8 +310,6 @@ function OrderDetailSheet({ order, onClose, onRefresh }: OrderDetailSheetProps) 
 // ── Main Component ────────────────────────────────────────────────────────────
 
 type TabType = "ACTIVOS" | "COMPLETADOS" | "CANCELADOS" | "TODOS"
-
-const ACTIVE_STATUSES: OrderStatus[] = ["SOLICITADO", "RECIBIDO", "EN_PROCESO", "ENTREGADO"]
 
 export default function Pedidos() {
   const [orders,        setOrders]        = useState<Order[]>(getOrders())
