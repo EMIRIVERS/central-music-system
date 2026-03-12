@@ -51,6 +51,47 @@
 
 @layer base {
   :root {
+    --background: 40 20% 97%;         /* Cálido Off-White */
+    --foreground: 0 0% 0%;             /* #000000 Negro puro */
+
+    --card: 40 20% 97%;
+    --card-foreground: 0 0% 0%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+
+    --primary: 233 87% 49%;            /* #1036E7 Azul */
+    --primary-foreground: 192 71% 98%;
+
+    --secondary: 207 20% 92%;
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 207 20% 92%;
+    --muted-foreground: 210 10% 45%;
+
+    --accent: 35 91% 62%;              /* #F7A746 Naranja */
+    --accent-foreground: 207 100% 4%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 192 71% 98%;
+
+    --border: 207 20% 85%;
+    --input: 207 20% 85%;
+    --ring: 233 87% 49%;
+
+    --radius: 0px;
+
+    --sidebar-background: 40 20% 97%;
+    --sidebar-foreground: 0 0% 0%;
+    --sidebar-primary: 35 91% 62%;
+    --sidebar-primary-foreground: 207 100% 4%;
+    --sidebar-accent: 207 20% 90%;
+    --sidebar-accent-foreground: 0 0% 0%;
+    --sidebar-border: 207 20% 85%;
+    --sidebar-ring: 233 87% 49%;
+  }
+
+  .dark {
     --background: 0 0% 0%;              /* #000000 Negro puro */
     --foreground: 192 71% 98%;         /* #F8FCFD */
 
@@ -131,4 +172,62 @@
 ::selection {
   background: hsl(233 87% 49%);
   color: hsl(192 71% 98%);
+}
+
+/* ── react-day-picker theme (CSS variable–aware) ───────── */
+.rdp {
+  --rdp-cell-size: 36px;
+  --rdp-accent-color: hsl(var(--accent));
+  --rdp-background-color: hsl(var(--accent) / 0.1);
+  font-family: 'Apercu Mono Pro', monospace !important;
+  color: hsl(var(--foreground));
+  margin: 0;
+}
+.rdp-caption_label {
+  font-family: 'Apercu Mono Pro', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: hsl(var(--foreground));
+}
+.rdp-nav_button {
+  color: hsl(var(--foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+.rdp-nav_button:hover:not([disabled]) {
+  background: hsl(var(--foreground) / 0.08) !important;
+}
+.rdp-head_cell {
+  font-family: 'Apercu Mono Pro', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: hsl(var(--muted-foreground));
+}
+.rdp-day {
+  font-family: 'Apercu Mono Pro', monospace;
+  font-size: 11px;
+  color: hsl(var(--foreground));
+  border-radius: 0 !important;
+}
+.rdp-button:hover:not([disabled]):not(.rdp-day_selected) {
+  background: hsl(var(--foreground) / 0.08) !important;
+  border-radius: 0 !important;
+}
+.rdp-day_selected:not([disabled]) {
+  background: hsl(var(--accent)) !important;
+  color: hsl(var(--accent-foreground)) !important;
+  border-radius: 0 !important;
+}
+.rdp-day_today:not(.rdp-day_selected) {
+  border: 1px solid hsl(var(--accent) / 0.5) !important;
+  border-radius: 0 !important;
+  color: hsl(var(--foreground));
+}
+.rdp-day[disabled] {
+  color: hsl(var(--muted-foreground) / 0.4);
+  opacity: 0.4;
 }

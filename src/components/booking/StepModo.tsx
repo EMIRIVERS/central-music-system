@@ -1,91 +1,66 @@
 // src/components/booking/StepModo.tsx
+import { motion } from "framer-motion"
 import type { SessionMode } from "@/lib/bookingTypes"
 
 interface StepModoProps {
   onSelect: (mode: SessionMode) => void
 }
 
+const MODES = [
+  {
+    id: "reserva" as SessionMode,
+    badge: "AGENDA",
+    title: "RESERVAR HORARIO",
+    desc: "Agenda un estudio en fecha y hora específica",
+  },
+  {
+    id: "libre" as SessionMode,
+    badge: "WALK-IN",
+    title: "SESIÓN LIBRE",
+    desc: "Sin horario fijo — el contador inicia al activar el kiosk. Se descuenta al cerrar.",
+  },
+]
+
 export default function StepModo({ onSelect }: StepModoProps) {
   return (
-    <div className="flex flex-col gap-4 w-full max-w-xl mx-auto">
-      <h2
-        style={{
-          fontSize: 11,
-          letterSpacing: "0.2em",
-          color: "rgba(248,252,253,0.5)",
-          fontFamily: "monospace",
-          marginBottom: 24,
-          textTransform: "uppercase",
-        }}
-      >
-        SELECCIONA EL TIPO DE SESIÓN
-      </h2>
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <p className="text-[10px] font-mono text-muted-foreground tracking-[0.3em] uppercase mb-6">
+        Selecciona el tipo de sesión
+      </p>
 
-      {/* RESERVAR HORARIO */}
-      <button
-        onClick={() => onSelect("reserva")}
-        style={{
-          width: "100%",
-          padding: "32px 24px",
-          border: "1px solid rgba(248,252,253,0.2)",
-          background: "transparent",
-          color: "#f8fcfd",
-          cursor: "pointer",
-          display: "flex",
-          flexDirection: "column",
-          gap: 8,
-          textAlign: "left",
-          transition: "border-color 0.15s, background 0.15s",
-        }}
-        onMouseEnter={(e) => {
-          ;(e.currentTarget as HTMLButtonElement).style.borderColor = "#f7a746"
-          ;(e.currentTarget as HTMLButtonElement).style.background = "rgba(247,167,70,0.04)"
-        }}
-        onMouseLeave={(e) => {
-          ;(e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(248,252,253,0.2)"
-          ;(e.currentTarget as HTMLButtonElement).style.background = "transparent"
-        }}
-      >
-        <span style={{ fontSize: 18, fontFamily: "monospace", fontWeight: "bold", letterSpacing: "0.1em" }}>
-          RESERVAR HORARIO
-        </span>
-        <span style={{ fontSize: 12, color: "rgba(248,252,253,0.4)", fontFamily: "monospace" }}>
-          Agenda un estudio en fecha y hora específica
-        </span>
-      </button>
-
-      {/* SESIÓN LIBRE */}
-      <button
-        onClick={() => onSelect("libre")}
-        style={{
-          width: "100%",
-          padding: "32px 24px",
-          border: "1px solid rgba(248,252,253,0.2)",
-          background: "transparent",
-          color: "#f8fcfd",
-          cursor: "pointer",
-          display: "flex",
-          flexDirection: "column",
-          gap: 8,
-          textAlign: "left",
-          transition: "border-color 0.15s, background 0.15s",
-        }}
-        onMouseEnter={(e) => {
-          ;(e.currentTarget as HTMLButtonElement).style.borderColor = "#f7a746"
-          ;(e.currentTarget as HTMLButtonElement).style.background = "rgba(247,167,70,0.04)"
-        }}
-        onMouseLeave={(e) => {
-          ;(e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(248,252,253,0.2)"
-          ;(e.currentTarget as HTMLButtonElement).style.background = "transparent"
-        }}
-      >
-        <span style={{ fontSize: 18, fontFamily: "monospace", fontWeight: "bold", letterSpacing: "0.1em" }}>
-          SESIÓN LIBRE
-        </span>
-        <span style={{ fontSize: 12, color: "rgba(248,252,253,0.4)", fontFamily: "monospace" }}>
-          Sin horario fijo — el contador inicia al activar el kiosk. Se descuenta al cerrar.
-        </span>
-      </button>
-    </div>
+      <div className="space-y-3">
+        {MODES.map((m, i) => (
+          <motion.div
+            key={m.id}
+            initial={{ opacity: 0, x: -8 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.1 + i * 0.08, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            onClick={() => onSelect(m.id)}
+            className="group border border-border hover:border-foreground/40 bg-background hover:bg-foreground/[0.025] transition-all duration-200 cursor-pointer p-6 flex items-center justify-between"
+          >
+            <div>
+              <div className="mb-3">
+                <span className="text-[9px] font-mono tracking-[0.25em] text-muted-foreground border border-border px-2 py-0.5">
+                  {m.badge}
+                </span>
+              </div>
+              <h3 className="font-display font-bold text-xl tracking-tight text-foreground mb-1.5">
+                {m.title}
+              </h3>
+              <p className="text-[12px] font-mono text-muted-foreground leading-relaxed max-w-sm">
+                {m.desc}
+              </p>
+            </div>
+            <span className="text-foreground/20 group-hover:text-accent transition-colors duration-200 text-2xl font-display font-bold ml-8 flex-shrink-0">
+              →
+            </span>
+          </motion.div>
+        ))}
+      </div>
+    </motion.div>
   )
 }

@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \"from PIL import Image; img = Image.open\\(''src/assets/kiosk-simulation-horizontal.png''\\); print\\(img.size, img.mode\\)\")",
+      "Bash(node -e \"const {execSync}=require\\(''child_process''\\);try{const out=execSync\\(''magick identify -format \"\"%wx%h\"\" src/assets/kiosk-simulation-horizontal.png 2>/dev/null''\\);console.log\\(out.toString\\(\\)\\)}catch\\(e\\){console.log\\(''error''\\)}\")",
+      "Bash(node -e \":*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(npm run:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(bun run:*)",
+      "Bash(git -C C:/Users/emiri/visual-harmony-manager log --oneline -10)",
+      "Bash(bun add:*)",
+      "Bash(bun test:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx vitest:*)",
+      "Bash(git -C /c/Users/emiri/visual-harmony-manager add src/pages/user/UserPagos.tsx)",
+      "Bash(git -C:*)"
+    ]
+  }
+}

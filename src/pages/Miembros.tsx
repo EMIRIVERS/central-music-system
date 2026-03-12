@@ -1,21 +1,25 @@
 import { useState } from "react";
-import { Search, Plus, ChevronRight, Grid3X3, List } from "lucide-react";
+import { motion } from "framer-motion";
+import { Search, Plus, ChevronRight, Grid3X3, List, ExternalLink, Music2, FolderArchive, Link as LinkIcon } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { EtherealShadow } from "@/components/ui/etheral-shadow";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Label } from "@/components/ui/label";
 
-// Member images
 import member01 from "@/assets/member-01.jpg";
 import member02 from "@/assets/member-02.jpg";
 import member03 from "@/assets/member-03.jpg";
 import member04 from "@/assets/member-04.jpg";
-import member05 from "@/assets/member-05.jpg";
+import memberAlak from "@/assets/member-alak.jpg";
 import member06 from "@/assets/member-06.jpg";
-import member07 from "@/assets/member-07.jpg";
+import memberRelsb from "@/assets/member-relsb.jpg";
 import member08 from "@/assets/member-08.jpg";
-import member09 from "@/assets/member-09.jpg";
+import memberGabito from "@/assets/member-gabito.jfif";
 import member10 from "@/assets/member-10.jpg";
-import member11 from "@/assets/member-11.jpg";
+import memberJpi from "@/assets/member-jpi.jpg";
 import member12 from "@/assets/member-12.jpg";
 import memberOctavio from "@/assets/member-octavio.jpg";
 import memberOnyx from "@/assets/member-onyx.jpg";
@@ -23,7 +27,7 @@ import memberOnyx from "@/assets/member-onyx.jpg";
 type MemberStatus = "activo" | "reservado" | "pendiente";
 type PlanType = "VIP 001" | "VIP 003" | "VIP 005" | "PLAN 002" | "PLAN 003";
 
-interface Member {
+export interface Member {
   id: string;
   name: string;
   artistProfile: string;
@@ -35,23 +39,18 @@ interface Member {
   phone: string;
   img: string;
   spec: string;
+  spotify?: string;
+  demos?: { title: string; url: string }[];
+  materials?: { title: string; size: string }[];
 }
 
-const mockMembers: Member[] = [
-  { id: "1", name: "Octavio Cuadras", artistProfile: "Producer / DJ", status: "activo", plan: "VIP 001", joinDate: "2025-01-15", hoursUsed: 28, email: "octavio@email.com", phone: "+52 55 1234 5678", img: memberOctavio, spec: "ARUE" },
-  { id: "2", name: "Onyx OD", artistProfile: "Vocalist", status: "activo", plan: "VIP 001", joinDate: "2025-03-01", hoursUsed: 35, email: "onyx@email.com", phone: "+52 55 2345 6789", img: memberOnyx, spec: "ARUE" },
-  { id: "3", name: "Ana Martínez", artistProfile: "Producer", status: "activo", plan: "VIP 001", joinDate: "2026-02-20", hoursUsed: 12, email: "ana@email.com", phone: "+52 55 3456 7890", img: member01, spec: "RES. NO." },
-  { id: "4", name: "Carlos Ruiz", artistProfile: "Beatmaker", status: "activo", plan: "VIP 001", joinDate: "2025-06-01", hoursUsed: 40, email: "carlos@email.com", phone: "+52 55 4567 8901", img: member02, spec: "RES. NO. 15 V" },
-  { id: "5", name: "Sofía Chen", artistProfile: "Sound Engineer", status: "activo", plan: "VIP 005", joinDate: "2025-08-10", hoursUsed: 22, email: "sofia@email.com", phone: "+52 55 5678 9012", img: member03, spec: "Test reconnect" },
-  { id: "6", name: "Valentina Ríos", artistProfile: "DJ", status: "activo", plan: "VIP 001", joinDate: "2025-04-15", hoursUsed: 18, email: "valentina@email.com", phone: "+52 55 6789 0123", img: member04, spec: "ARUE" },
-  { id: "7", name: "Diego Hernández", artistProfile: "Instrumentalist", status: "activo", plan: "VIP 001", joinDate: "2024-11-10", hoursUsed: 30, email: "diego@email.com", phone: "+52 55 7890 1234", img: member05, spec: "RES. NO." },
-  { id: "8", name: "María López", artistProfile: "Vocalist / Songwriter", status: "reservado", plan: "PLAN 002", joinDate: "2025-02-20", hoursUsed: 15, email: "maria@email.com", phone: "+52 55 8901 2345", img: member06, spec: "Test reconnect" },
-  { id: "9", name: "Luis Morales", artistProfile: "Rapper / Lyricist", status: "activo", plan: "VIP 003", joinDate: "2026-03-05", hoursUsed: 8, email: "luis@email.com", phone: "+52 55 9012 3456", img: member07, spec: "Test reconnect" },
-  { id: "10", name: "Andrea Vega", artistProfile: "Singer", status: "activo", plan: "VIP 003", joinDate: "2025-09-01", hoursUsed: 25, email: "andrea@email.com", phone: "+52 55 0123 4567", img: member08, spec: "RES. NO. 15 V" },
-  { id: "11", name: "Roberto Silva", artistProfile: "Mixing Engineer", status: "reservado", plan: "PLAN 002", joinDate: "2025-07-12", hoursUsed: 33, email: "roberto@email.com", phone: "+52 55 1234 0000", img: member09, spec: "CAT NO. 0.0 MB/s" },
-  { id: "12", name: "Camila Torres", artistProfile: "Producer", status: "reservado", plan: "PLAN 003", joinDate: "2025-11-20", hoursUsed: 10, email: "camila@email.com", phone: "+52 55 2345 0000", img: member10, spec: "Test reconnect" },
-  { id: "13", name: "Fernando Díaz", artistProfile: "Guitarist", status: "activo", plan: "VIP 001", joinDate: "2025-05-30", hoursUsed: 20, email: "fernando@email.com", phone: "+52 55 3456 0000", img: member11, spec: "RES. NO. 15 V" },
-  { id: "14", name: "Isabela Rojas", artistProfile: "Vocalist", status: "activo", plan: "VIP 001", joinDate: "2025-10-05", hoursUsed: 16, email: "isabela@email.com", phone: "+52 55 4567 0000", img: member12, spec: "CAT NO. 0.0 MB/s" },
+export const mockMembers: Member[] = [
+  { id: "1", name: "Octavio Cuadras", artistProfile: "Producer / DJ", status: "activo", plan: "VIP 001", joinDate: "2025-01-15", hoursUsed: 28, email: "octavio@email.com", phone: "+52 55 1234 5678", img: memberOctavio, spec: "ARUE", spotify: "https://open.spotify.com/artist/dummy", demos: [{title: "Beat 01 - Draft", url: "#"}, {title: "Collab Idea", url: "#"}], materials: [{title: "Press Kit 2025", size: "15MB"}, {title: "Logo Pack", size: "4MB"}] },
+  { id: "2", name: "Onyx OD", artistProfile: "Vocalist", status: "activo", plan: "VIP 001", joinDate: "2025-03-01", hoursUsed: 35, email: "onyx@email.com", phone: "+52 55 2345 6789", img: memberOnyx, spec: "ARUE", spotify: "https://open.spotify.com/artist/dummy", demos: [], materials: [] },
+  { id: "3", name: "Alak", artistProfile: "Vocalist", status: "activo", plan: "VIP 001", joinDate: "2026-03-01", hoursUsed: 15, email: "alak@email.com", phone: "+52 55 9999 8888", img: memberAlak, spec: "NEW ARTIST" },
+  { id: "4", name: "Rels B", artistProfile: "Vocalist / Writer", status: "activo", plan: "VIP 001", joinDate: "2026-03-05", hoursUsed: 20, email: "rels@email.com", phone: "+52 55 7777 6666", img: memberRelsb, spec: "NEW ARTIST" },
+  { id: "5", name: "Gabito Ballesteros", artistProfile: "Artist", status: "activo", plan: "VIP 001", joinDate: "2026-03-08", hoursUsed: 10, email: "gabito@email.com", phone: "+52 55 5555 4444", img: memberGabito, spec: "NEW ARTIST" },
+  { id: "6", name: "JP-I", artistProfile: "Producer", status: "activo", plan: "VIP 001", joinDate: "2026-03-10", hoursUsed: 5, email: "jp@email.com", phone: "+52 55 3333 2222", img: memberJpi, spec: "NEW ARTIST" },
 ];
 
 const statusBadge: Record<MemberStatus, { label: string; className: string }> = {
@@ -69,20 +68,35 @@ const paymentDot: Record<string, string> = {
 };
 
 export default function Miembros() {
+  const [members, setMembers] = useState<Member[]>(mockMembers);
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<Member | null>(null);
   const [view, setView] = useState<"gallery" | "table">("gallery");
-  const filtered = mockMembers.filter(
+  const filtered = members.filter(
     (m) =>
       m.name.toLowerCase().includes(search.toLowerCase()) ||
       m.artistProfile.toLowerCase().includes(search.toLowerCase())
   );
-  const activos = mockMembers.filter((m) => m.status === "activo").length;
+  const activos = members.filter((m) => m.status === "activo").length;
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: { 
+      opacity: 1, 
+      transition: { staggerChildren: 0.1, delayChildren: 0.1 } 
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const } }
+  };
 
   return (
-    <div className="px-4 lg:px-8 py-10">
+    <div className="px-4 lg:px-8 py-6 lg:py-10">
+      <motion.div variants={containerVariants} initial="hidden" animate="visible">
       {/* Hero */}
-      <div className="border-b border-border pb-10">
+      <motion.div variants={itemVariants} className="border-b border-border pb-10">
         <span className="text-[10px] font-mono text-muted-foreground tracking-[0.3em]">
           MIEMBROS
         </span>
@@ -94,10 +108,26 @@ export default function Miembros() {
             /50
           </span>
         </div>
+      </motion.div>
+
+      {/* Brutalist Grid Background */}
+      <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-0" style={{ backgroundSize: '40px 40px', backgroundImage: 'linear-gradient(to right, rgba(0,0,0,0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.1) 1px, transparent 1px)' }} />
+      
+      {/* GLOBAL GRAIN / NOISE LAYER (Explicit) */}
+      <div className="fixed inset-0 pointer-events-none opacity-[0.02] z-[2] mix-blend-multiply" 
+           style={{ backgroundImage: 'url("https://framerusercontent.com/images/g0QcWrxr87K0ufOxIUFBakwYA8.png")', backgroundSize: '100px 100px' }} />
+
+      <div className="fixed inset-0 pointer-events-none z-[1]">
+        <EtherealShadow
+          color="hsla(var(--foreground), 0.18)"
+          animation={{ scale: 80, speed: 40 }}
+          noise={{ opacity: 0.1, scale: 0.5 }}
+          sizing="fill"
+        />
       </div>
 
       {/* Controls */}
-      <div className="flex items-center justify-between py-6 border-b border-border">
+      <motion.div variants={itemVariants} className="flex items-center justify-between py-6 border-b border-border">
         <div className="relative max-w-sm">
           <Search className="absolute left-0 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
@@ -123,29 +153,87 @@ export default function Miembros() {
               <List className="h-4 w-4" />
             </button>
           </div>
-          <Button
-            variant="ghost"
-            className="text-[10px] font-mono tracking-[0.2em] text-primary hover:text-accent hover:bg-transparent gap-2 px-0"
-          >
-            <Plus className="h-3 w-3" />
-            NUEVO
-          </Button>
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button className="rounded-none text-[10px] font-mono tracking-[0.2em] px-6 h-10 bg-foreground text-background hover:bg-foreground/90 shadow-lg">
+                <Plus className="h-4 w-4 mr-2" />
+                NUEVO MIEMBRO
+              </Button>
+            </SheetTrigger>
+            <SheetContent className="bg-background border-l border-border w-full sm:max-w-md p-8 sm:p-12 overflow-y-auto">
+              <SheetHeader className="mb-12">
+                <SheetTitle className="text-[clamp(1.5rem,3vw,2.5rem)] font-display font-bold tracking-tighter text-foreground leading-none">
+                  NUEVO MIEMBRO
+                </SheetTitle>
+              </SheetHeader>
+              <div className="space-y-8">
+                <div className="space-y-3">
+                  <Label className="text-[10px] font-mono tracking-wider text-muted-foreground">IDENTIFICACIÓN PRINCIPAL</Label>
+                  <Input className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-display text-2xl h-14" placeholder="Nombre completo" />
+                </div>
+                <div className="space-y-3">
+                  <Label className="text-[10px] font-mono tracking-wider text-muted-foreground">ROL / DISCIPLINA</Label>
+                  <Input className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-mono text-sm h-12" placeholder="Ej. Productor / Vocalista" />
+                </div>
+                <div className="space-y-3">
+                  <Label className="text-[10px] font-mono tracking-wider text-muted-foreground">PLAN ASIGNADO</Label>
+                  <Input className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-mono text-sm h-12" placeholder="Ej. VIP 001" />
+                </div>
+                <div className="space-y-3">
+                  <Label className="text-[10px] font-mono tracking-wider text-muted-foreground">CORREO ELECTRÓNICO</Label>
+                  <Input type="email" className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-mono text-sm h-12" placeholder="usuario@dominio.com" />
+                </div>
+                <Button onClick={() => {
+                  setMembers(prev => [{
+                    id: Date.now().toString(),
+                    name: "Nuevo Miembro",
+                    artistProfile: "Pendiente",
+                    status: "activo",
+                    plan: "VIP 001",
+                    joinDate: new Date().toISOString().split('T')[0],
+                    hoursUsed: 0,
+                    email: "mail@ejemplo.com",
+                    phone: "+52 00 0000 0000",
+                    img: member01,
+                    spec: "NUEVO"
+                  }, ...prev]);
+                  import('sonner').then(({ toast }) => {
+                    toast.success("MIEMBRO REGISTRADO", {
+                      description: "El expediente se ha añadido al archivo.",
+                    });
+                  });
+                }} className="w-full rounded-none h-14 text-[12px] font-mono tracking-[0.2em] bg-foreground text-background hover:bg-primary hover:text-primary-foreground transition-colors mt-8">
+                  REGISTRAR EN ARCHIVO
+                </Button>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
-      </div>
+      </motion.div>
 
       {/* ═══ GALLERY VIEW ═══ */}
       {view === "gallery" && (
-        <div className="mt-6">
-          <h2 className="text-[13px] font-display font-bold tracking-[0.15em] text-foreground mb-4">
-            GESTIÓN DE MEMBRESÍAS — ARCHIVO DE IDENTIDADES
-          </h2>
+        <motion.div variants={containerVariants} initial="hidden" animate="visible" className="mt-6">
+          <motion.div variants={itemVariants} className="relative mb-4">
+            <div className="absolute top-1/2 left-0 -translate-y-1/2 text-[8px] font-mono tracking-widest text-muted-foreground/30 hidden sm:block">
+              [SYS-ID // ARCHIVE // GALLERY]
+            </div>
+            <h2 className="text-[13px] font-display font-bold tracking-[0.15em] text-foreground sm:ml-24">
+              GESTIÓN DE MEMBRESÍAS — ARCHIVO DE IDENTIDADES
+            </h2>
+          </motion.div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7">
             {filtered.map((m) => (
-              <div
+              <motion.div
+                variants={itemVariants}
                 key={m.id}
                 onClick={() => setSelected(m)}
-                className="border border-foreground/15 p-0 group cursor-pointer hover:border-foreground/40 transition-colors"
+                className="border border-foreground/15 p-0 group cursor-pointer hover:border-foreground/40 transition-colors relative overflow-hidden bg-background flex flex-col h-full"
               >
+                {/* Spotlight focus effect */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0" style={{ background: 'radial-gradient(400px circle at center, hsla(var(--primary), 0.05), transparent 40%)' }} />
+                
+                <div className="relative z-10 flex flex-col h-full">
                 {/* Photo */}
                 <div className="w-full aspect-square overflow-hidden relative">
                   <img
@@ -156,29 +244,48 @@ export default function Miembros() {
                 </div>
 
                 {/* Status badge */}
-                <div className={`w-full py-1 px-2 text-[8px] font-mono font-bold tracking-[0.1em] ${statusBadge[m.status].className}`}>
+                <div className={`w-full py-1.5 px-3 text-[9px] font-mono font-bold tracking-[0.1em] ${statusBadge[m.status].className}`}>
                   {statusBadge[m.status].label} — {m.plan}
                 </div>
 
-                {/* Spec line */}
-                <div className="px-2 py-1.5 border-t border-foreground/10">
-                  <p className="text-[9px] font-mono text-muted-foreground truncate">{m.spec}</p>
+                {/* Details */}
+                <div className="p-3 border-t border-foreground/10 flex-1 flex flex-col justify-center bg-background">
+                  <h3 className="text-[13px] font-display font-bold text-foreground uppercase tracking-wider truncate">
+                    {m.name}
+                  </h3>
+                  <p className="text-[10px] font-mono text-muted-foreground truncate mt-1">
+                    {m.artistProfile}
+                  </p>
                 </div>
-              </div>
+                </div>
+              </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
       )}
 
       {/* ═══ TABLE VIEW ═══ */}
       {view === "table" && (
-        <div className="mt-6">
+        <motion.div variants={containerVariants} initial="hidden" animate="visible" className="mt-6">
+          <motion.div variants={itemVariants} className="relative mb-6">
+            <div className="absolute top-1/2 left-0 -translate-y-1/2 text-[8px] font-mono tracking-widest text-muted-foreground/30 hidden sm:block">
+              [SYS-ID // ARCHIVE // TABLE]
+            </div>
+            <h2 className="text-[13px] font-display font-bold tracking-[0.15em] text-foreground sm:ml-24">
+              GESTIÓN DE MEMBRESÍAS — ARCHIVO DE IDENTIDADES
+            </h2>
+          </motion.div>
           {filtered.map((m) => (
-            <div
+            <motion.div
+              variants={itemVariants}
               key={m.id}
               onClick={() => setSelected(m)}
-              className="flex items-center justify-between py-5 border-b border-border cursor-pointer group hover:border-primary/40 transition-colors"
+              className="flex items-center justify-between py-5 border-b border-border cursor-pointer group hover:border-primary/40 transition-colors relative overflow-hidden -mx-4 px-4 bg-transparent"
             >
+              {/* Spotlight focus effect */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0" style={{ background: 'radial-gradient(1000px circle at center, hsla(var(--primary), 0.05), transparent 60%)' }} />
+              
+              <div className="relative z-10 flex items-center justify-between w-full">
               <div className="flex items-center gap-5 flex-1 min-w-0">
                 {/* Mini avatar */}
                 <div className="w-10 h-10 border border-foreground/20 overflow-hidden shrink-0">
@@ -205,60 +312,151 @@ export default function Miembros() {
                 </div>
                 <ChevronRight className="h-4 w-4 text-muted-foreground/20 group-hover:text-primary transition-colors" />
               </div>
-            </div>
+              </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       )}
+      </motion.div>
 
       {/* Detail dialog */}
       <Dialog open={!!selected} onOpenChange={() => setSelected(null)}>
-        <DialogContent className="bg-background border border-border rounded-none p-0 max-w-lg">
+        <DialogContent className="bg-background border border-border rounded-none p-0 max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
           {selected && (
-            <div className="p-8">
-              <DialogHeader>
-                <span className="text-[10px] font-mono text-primary tracking-[0.2em]">PERFIL</span>
-                <DialogTitle className="text-3xl font-display font-bold tracking-tighter mt-1">
-                  {selected.name}
-                </DialogTitle>
-                <p className="text-muted-foreground font-light text-[14px]">
-                  {selected.artistProfile}
-                </p>
-              </DialogHeader>
+            <ScrollArea className="flex-1 w-full h-full">
+              <div className="p-8">
+                <DialogHeader>
+                  <span className="text-[10px] font-mono text-primary tracking-[0.2em]">PERFIL</span>
+                  <DialogTitle className="text-3xl font-display font-bold tracking-tighter mt-1">
+                    {selected.name}
+                  </DialogTitle>
+                  <p className="text-muted-foreground font-light text-[14px]">
+                    {selected.artistProfile}
+                  </p>
+                </DialogHeader>
 
-              {/* Photo in dialog */}
-              <div className="mt-6 w-full aspect-[4/3] border border-foreground/15 overflow-hidden">
-                <img src={selected.img} alt={selected.name} className="w-full h-full object-cover" />
-              </div>
+                {/* Photo in dialog */}
+                <div className="mt-6 w-full aspect-[4/3] border border-foreground/15 overflow-hidden relative group">
+                  <img src={selected.img} alt={selected.name} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" />
+                </div>
 
-              <div className="mt-6 space-y-0">
-                {[
-                  { l: "EMAIL", v: selected.email },
-                  { l: "TEL", v: selected.phone },
-                  { l: "INGRESO", v: selected.joinDate },
-                  { l: "ESTADO", v: `${statusBadge[selected.status].label} — ${selected.plan}` },
-                ].map((f) => (
-                  <div key={f.l} className="flex items-center justify-between py-3 border-b border-border">
-                    <span className="text-[10px] font-mono text-muted-foreground tracking-[0.2em]">{f.l}</span>
-                    <span className="text-[13px] text-foreground">{f.v}</span>
+                <div className="mt-6 space-y-0">
+                  {[
+                    { l: "EMAIL", v: selected.email },
+                    { l: "TEL", v: selected.phone },
+                    { l: "INGRESO", v: selected.joinDate },
+                    { l: "ESTADO", v: `${statusBadge[selected.status].label} — ${selected.plan}` },
+                  ].map((f) => (
+                    <div key={f.l} className="flex items-center justify-between py-3 border-b border-border">
+                      <span className="text-[10px] font-mono text-muted-foreground tracking-[0.2em]">{f.l}</span>
+                      <span className="text-[13px] text-foreground">{f.v}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Material y Enlaces Section */}
+                <div className="mt-8 pt-8 border-t border-border">
+                  <h3 className="text-[11px] font-display font-bold tracking-[0.2em] text-foreground mb-4">
+                    MATERIAL Y ENLACES
+                  </h3>
+                  
+                  {/* Spotify */}
+                  <div className="mb-6">
+                    <div className="flex items-center justify-between mb-2">
+                        <Label className="text-[9px] font-mono tracking-widest text-muted-foreground">SPOTIFY PROFILE</Label>
+                        {!selected.spotify && <Button variant="link" className="h-auto p-0 text-[9px] font-mono tracking-widest text-primary">AÑADIR</Button>}
+                    </div>
+                    {selected.spotify ? (
+                        <a href={selected.spotify} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 border border-border group hover:border-primary/50 transition-colors">
+                            <div className="flex items-center gap-3">
+                                <LinkIcon className="h-4 w-4 text-primary" />
+                                <span className="text-[12px] font-mono text-foreground truncate max-w-[200px]">{selected.spotify}</span>
+                            </div>
+                            <ExternalLink className="h-3 w-3 text-muted-foreground group-hover:text-primary transition-colors" />
+                        </a>
+                    ) : (
+                        <div className="p-3 border border-border border-dashed text-center">
+                            <span className="text-[10px] font-mono tracking-widest text-muted-foreground">SIN PERFIL VINCULADO</span>
+                        </div>
+                    )}
                   </div>
-                ))}
-              </div>
-              <div className="mt-8 border-t border-border pt-8">
-                <span className="text-[10px] font-mono text-muted-foreground tracking-[0.2em]">
-                  HORAS ESTE MES
-                </span>
-                <div className="flex items-baseline gap-2 mt-2">
-                  <span className="text-6xl font-display font-bold tracking-tighter">{selected.hoursUsed}</span>
-                  <span className="text-xl text-muted-foreground font-light">/40h</span>
+
+                  {/* Demos */}
+                  <div className="mb-6">
+                    <div className="flex items-center justify-between mb-2">
+                        <Label className="text-[9px] font-mono tracking-widest text-muted-foreground">DEMOS GUARDADOS</Label>
+                        <Button variant="link" className="h-auto p-0 text-[9px] font-mono tracking-widest text-primary"><Plus className="h-3 w-3 mr-1"/> SUBIR</Button>
+                    </div>
+                    {selected.demos && selected.demos.length > 0 ? (
+                        <div className="space-y-2">
+                            {selected.demos.map((demo, idx) => (
+                                <div key={idx} className="flex items-center justify-between p-3 border border-border hover:bg-foreground/5 transition-colors cursor-pointer group">
+                                    <div className="flex items-center gap-3">
+                                        <Music2 className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-colors" />
+                                        <span className="text-[12px] font-mono text-foreground">{demo.title}</span>
+                                    </div>
+                                    <Button variant="ghost" size="icon" className="h-6 w-6 rounded-none">
+                                        <ChevronRight className="h-3 w-3" />
+                                    </Button>
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="p-3 border border-border border-dashed text-center">
+                            <span className="text-[10px] font-mono tracking-widest text-muted-foreground">SIN DEMOS EN ARCHIVO</span>
+                        </div>
+                    )}
+                  </div>
+
+                  {/* Materials */}
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                        <Label className="text-[9px] font-mono tracking-widest text-muted-foreground">OTROS MATERIALES</Label>
+                        <Button variant="link" className="h-auto p-0 text-[9px] font-mono tracking-widest text-primary"><Plus className="h-3 w-3 mr-1"/> SUBIR</Button>
+                    </div>
+                    {selected.materials && selected.materials.length > 0 ? (
+                        <div className="space-y-2">
+                            {selected.materials.map((mat, idx) => (
+                                <div key={idx} className="flex items-center justify-between p-3 border border-border hover:bg-foreground/5 transition-colors cursor-pointer group">
+                                    <div className="flex items-center gap-3">
+                                        <FolderArchive className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-colors" />
+                                        <div>
+                                            <p className="text-[12px] font-mono text-foreground leading-none">{mat.title}</p>
+                                            <p className="text-[9px] font-mono text-muted-foreground mt-1">{mat.size}</p>
+                                        </div>
+                                    </div>
+                                    <Button variant="ghost" size="icon" className="h-6 w-6 rounded-none">
+                                        <ChevronRight className="h-3 w-3" />
+                                    </Button>
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="p-3 border border-border border-dashed text-center">
+                            <span className="text-[10px] font-mono tracking-widest text-muted-foreground">SIN MATERIALES EN ARCHIVO</span>
+                        </div>
+                    )}
+                  </div>
                 </div>
-                <div className="mt-4 h-[2px] bg-border">
-                  <div
-                    className="h-full bg-primary transition-all"
-                    style={{ width: `${Math.min((selected.hoursUsed / 40) * 100, 100)}%` }}
-                  />
+
+                {/* Hours Stats */}
+                <div className="mt-8 border-t border-border pt-8">
+                  <span className="text-[10px] font-mono text-muted-foreground tracking-[0.2em]">
+                    HORAS ESTE MES
+                  </span>
+                  <div className="flex items-baseline gap-2 mt-2">
+                    <span className="text-6xl font-display font-bold tracking-tighter">{selected.hoursUsed}</span>
+                    <span className="text-xl text-muted-foreground font-light">/40h</span>
+                  </div>
+                  <div className="mt-4 h-[2px] bg-border">
+                    <div
+                      className="h-full bg-primary transition-all"
+                      style={{ width: `${Math.min((selected.hoursUsed / 40) * 100, 100)}%` }}
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
+            </ScrollArea>
           )}
         </DialogContent>
       </Dialog>

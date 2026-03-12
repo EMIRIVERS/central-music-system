@@ -1,5 +1,6 @@
 // src/components/booking/StepEspacioTiempo.tsx
 import { useState } from "react"
+import { motion } from "framer-motion"
 import { Lock } from "lucide-react"
 import { DayPicker } from "react-day-picker"
 import "react-day-picker/dist/style.css"
@@ -13,7 +14,7 @@ interface StepEspacioTiempoProps {
   date: string
   startHour: number | null
   duration: number | null
-  isMember?: boolean            // false = lock ROJO (default: true for admin wizard)
+  isMember?: boolean
   onStudioSelect: (id: StudioId) => void
   onDateSelect: (date: string) => void
   onSlotSelect: (startHour: number, duration: number) => void
@@ -34,7 +35,7 @@ const STUDIO_COLORS: Record<StudioId, string> = {
 
 const START_HOURS = Array.from({ length: 13 }, (_, i) => i + 8) // 8..20
 
-function formatHourBlock(h: number) {
+function fmtH(h: number) {
   return `${String(h).padStart(2, "0")}:00`
 }
 
@@ -42,43 +43,41 @@ function isoToDateStr(date: Date): string {
   return date.toISOString().slice(0, 10)
 }
 
+// DayPicker styles using CSS variables — adapts to light/dark
+const rdpStyles = {
+  caption:   { color: "hsl(var(--foreground))", fontFamily: "'Apercu Mono Pro', monospace", fontSize: 12 },
+  day:       { color: "hsl(var(--foreground))", fontFamily: "'Apercu Mono Pro', monospace" },
+  head_cell: { color: "hsl(var(--muted-foreground))", fontFamily: "'Apercu Mono Pro', monospace", fontSize: 10, letterSpacing: "0.12em" },
+  nav_button:{ color: "hsl(var(--foreground))" },
+}
+const rdpModifiers = {
+  selected: { background: "hsl(var(--accent))", color: "hsl(var(--accent-foreground))", borderRadius: 0 },
+  today:    { border: "1px solid hsl(var(--accent) / 0.5)", borderRadius: 0 },
+  busy:     { border: "1px solid hsl(var(--destructive) / 0.6)", color: "hsl(var(--destructive))", borderRadius: 0 },
+}
+
 export default function StepEspacioTiempo({
-  mode,
-  studioId,
-  date,
-  startHour,
-  duration,
+  mode, studioId, date, startHour, duration,
   isMember = true,
-  onStudioSelect,
-  onDateSelect,
-  onSlotSelect,
-  onNext,
-  onBack,
+  onStudioSelect, onDateSelect, onSlotSelect, onNext, onBack,
 }: StepEspacioTiempoProps) {
   const [filterMode, setFilterMode] = useState<FilterMode>("dia")
 
-  // ── Libre mode ──────────────────────────────────────────────────────────
+  // ── Libre mode: studio only ─────────────────────────────────────────────
   if (mode === "libre") {
     return (
-      <div className="flex flex-col gap-6">
-        <Label>SELECCIONA EL ESTUDIO</Label>
-        <StudioGrid
-          selected={studioId}
-          onSelect={onStudioSelect}
-          isMember={isMember}
-        />
-        <NavButtons
-          canContinue={!!studioId}
-          onNext={onNext}
-          onBack={onBack}
-        />
-      </div>
+      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="space-y-6">
+        <SLabel>SELECCIONA EL ESTUDIO</SLabel>
+        <StudioGrid selected={studioId} onSelect={onStudioSelect} isMember={isMember} />
+        <div className="flex gap-3 pt-2">
+          <NavBtn onClick={onBack}>← ATRÁS</NavBtn>
+          <NavBtn onClick={onNext} primary disabled={!studioId}>CONTINUAR →</NavBtn>
+        </div>
+      </motion.div>
     )
   }
 
-  // ── Reserva mode ────────────────────────────────────────────────────────
-
-  // When a date+studio are both chosen, show slot picker
+  // ── Reserva: date + studio both selected → slot picker ──────────────────
   if (date && studioId) {
     const takenSlots = getBookingsForDateAndStudio(date, studioId)
       .filter((b) => b.startHour !== null && b.duration !== null && b.status !== "cancelada" && b.status !== "completada")
@@ -91,17 +90,16 @@ export default function StepEspacioTiempo({
     const canContinue = startHour !== null && duration !== null && duration > 0
 
     return (
-      <div className="flex flex-col gap-6">
-        <div style={{ fontSize: 11, color: "rgba(248,252,253,0.5)", fontFamily: "monospace", letterSpacing: "0.15em" }}>
+      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="space-y-6">
+        <div className="text-[11px] font-mono text-muted-foreground tracking-[0.15em]">
           {studioId} / {date} — SELECCIONA HORARIO
         </div>
 
         {/* Hour grid */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
+        <div className="flex flex-wrap gap-1.5">
           {START_HOURS.map((h) => {
-            const isTaken   = takenSlots.includes(h)
-            const isSelected = startHour !== null && duration !== null &&
-              h >= startHour && h < startHour + duration
+            const isTaken    = takenSlots.includes(h)
+            const isSelected = startHour !== null && duration !== null && h >= startHour && h < startHour + duration
             return (
               <button
                 key={h}
@@ -115,18 +113,14 @@ export default function StepEspacioTiempo({
                     onSlotSelect(h, 1)
                   }
                 }}
-                style={{
-                  width: 64,
-                  height: 40,
-                  border: `1px solid ${isTaken ? "rgba(255,68,68,0.4)" : isSelected ? "#f7a746" : "rgba(255,255,255,0.2)"}`,
-                  background: isTaken ? "rgba(255,68,68,0.08)" : isSelected ? "rgba(247,167,70,0.12)" : "transparent",
-                  color: isTaken ? "rgba(255,68,68,0.5)" : isSelected ? "#f7a746" : "rgba(248,252,253,0.7)",
-                  fontSize: 11,
-                  fontFamily: "monospace",
-                  cursor: isTaken ? "not-allowed" : "pointer",
-                }}
+                className={[
+                  "w-16 h-10 text-[11px] font-mono border transition-all duration-150",
+                  isTaken    ? "border-destructive/30 bg-destructive/10 text-destructive/50 cursor-not-allowed" :
+                  isSelected ? "border-accent bg-accent/10 text-accent" :
+                               "border-border text-foreground/70 hover:border-foreground/40 hover:text-foreground cursor-pointer",
+                ].join(" ")}
               >
-                {formatHourBlock(h)}
+                {fmtH(h)}
               </button>
             )
           })}
@@ -134,13 +128,13 @@ export default function StepEspacioTiempo({
 
         {/* Duration controls */}
         {startHour !== null && (
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <span style={{ fontSize: 11, fontFamily: "monospace", color: "rgba(248,252,253,0.5)" }}>DURACIÓN</span>
+          <div className="flex items-center gap-3">
+            <span className="text-[11px] font-mono text-muted-foreground tracking-[0.15em]">DURACIÓN</span>
             <button
               onClick={() => duration && duration > 1 && onSlotSelect(startHour, duration - 1)}
-              style={spinnerBtnStyle}
+              className="w-8 h-8 border border-border text-foreground/70 hover:border-foreground/40 hover:text-foreground flex items-center justify-center font-mono text-base transition-colors cursor-pointer"
             >−</button>
-            <span style={{ fontSize: 16, fontFamily: "monospace", color: "#f7a746", width: 32, textAlign: "center" }}>
+            <span className="text-base font-mono text-accent w-8 text-center tabular-nums">
               {duration ?? 1}h
             </span>
             <button
@@ -148,44 +142,39 @@ export default function StepEspacioTiempo({
                 const d = (duration ?? 1) + 1
                 if (startHour + d <= 21) onSlotSelect(startHour, d)
               }}
-              style={spinnerBtnStyle}
+              className="w-8 h-8 border border-border text-foreground/70 hover:border-foreground/40 hover:text-foreground flex items-center justify-center font-mono text-base transition-colors cursor-pointer"
             >+</button>
-            {startHour !== null && duration !== null && (
-              <span style={{ fontSize: 11, fontFamily: "monospace", color: "rgba(248,252,253,0.5)" }}>
-                {formatHourBlock(startHour)} — {formatHourBlock(startHour + duration)}
+            {duration !== null && (
+              <span className="text-[11px] font-mono text-muted-foreground tabular-nums">
+                {fmtH(startHour)} — {fmtH(startHour + duration)}
               </span>
             )}
           </div>
         )}
 
-        <div style={{ display: "flex", gap: 12, marginTop: 8 }}>
-          <NavButton onClick={() => { onDateSelect(""); onStudioSelect(null as unknown as StudioId) }} label="← CAMBIAR" />
-          <NavButton onClick={onNext} label="CONTINUAR →" disabled={!canContinue} primary />
+        <div className="flex gap-3 pt-2">
+          <NavBtn onClick={() => { onDateSelect(""); onStudioSelect(null as unknown as StudioId) }}>← CAMBIAR</NavBtn>
+          <NavBtn onClick={onNext} primary disabled={!canContinue}>CONTINUAR →</NavBtn>
         </div>
-      </div>
+      </motion.div>
     )
   }
 
-  // ── Filter toggle ────────────────────────────────────────────────────────
+  // ── Reserva: browse view (tabs) ──────────────────────────────────────────
   return (
-    <div className="flex flex-col gap-6">
-      {/* Toggle */}
-      <div style={{ display: "flex", gap: 0, borderBottom: "1px solid rgba(255,255,255,0.1)" }}>
+    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="space-y-6">
+      {/* Tab toggle */}
+      <div className="flex border-b border-border">
         {(["dia", "estudio"] as FilterMode[]).map((fm) => (
           <button
             key={fm}
             onClick={() => setFilterMode(fm)}
-            style={{
-              padding: "10px 24px",
-              fontSize: 11,
-              fontFamily: "monospace",
-              letterSpacing: "0.15em",
-              border: "none",
-              borderBottom: filterMode === fm ? "2px solid #f7a746" : "2px solid transparent",
-              background: "transparent",
-              color: filterMode === fm ? "#f7a746" : "rgba(248,252,253,0.4)",
-              cursor: "pointer",
-            }}
+            className={[
+              "px-6 py-2.5 text-[11px] font-mono tracking-[0.15em] border-b-2 -mb-px transition-colors duration-200 cursor-pointer",
+              filterMode === fm
+                ? "border-accent text-accent"
+                : "border-transparent text-muted-foreground hover:text-foreground",
+            ].join(" ")}
           >
             {fm === "dia" ? "POR DÍA" : "POR ESTUDIO"}
           </button>
@@ -193,83 +182,50 @@ export default function StepEspacioTiempo({
       </div>
 
       {filterMode === "dia" ? (
-        <PorDiaView
-          date={date}
-          studioId={studioId}
-          isMember={isMember}
-          onDateSelect={onDateSelect}
-          onStudioSelect={onStudioSelect}
-          onBack={onBack}
-        />
+        <PorDiaView date={date} studioId={studioId} isMember={isMember} onDateSelect={onDateSelect} onStudioSelect={onStudioSelect} onBack={onBack} />
       ) : (
-        <PorEstudioView
-          date={date}
-          studioId={studioId}
-          onDateSelect={onDateSelect}
-          onStudioSelect={onStudioSelect}
-          onBack={onBack}
-        />
+        <PorEstudioView date={date} studioId={studioId} onDateSelect={onDateSelect} onStudioSelect={onStudioSelect} onBack={onBack} />
       )}
-    </div>
+    </motion.div>
   )
 }
 
-// ── Sub-components ───────────────────────────────────────────────────────────
+// ── Sub-components ────────────────────────────────────────────────────────────
 
-function Label({ children }: { children: React.ReactNode }) {
+function SLabel({ children }: { children: React.ReactNode }) {
   return (
-    <span style={{ fontSize: 11, letterSpacing: "0.2em", color: "rgba(248,252,253,0.5)", fontFamily: "monospace" }}>
+    <span className="text-[11px] font-mono text-muted-foreground tracking-[0.2em] uppercase">
       {children}
     </span>
   )
 }
 
-function StudioGrid({
-  selected,
-  onSelect,
-  isMember = true,
-}: {
-  selected: StudioId | null
-  onSelect: (id: StudioId) => void
-  isMember?: boolean
-}) {
+function StudioGrid({ selected, onSelect, isMember = true }: { selected: StudioId | null; onSelect: (id: StudioId) => void; isMember?: boolean }) {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>
+    <div className="grid grid-cols-3 gap-2">
       {STUDIO_IDS.map((id) => {
-        const isLocked = id === "ROJO" && !isMember
+        const isLocked   = id === "ROJO" && !isMember
+        const isSelected = selected === id
         return (
           <button
             key={id}
             onClick={() => !isLocked && onSelect(id)}
             disabled={isLocked}
-            style={{
-              padding: "20px 12px",
-              border: `1px solid ${isLocked ? "rgba(255,255,255,0.08)" : selected === id ? "#f7a746" : "rgba(255,255,255,0.2)"}`,
-              background: selected === id ? "rgba(247,167,70,0.08)" : "transparent",
-              color: isLocked ? "rgba(248,252,253,0.25)" : selected === id ? "#f7a746" : "#f8fcfd",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              cursor: isLocked ? "not-allowed" : "pointer",
-              fontSize: 13,
-              fontFamily: "monospace",
-              letterSpacing: "0.1em",
-            }}
+            className={[
+              "p-5 flex items-center justify-between border transition-all duration-150",
+              isLocked   ? "border-border/40 text-foreground/25 cursor-not-allowed" :
+              isSelected ? "border-accent bg-accent/10 text-accent" :
+                           "border-border text-foreground hover:border-foreground/40 cursor-pointer",
+            ].join(" ")}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <div className="flex items-center gap-2.5">
               <div
-                style={{
-                  width: 10,
-                  height: 10,
-                  borderRadius: "50%",
-                  background: STUDIO_COLORS[id],
-                  border: id === "NEGRO" ? "1px solid rgba(255,255,255,0.4)" : "none",
-                  flexShrink: 0,
-                }}
+                className="w-2.5 h-2.5 flex-shrink-0"
+                style={{ background: STUDIO_COLORS[id], border: id === "NEGRO" ? "1px solid rgba(128,128,128,0.5)" : "none" }}
               />
-              {id}
+              <span className="text-[13px] font-mono tracking-[0.08em]">{id}</span>
             </div>
-            {isLocked && <Lock size={12} style={{ color: "rgba(248,252,253,0.3)" }} />}
+            {isLocked && <Lock size={11} className="text-foreground/30" />}
           </button>
         )
       })}
@@ -277,54 +233,33 @@ function StudioGrid({
   )
 }
 
-function PorDiaView({
-  date,
-  studioId,
-  isMember = true,
-  onDateSelect,
-  onStudioSelect,
-  onBack,
-}: {
-  date: string
-  studioId: StudioId | null
-  isMember?: boolean
-  onDateSelect: (d: string) => void
-  onStudioSelect: (s: StudioId) => void
-  onBack: () => void
+function PorDiaView({ date, studioId, isMember = true, onDateSelect, onStudioSelect, onBack }: {
+  date: string; studioId: StudioId | null; isMember?: boolean
+  onDateSelect: (d: string) => void; onStudioSelect: (s: StudioId) => void; onBack: () => void
 }) {
   const selectedDate = date ? new Date(date + "T12:00:00") : undefined
 
   if (!date) {
     return (
-      <div className="flex flex-col gap-4">
-        <Label>SELECCIONA UNA FECHA</Label>
-        <div style={{ color: "#f8fcfd" }}>
-          <DayPicker
-            mode="single"
-            selected={selectedDate}
-            onSelect={(d) => d && onDateSelect(isoToDateStr(d))}
-            fromDate={new Date()}
-            styles={{
-              caption: { color: "#f8fcfd", fontFamily: "monospace", fontSize: 12 },
-              day: { color: "#f8fcfd", fontFamily: "monospace" },
-              head_cell: { color: "rgba(248,252,253,0.4)", fontFamily: "monospace", fontSize: 10 },
-            }}
-            modifiersStyles={{
-              selected: { background: "#f7a746", color: "#000b13", borderRadius: 0 },
-              today: { border: "1px solid rgba(247,167,70,0.5)", borderRadius: 0 },
-            }}
-          />
-        </div>
-        <NavButton onClick={onBack} label="← ATRÁS" />
+      <div className="space-y-4">
+        <SLabel>SELECCIONA UNA FECHA</SLabel>
+        <DayPicker
+          mode="single"
+          selected={selectedDate}
+          onSelect={(d) => d && onDateSelect(isoToDateStr(d))}
+          fromDate={new Date()}
+          styles={rdpStyles}
+          modifiersStyles={rdpModifiers}
+        />
+        <NavBtn onClick={onBack}>← ATRÁS</NavBtn>
       </div>
     )
   }
 
-  // Date selected — show studio cards with availability bars
   return (
-    <div className="flex flex-col gap-4">
-      <Label>DISPONIBILIDAD — {date}</Label>
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+    <div className="space-y-4">
+      <SLabel>DISPONIBILIDAD — {date}</SLabel>
+      <div className="space-y-2">
         {STUDIO_IDS.map((id) => {
           const isLocked = id === "ROJO" && !isMember
           const bookings = getBookingsForDateAndStudio(date, id)
@@ -334,172 +269,89 @@ function PorDiaView({
               key={id}
               onClick={() => !isLocked && onStudioSelect(id)}
               disabled={isLocked}
-              style={{
-                padding: "12px 16px",
-                border: `1px solid ${studioId === id ? "#f7a746" : "rgba(255,255,255,0.15)"}`,
-                background: studioId === id ? "rgba(247,167,70,0.05)" : "transparent",
-                color: "#f8fcfd",
-                cursor: "pointer",
-                display: "flex",
-                flexDirection: "column",
-                gap: 8,
-                textAlign: "left",
-              }}
+              className={[
+                "w-full p-3.5 flex flex-col gap-2 border text-left transition-all duration-150",
+                isLocked   ? "border-border/40 text-foreground/30 cursor-not-allowed" :
+                studioId === id ? "border-accent bg-accent/5 cursor-pointer" :
+                                  "border-border hover:border-foreground/30 cursor-pointer",
+              ].join(" ")}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <div style={{ width: 8, height: 8, borderRadius: "50%", background: STUDIO_COLORS[id] }} />
-                <span style={{ fontSize: 12, fontFamily: "monospace", letterSpacing: "0.1em" }}>{id}</span>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 flex-shrink-0" style={{ background: STUDIO_COLORS[id] }} />
+                <span className="text-[12px] font-mono tracking-[0.1em] text-foreground">{id}</span>
               </div>
-              {/* Availability bar 08–21 */}
-              <div style={{ display: "flex", gap: 2, height: 12 }}>
+              <div className="flex gap-0.5 h-2">
                 {START_HOURS.map((h) => {
-                  const taken = bookings.some(
-                    (b) => h >= b.startHour! && h < b.startHour! + b.duration!
-                  )
-                  return (
-                    <div
-                      key={h}
-                      style={{
-                        flex: 1,
-                        background: taken ? "rgba(255,68,68,0.5)" : "rgba(34,197,94,0.35)",
-                        border: "none",
-                      }}
-                    />
-                  )
+                  const taken = bookings.some((b) => h >= b.startHour! && h < b.startHour! + b.duration!)
+                  return <div key={h} className={`flex-1 ${taken ? "bg-destructive/50" : "bg-emerald-500/40"}`} />
                 })}
               </div>
             </button>
           )
         })}
       </div>
-      <NavButton onClick={() => onDateSelect("")} label="← CAMBIAR FECHA" />
+      <NavBtn onClick={() => onDateSelect("")}>← CAMBIAR FECHA</NavBtn>
     </div>
   )
 }
 
-function PorEstudioView({
-  date,
-  studioId,
-  onDateSelect,
-  onStudioSelect,
-  onBack,
-}: {
-  date: string
-  studioId: StudioId | null
-  onDateSelect: (d: string) => void
-  onStudioSelect: (s: StudioId) => void
-  onBack: () => void
+function PorEstudioView({ date, studioId, onDateSelect, onStudioSelect, onBack }: {
+  date: string; studioId: StudioId | null
+  onDateSelect: (d: string) => void; onStudioSelect: (s: StudioId) => void; onBack: () => void
 }) {
   if (!studioId) {
     return (
-      <div className="flex flex-col gap-4">
-        <Label>SELECCIONA EL ESTUDIO</Label>
+      <div className="space-y-4">
+        <SLabel>SELECCIONA EL ESTUDIO</SLabel>
         <StudioGrid selected={null} onSelect={onStudioSelect} />
-        <NavButton onClick={onBack} label="← ATRÁS" />
+        <NavBtn onClick={onBack}>← ATRÁS</NavBtn>
       </div>
     )
   }
 
-  // Studio selected — show calendar with day modifiers
-  const today = new Date()
+  const today          = new Date()
   const studioBookings = getBookingsForStudio(studioId)
-
-  // Build set of dates that have ANY active booking
-  const busyDates = new Set(
+  const busyDates      = new Set(
     studioBookings
       .filter((b) => b.status !== "cancelada" && b.status !== "completada")
       .map((b) => b.date)
   )
-
   const selectedDate = date ? new Date(date + "T12:00:00") : undefined
 
   return (
-    <div className="flex flex-col gap-4">
-      <Label>ESTUDIO {studioId} — SELECCIONA FECHA</Label>
-      <div style={{ color: "#f8fcfd" }}>
-        <DayPicker
-          mode="single"
-          selected={selectedDate}
-          onSelect={(d) => d && onDateSelect(isoToDateStr(d))}
-          fromDate={today}
-          modifiers={{
-            busy: (d) => busyDates.has(isoToDateStr(d)),
-          }}
-          styles={{
-            caption: { color: "#f8fcfd", fontFamily: "monospace", fontSize: 12 },
-            day: { color: "#f8fcfd", fontFamily: "monospace" },
-            head_cell: { color: "rgba(248,252,253,0.4)", fontFamily: "monospace", fontSize: 10 },
-          }}
-          modifiersStyles={{
-            selected: { background: "#f7a746", color: "#000b13", borderRadius: 0 },
-            today: { border: "1px solid rgba(247,167,70,0.5)", borderRadius: 0 },
-            busy: { border: "1px solid rgba(255,68,68,0.6)", color: "rgba(255,100,100,0.9)", borderRadius: 0 },
-          }}
-        />
-      </div>
-      <NavButton onClick={() => onStudioSelect(null as unknown as StudioId)} label="← CAMBIAR ESTUDIO" />
+    <div className="space-y-4">
+      <SLabel>ESTUDIO {studioId} — SELECCIONA FECHA</SLabel>
+      <DayPicker
+        mode="single"
+        selected={selectedDate}
+        onSelect={(d) => d && onDateSelect(isoToDateStr(d))}
+        fromDate={today}
+        modifiers={{ busy: (d) => busyDates.has(isoToDateStr(d)) }}
+        styles={rdpStyles}
+        modifiersStyles={rdpModifiers}
+      />
+      <NavBtn onClick={() => onStudioSelect(null as unknown as StudioId)}>← CAMBIAR ESTUDIO</NavBtn>
     </div>
   )
 }
 
-function NavButtons({
-  canContinue,
-  onNext,
-  onBack,
-}: {
-  canContinue: boolean
-  onNext: () => void
-  onBack: () => void
-}) {
-  return (
-    <div style={{ display: "flex", gap: 12 }}>
-      <NavButton onClick={onBack} label="← ATRÁS" />
-      <NavButton onClick={onNext} label="CONTINUAR →" disabled={!canContinue} primary />
-    </div>
-  )
-}
-
-function NavButton({
-  onClick,
-  label,
-  disabled = false,
-  primary = false,
-}: {
-  onClick: () => void
-  label: string
-  disabled?: boolean
-  primary?: boolean
+function NavBtn({ onClick, children, primary = false, disabled = false }: {
+  onClick: () => void; children: React.ReactNode; primary?: boolean; disabled?: boolean
 }) {
   return (
     <button
       onClick={onClick}
       disabled={disabled}
-      style={{
-        padding: "12px 24px",
-        border: `1px solid ${disabled ? "rgba(255,255,255,0.1)" : primary ? "#f7a746" : "rgba(255,255,255,0.2)"}`,
-        background: "transparent",
-        color: disabled ? "rgba(248,252,253,0.2)" : primary ? "#f7a746" : "#f8fcfd",
-        fontSize: 11,
-        fontFamily: "monospace",
-        letterSpacing: "0.15em",
-        cursor: disabled ? "not-allowed" : "pointer",
-      }}
+      className={[
+        "px-6 py-3 text-[11px] font-mono tracking-[0.15em] border transition-all duration-200",
+        primary
+          ? disabled
+            ? "border-accent/20 text-accent/30 cursor-not-allowed"
+            : "border-accent text-accent hover:bg-accent/10 cursor-pointer"
+          : "border-border text-foreground/70 hover:border-foreground/40 hover:text-foreground cursor-pointer",
+      ].join(" ")}
     >
-      {label}
+      {children}
     </button>
   )
-}
-
-const spinnerBtnStyle: React.CSSProperties = {
-  width: 32,
-  height: 32,
-  border: "1px solid rgba(255,255,255,0.2)",
-  background: "transparent",
-  color: "#f8fcfd",
-  fontSize: 16,
-  cursor: "pointer",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  // Note: display:flex + align/justify are required so +/− glyphs center in the box
 }
