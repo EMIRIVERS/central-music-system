@@ -3,7 +3,7 @@ import { useState } from "react"
 import { motion } from "framer-motion"
 import {
   CheckCircle2, Clock, AlertCircle, TrendingUp,
-  Banknote, ChevronRight, ExternalLink,
+  Banknote, ChevronRight, ExternalLink, MessageCircle,
 } from "lucide-react"
 import { Button }   from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
@@ -25,10 +25,10 @@ export default function UserPagos() {
   const pendingCharges = charges.filter((c) => c.status !== "PAGADO")
   const pendingTotal   = pendingCharges.reduce((acc, c) => acc + c.amount, 0)
 
-  // Upcoming membership charge
-  const nextMembership = charges.find(
-    (c) => c.type === "MEMBRESÍA" && c.status === "PENDIENTE"
-  )
+  // Upcoming membership charge — chronologically nearest PENDIENTE
+  const nextMembership = [...charges]
+    .filter((c) => c.type === "MEMBRESÍA" && c.status === "PENDIENTE")
+    .sort((a, b) => a.date.localeCompare(b.date))[0] ?? null
 
   // Sorted by date desc
   const sorted = [...charges].sort((a, b) => b.date.localeCompare(a.date))
@@ -102,6 +102,16 @@ export default function UserPagos() {
               <span className="text-[9px] font-mono px-2 py-0.5 border border-emerald-500/30 text-emerald-500 bg-emerald-500/5">SUSCRIPCIÓN ACTIVA</span>
               <span className="text-[10px] font-mono text-muted-foreground">$12,500 MXN / MES</span>
             </div>
+            {nextMembership?.dueDate && (
+              <p className="text-[10px] font-mono text-muted-foreground tracking-widest">
+                PRÓXIMO COBRO:{" "}
+                <span className="text-foreground font-bold">
+                  {new Date(nextMembership.dueDate).toLocaleDateString("es-MX", {
+                    day: "numeric", month: "long", year: "numeric",
+                  }).toUpperCase()}
+                </span>
+              </p>
+            )}
           </div>
           <div className="space-y-4 relative z-10 min-w-[260px]">
             <div className="space-y-2">
@@ -182,7 +192,7 @@ export default function UserPagos() {
                   {/* CTA inline */}
                   {charge.status !== "PAGADO" && (
                     <div onClick={(e) => e.stopPropagation()}>
-                      {charge.paymentMethod === "STRIPE" && charge.stripeLink ? (
+                      {charge.status === "PENDIENTE" && charge.paymentMethod === "STRIPE" && charge.stripeLink ? (
                         <a
                           href={charge.stripeLink}
                           target="_blank"
@@ -192,13 +202,9 @@ export default function UserPagos() {
                           PAGAR AHORA <ExternalLink className="h-3 w-3" />
                         </a>
                       ) : (
-                        <a
-                          href={WHATSAPP_MOCK}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-[9px] font-mono tracking-widest text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
-                        >
-                          COORDINAR CON STAFF
+                        <a href={WHATSAPP_MOCK} target="_blank" rel="noopener noreferrer"
+                          className="text-[9px] font-mono tracking-widest text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
+                          <MessageCircle className="h-3 w-3" /> COORDINAR CON STAFF
                         </a>
                       )}
                     </div>
@@ -252,6 +258,13 @@ export default function UserPagos() {
                   </span>
                   <h2 className="text-2xl font-display font-bold tracking-tighter">{selectedCharge?.id}</h2>
                   <p className="text-[11px] font-mono text-muted-foreground mt-1">{selectedCharge?.concept}</p>
+                  <p className="text-[10px] font-mono text-muted-foreground/60 mt-1 uppercase tracking-widest">
+                    {selectedCharge?.date
+                      ? new Date(selectedCharge.date).toLocaleDateString("es-MX", {
+                          day: "numeric", month: "long", year: "numeric",
+                        }).toUpperCase()
+                      : ""}
+                  </p>
                 </div>
                 <span className={`text-[9px] font-mono px-2 py-0.5 border ${
                   selectedCharge?.status === "PAGADO"   ? "text-emerald-500 border-emerald-500/30 bg-emerald-500/5" :
@@ -291,7 +304,7 @@ export default function UserPagos() {
               </div>
 
               {/* Payment info */}
-              {selectedCharge?.status === "PAGADO" && selectedCharge.paymentMethod && (
+              {selectedCharge?.paymentMethod && (
                 <div className="space-y-4">
                   <Label className="text-[10px] font-mono text-muted-foreground tracking-widest uppercase">PAGO</Label>
                   <div className="grid grid-cols-2 gap-4">
@@ -335,13 +348,9 @@ export default function UserPagos() {
                       PAGAR AHORA VÍA STRIPE <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   ) : (
-                    <a
-                      href={WHATSAPP_MOCK}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 w-full h-12 border border-border text-foreground font-mono text-[10px] tracking-widest hover:bg-foreground hover:text-background transition-all"
-                    >
-                      COORDINAR CON STAFF (WHATSAPP)
+                    <a href={WHATSAPP_MOCK} target="_blank" rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 w-full h-12 border border-border text-foreground font-mono text-[10px] tracking-widest hover:bg-foreground hover:text-background transition-all">
+                      <MessageCircle className="h-4 w-4" /> COORDINAR CON STAFF (WHATSAPP)
                     </a>
                   )}
                 </div>
