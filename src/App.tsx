@@ -18,7 +18,9 @@ import EspacioDetalle from "./pages/EspacioDetalle";
 import Finanzas from "./pages/Finanzas";
 import Pedidos from "./pages/Pedidos";
 import Login from "./pages/Login";
+import Privacidad from "./pages/Privacidad";
 import NotFound from "./pages/NotFound";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
 import UserDashboard from "./pages/user/UserDashboard";
 import UserReservas from "./pages/user/UserReservas";
 import UserPagos from "./pages/user/UserPagos";
@@ -39,10 +41,12 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/login" element={<Login />} />
+            <Route path="/privacidad" element={<Privacidad />} />
             {/* Standalone Routes (No Sidebars) */}
             <Route path="/kiosk" element={<StudioKiosk />} />
             <Route path="/kiosk-preview" element={<KioskPreview />} />
-            
+
+            <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
               <Route path="/" element={<Dashboard />} />
               <Route path="/miembros" element={<Miembros />} />
@@ -64,6 +68,7 @@ const App = () => (
               <Route path="/user/pedidos" element={<UserPedidos />} />
               <Route path="/user/vault" element={<UserVault />} />
               <Route path="/user/perfil" element={<UserPerfil />} />
+            </Route>
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>

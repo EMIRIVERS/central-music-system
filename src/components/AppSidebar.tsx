@@ -1,7 +1,8 @@
-import { Users, CalendarDays, Music, Wrench, LayoutDashboard, Settings, Building, Banknote, FileText, MonitorSmartphone, Package } from "lucide-react";
+import { Users, CalendarDays, Music, Wrench, LayoutDashboard, Settings, Building, Banknote, FileText, MonitorSmartphone, Package, LogOut } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import logo1640 from "@/assets/logo-1640.png";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { useAuth } from "@/hooks/useAuth";
 import {
   Sidebar,
   SidebarContent,
@@ -38,6 +39,7 @@ const userItems = [
 export function AppSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
+  const { signOut } = useAuth();
 
   return (
     <Sidebar collapsible="icon" className="border-r border-border">
@@ -143,8 +145,15 @@ export function AppSidebar() {
               </p>
             </div>
           )}
-          <div className={collapsed ? "flex justify-center" : "flex"}>
+          <div className={collapsed ? "flex flex-col items-center gap-2" : "flex items-center gap-2"}>
             <ThemeToggle />
+            <button
+              onClick={signOut}
+              className={`flex items-center gap-4 ${collapsed ? "px-2 justify-center w-full py-3" : "px-0 py-3"} text-[11px] font-mono tracking-[0.2em] text-muted-foreground/50 hover:text-destructive transition-colors`}
+            >
+              <LogOut className="h-4 w-4 shrink-0" strokeWidth={1} />
+              {!collapsed && <span>SALIR</span>}
+            </button>
           </div>
         </div>
       </SidebarContent>

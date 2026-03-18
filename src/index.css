@@ -231,3 +231,96 @@
   color: hsl(var(--muted-foreground) / 0.4);
   opacity: 0.4;
 }
+
+/* ── Custom Scrollbars (Premium) ───────── */
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-premium::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+  }
+  .scrollbar-premium::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-premium::-webkit-scrollbar-thumb {
+    background: hsl(var(--foreground) / 0.1);
+    border-radius: 10px;
+  }
+  .scrollbar-premium::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
+  }
+}
+
+/* ── Brutalist & Glass Utilities ───────── */
+@layer utilities {
+  .border-brutalist {
+    @apply border-2 border-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)];
+  }
+  .dark .border-brutalist {
+    @apply shadow-[4px_4px_0px_0px_rgba(255,255,255,0.1)];
+  }
+  
+  .glass-immersive {
+    @apply bg-background/80 backdrop-blur-xl border-border/50;
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+}
+
+/* ── Layout Fixes ───────── */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ============================================================
+   MOBILE / CAPACITOR — iOS & Android compatibility
+   Non-disruptive on desktop (env() resolves to 0px fallback).
+   ============================================================ */
+
+/* Safe Areas: iOS notch / Dynamic Island / home indicator */
+body {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Prevent iOS auto-zoom on input focus (requires font-size >= 16px) */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="search"],
+input[type="tel"],
+input[type="url"],
+textarea,
+select {
+  font-size: max(16px, 1rem);
+}
+
+/* Smooth momentum scrolling on iOS WebKit */
+* {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent double-tap zoom on interactive elements */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}

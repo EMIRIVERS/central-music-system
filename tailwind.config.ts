@@ -53,6 +53,18 @@ export default {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },
+      // 100dvh tracks the dynamic viewport (adjusts when browser bar shows/hides).
+      // Fixes the "content cut off by address bar" bug on mobile.
+      height: {
+        screen: "100dvh",
+        "screen-small": "100svh",
+        "screen-large": "100lvh",
+      },
+      minHeight: {
+        screen: "100dvh",
+        "screen-small": "100svh",
+        "screen-large": "100lvh",
+      },
     },
   },
   plugins: [require("tailwindcss-animate")],
