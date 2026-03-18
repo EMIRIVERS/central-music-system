@@ -13,12 +13,12 @@ import {
   getChargesByClient,
   type Charge,
 } from "@/lib/finanzasStore"
+import { useCurrentUser } from "@/hooks/useCurrentUser"
 
-// The logged-in artist — will be replaced with auth context
-const CURRENT_ARTIST = "Octavio Cuadras"
-const WHATSAPP_MOCK  = "https://wa.me/525512345678"
+const SUPPORT_WHATSAPP  = "https://wa.me/525512345678"
 
 export default function UserPagos() {
+  const { displayName: CURRENT_ARTIST } = useCurrentUser()
   const charges = getChargesByClient(CURRENT_ARTIST)
   const [selectedCharge, setSelectedCharge] = useState<Charge | null>(null)
 
@@ -202,7 +202,7 @@ export default function UserPagos() {
                           PAGAR AHORA <ExternalLink className="h-3 w-3" />
                         </a>
                       ) : (
-                        <a href={WHATSAPP_MOCK} target="_blank" rel="noopener noreferrer"
+                        <a href={SUPPORT_WHATSAPP} target="_blank" rel="noopener noreferrer"
                           className="text-[9px] font-mono tracking-widest text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
                           <MessageCircle className="h-3 w-3" /> COORDINAR CON STAFF
                         </a>
@@ -348,7 +348,7 @@ export default function UserPagos() {
                       PAGAR AHORA VÍA STRIPE <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   ) : (
-                    <a href={WHATSAPP_MOCK} target="_blank" rel="noopener noreferrer"
+                    <a href={SUPPORT_WHATSAPP} target="_blank" rel="noopener noreferrer"
                       className="flex items-center justify-center gap-2 w-full h-12 border border-border text-foreground font-mono text-[10px] tracking-widest hover:bg-foreground hover:text-background transition-all">
                       <MessageCircle className="h-4 w-4" /> COORDINAR CON STAFF (WHATSAPP)
                     </a>

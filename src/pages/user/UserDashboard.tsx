@@ -24,14 +24,15 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { EtherealShadow } from "@/components/ui/etheral-shadow";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 
 // REFINED: Technical VU-Meter (High Density)
-const VUMeter = ({ label, value, color = "accent" }: { label: string, value: number, color?: string }) => {
+const VUMeter = ({ label, value, displayValue, color = "accent" }: { label: string, value: number, displayValue?: string, color?: string }) => {
   return (
     <div className="space-y-4 group">
       <div className="flex justify-between items-end border-b border-white/10 pb-2">
          <p className="text-[10px] font-mono text-muted-foreground tracking-[0.4em] uppercase font-black italic">{label}</p>
-         <p className="text-xl font-display font-black italic uppercase tracking-tighter text-foreground">{value}%</p>
+         <p className="text-xl font-display font-black italic uppercase tracking-tighter text-foreground">{displayValue || `${value}%`}</p>
       </div>
       <div className="h-6 bg-foreground/5 border border-white/5 relative flex gap-px p-1 overflow-hidden">
         {[...Array(24)].map((_, i) => (
@@ -73,6 +74,12 @@ const TechModule = ({ children, title, id }: { children: React.ReactNode, title:
 );
 
 export default function UserDashboard() {
+  const { displayName } = useCurrentUser();
+  // Split display name into two parts for the two-line hero heading
+  const nameParts = displayName.trim().split(/\s+/);
+  const nameFirst = nameParts[0] ?? displayName;
+  const nameRest  = nameParts.slice(1).join(" ") || "";
+
   const [currentTime, setCurrentTime] = useState(new Date());
 
   useEffect(() => {
@@ -110,7 +117,7 @@ export default function UserDashboard() {
               </p>
             </div>
             <h2 className="text-[clamp(4rem,12vw,11rem)] font-display font-black tracking-tighter leading-[0.7] italic uppercase text-foreground">
-               OCTAVIO <br /> <span className="text-outline-foreground text-transparent stroke-foreground stroke-2">CUADRAS</span>
+               {nameFirst} {nameRest && <><br /><span className="text-outline-foreground text-transparent stroke-foreground stroke-2">{nameRest}</span></>}
             </h2>
           </div>
 
@@ -130,6 +137,39 @@ export default function UserDashboard() {
              </div>
           </div>
         </header>
+        
+        {/* NEW: SYSTEM TIER & PROGRESSION BAR (High Fidelity Metrics) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border-2 border-border shadow-2xl relative overflow-hidden group">
+           {/* Scanline Detail */}
+           <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-white/[0.03] to-transparent h-20 animate-scanline z-20" />
+           
+           {[
+             { label: "CATEGORIA_MIEMBRO", val: "DIAMOND_ELITE", icon: ShieldCheck, color: "text-accent" },
+             { label: "HORAS_ACUMULADAS", val: "142.5 HR", icon: Clock, color: "text-foreground" },
+             { label: "PROXIMO_NIVEL", val: "150 HRS", icon: Box, color: "text-foreground" },
+             { label: "COBERTURA_ESTUDIO", val: "ESTUDIO_COMPLETO", icon: TrendingUp, color: "text-foreground" }
+           ].map((stat, i) => (
+             <div key={i} className="p-8 lg:p-12 bg-background space-y-4 hover:bg-foreground/[0.02] transition-colors relative">
+                <div className="flex items-center gap-4 text-[9px] font-mono font-black text-muted-foreground/40 tracking-[0.4em] uppercase italic">
+                   <stat.icon className="h-4 w-4" strokeWidth={1.5} /> {stat.label}
+                </div>
+                <div className={`text-3xl lg:text-5xl font-display font-black italic uppercase tracking-tighter ${stat.color}`}>
+                   {stat.val}
+                </div>
+                {/* Visual Progress bar for the specific tier logic */}
+                {i === 1 && (
+                  <div className="h-1 w-full bg-border mt-4 relative overflow-hidden">
+                    <motion.div 
+                      className="absolute inset-y-0 left-0 bg-accent"
+                      initial={{ width: 0 }}
+                      animate={{ width: "95%" }}
+                      transition={{ duration: 1, delay: 0.5 }}
+                    />
+                  </div>
+                )}
+             </div>
+           ))}
+        </div>
 
         {/* MAIN ENGINE GRID (Balanced Density) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -180,17 +220,33 @@ export default function UserDashboard() {
              {/* SYSTEM BIOMETRICS (VU-Meters) */}
              <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                 <TechModule id="002" title="DETALLES_MEMBRESIA">
-                   <VUMeter label="HORAS_DISPONIBLES" value={85} />
+                   {/* Fixed: Absolute units instead of percentages */}
+                   <VUMeter label="HORAS_DISPONIBLES" value={85} displayValue="42.5 / 50 HRS" />
                    <div className="mt-8 pt-8 border-t border-border flex justify-between items-center text-[10px] font-mono font-bold tracking-widest text-muted-foreground italic">
                       <p>MEMBRECÍA_REF: VH_VIP_8492</p>
-                      <p className="text-accent">RENOVACIÓN_PENDIENTE</p>
+                      <p className="text-accent underline decoration-2 underline-offset-4">RENOVACIÓN_PENDIENTE</p>
                    </div>
                 </TechModule>
                 <TechModule id="003" title="ACCESO_Y_SEGURIDAD">
-                   <VUMeter label="ESTADO_LLAVE" value={100} color="emerald" />
-                   <div className="flex gap-4 mt-8">
-                       <Fingerprint className="h-10 w-10 text-accent/20" strokeWidth={1} />
-                       <p className="text-[9px] font-mono text-muted-foreground/60 uppercase leading-relaxed font-black">ACCESO_BIOMETRICO_CONFIRMADO <br/> ID_SALA: STUDIO_ONE</p>
+                   {/* Fixed: Status visualization instead of percentage meter */}
+                   <div className="space-y-4 group">
+                     <div className="flex justify-between items-end border-b border-white/10 pb-2">
+                        <p className="text-[10px] font-mono text-muted-foreground tracking-[0.4em] uppercase font-black italic">ESTADO_ACCESO</p>
+                        <div className="flex items-center gap-2">
+                          <div className="h-2 w-2 bg-emerald-500 rounded-full animate-pulse" />
+                          <p className="text-xl font-display font-black italic uppercase tracking-tighter text-emerald-500">SECURE_LEVEL_042</p>
+                        </div>
+                     </div>
+                     <div className="p-6 bg-foreground/[0.03] border border-white/5 flex items-center justify-between">
+                        <div className="flex gap-4 items-center">
+                           <Fingerprint className="h-10 w-10 text-accent/40" strokeWidth={1} />
+                           <div className="space-y-1">
+                              <p className="text-[10px] font-mono font-black text-foreground tracking-widest uppercase italic leading-none">KEY_PROTOCOL_ACTIVE</p>
+                              <p className="text-[8px] font-mono text-muted-foreground/60 uppercase tracking-widest font-black leading-none">BIOMETRIC_SYNC // ID_SALA: STUDIO_ONE</p>
+                           </div>
+                        </div>
+                        <ShieldCheck className="h-5 w-5 text-accent animate-pulse" />
+                     </div>
                    </div>
                 </TechModule>
              </div>
@@ -251,27 +307,6 @@ export default function UserDashboard() {
           </div>
 
         </div>
-
-        {/* FOOTER METRICS (Broad technical overview) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 pt-16 border-t-2 border-border/40">
-           {[
-             { label: "CATEGORIA_MIEMBRO", val: "DIAMOND_ELITE", icon: ShieldCheck, color: "text-accent" },
-             { label: "HORAS_ACUMULADAS", val: "142.5 HR", icon: Clock, color: "text-foreground" },
-             { label: "PROXIMO_NIVEL", val: "150 HRS", icon: Box, color: "text-foreground" },
-             { label: "COBERTURA_ESTUDIO", val: "ESTUDIO_COMPLETO", icon: TrendingUp, color: "text-foreground" }
-           ].map((stat, i) => (
-             <div key={i} className="space-y-4 group">
-                <div className="flex items-center gap-4 text-[10px] font-mono font-black text-muted-foreground/40 tracking-[0.4em] uppercase italic transition-colors group-hover:text-accent">
-                   <stat.icon className="h-4 w-4" strokeWidth={1.5} /> {stat.label}
-                </div>
-                <div className="text-3xl font-display font-black italic uppercase tracking-tighter text-foreground group-hover:translate-x-2 transition-transform">
-                   {stat.val}
-                </div>
-                <div className="h-px w-full bg-border" />
-             </div>
-           ))}
-        </div>
-
       </div>
     </div>
   );

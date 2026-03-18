@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { EtherealShadow } from "@/components/ui/etheral-shadow";
@@ -99,6 +100,7 @@ function Clock() {
 export default function Dashboard() {
   const navigate = useNavigate();
   const { theme, setTheme } = useTheme();
+  const [studioList, setStudioList] = useState(studios);
   const [selectedStudio, setSelectedStudio] = useState<typeof studios[0] | null>(null);
   const [occupancy, setOccupancy] = useState(0);
   const [totalRevenue, setTotalRevenue] = useState(0);
@@ -109,10 +111,10 @@ export default function Dashboard() {
     : { elapsed: "00:00", remaining: "00:00" };
 
   useEffect(() => {
-    const active = studios.filter(s => s.status === "en_uso").length;
-    setOccupancy(Math.round((active / studios.length) * 100));
+    const active = studioList.filter(s => s.status === "en_uso").length;
+    setOccupancy(Math.round((active / studioList.length) * 100));
     setTotalRevenue(12450); // Mock daily revenue
-  }, []);
+  }, [studioList]);
 
   const isDark = theme === "dark" || (theme === "system" && typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches);
   const containerVariants = {
@@ -204,7 +206,7 @@ export default function Dashboard() {
         </div>
 
         <motion.div variants={containerVariants} initial="hidden" animate="visible" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-          {studios.map((studio, i) => (
+          {studioList.map((studio, i) => (
             <motion.div
               variants={itemVariants}
               key={studio.id}
@@ -422,7 +424,20 @@ export default function Dashboard() {
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 pt-6">
-                  <Button className="w-full rounded-none h-14 text-[11px] font-mono tracking-[0.2em] bg-foreground text-background hover:bg-accent hover:text-accent-foreground transition-colors overflow-hidden relative group">
+                  <Button
+                    onClick={() => {
+                      const newStatus = selectedStudio.status === "en_uso" ? "libre" : "en_uso";
+                      setStudioList(prev =>
+                        prev.map(s => s.id === selectedStudio.id ? { ...s, status: newStatus } : s)
+                      );
+                      setSelectedStudio(prev => prev ? { ...prev, status: newStatus } : prev);
+                      toast.success(
+                        newStatus === "libre" ? "SALA LIBERADA" : "SALA EN USO",
+                        { description: `Sala ${selectedStudio.name} marcada como ${newStatus.replace("_", " ").toUpperCase()}`, className: "font-mono text-xs tracking-widest" }
+                      );
+                    }}
+                    className="w-full rounded-none h-14 text-[11px] font-mono tracking-[0.2em] bg-foreground text-background hover:bg-accent hover:text-accent-foreground transition-colors overflow-hidden relative group"
+                  >
                     <div className="absolute inset-x-0 bottom-0 h-0.5 bg-accent scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
                     MODIFICAR STATUS DE SALA
                   </Button>

@@ -223,6 +223,33 @@ export default function Finanzas() {
     }
   }
 
+  const exportCSV = () => {
+    const headers = ["ID", "CLIENTE", "TIPO", "CONCEPTO", "MONTO", "ESTADO", "FECHA", "VENCIMIENTO"]
+    const rows = charges.map(c => [
+      c.id,
+      c.client,
+      c.type,
+      c.concept,
+      c.amount.toString(),
+      c.status,
+      c.date,
+      c.dueDate ?? "",
+    ])
+    const csv = [headers, ...rows]
+      .map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+      .join("\n")
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement("a")
+    a.href = url
+    a.download = "cobros-1640.csv"
+    a.click()
+    URL.revokeObjectURL(url)
+    import("sonner").then(({ toast }) => {
+      toast.success("CSV EXPORTADO", { description: `${charges.length} registros descargados`, className: "font-mono text-xs tracking-widest" })
+    })
+  }
+
   const filteredCharges = charges.filter((c) => {
     if (activeTab === "PENDIENTES")         return c.status !== "PAGADO"
     if (activeTab === "MEMBRESÍAS")         return c.type === "MEMBRESÍA"
@@ -269,7 +296,7 @@ export default function Finanzas() {
               <Plus className="h-3 w-3 mr-2" />
               NUEVO CARGO
             </Button>
-            <Button variant="outline" className="w-full sm:w-auto rounded-none border-border text-[10px] font-mono tracking-[0.2em] h-10 bg-transparent hover:bg-muted/10">
+            <Button variant="outline" onClick={exportCSV} className="w-full sm:w-auto rounded-none border-border text-[10px] font-mono tracking-[0.2em] h-10 bg-transparent hover:bg-muted/10">
               <Download className="h-3 w-3 mr-2" />
               EXPORTAR CSV
             </Button>

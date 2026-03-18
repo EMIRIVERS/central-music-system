@@ -103,6 +103,11 @@ export default function Eventos() {
   const [events, setEvents] = useState<Event[]>(mockEvents);
   const [filter, setFilter] = useState<EventType | "all">("all");
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
+  const [formNombre, setFormNombre] = useState("");
+  const [formTipo, setFormTipo] = useState<EventType | "">("");
+  const [formFecha, setFormFecha] = useState("");
+  const [formHora, setFormHora] = useState("");
+  const [formLugar, setFormLugar] = useState("");
   const filtered = filter === "all" ? events : events.filter(e => e.type === filter);
 
   const updateEvent = (updated: Partial<Event>) => {
@@ -187,11 +192,11 @@ export default function Eventos() {
             <div className="space-y-8">
               <div className="space-y-3">
                 <Label className="text-[10px] font-mono tracking-wider text-muted-foreground">TÍTULO DEL EVENTO</Label>
-                <Input className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-display text-2xl h-14" placeholder="EJ. Showcase Mensual" />
+                <Input value={formNombre} onChange={(e) => setFormNombre(e.target.value)} className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-display text-2xl h-14" placeholder="EJ. Showcase Mensual" />
               </div>
               <div className="space-y-3">
                 <Label className="text-[10px] font-mono tracking-wider text-muted-foreground">TIPO DE PROGRAMA</Label>
-                <Select>
+                <Select value={formTipo} onValueChange={(v) => setFormTipo(v as EventType)}>
                   <SelectTrigger className="rounded-none border-t-0 border-r-0 border-l-0 border-b-2 border-border focus:ring-0 px-0 font-mono text-sm h-12 bg-transparent text-foreground">
                     <SelectValue placeholder="Seleccionar formato" />
                   </SelectTrigger>
@@ -206,41 +211,54 @@ export default function Eventos() {
               <div className="grid grid-cols-2 gap-6">
                 <div className="space-y-3">
                   <Label className="text-[10px] font-mono tracking-wider text-muted-foreground">FECHA</Label>
-                  <Input type="date" className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-mono text-sm h-12" />
+                  <Input type="date" value={formFecha} onChange={(e) => setFormFecha(e.target.value)} className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-mono text-sm h-12" />
                 </div>
                 <div className="space-y-3">
                   <Label className="text-[10px] font-mono tracking-wider text-muted-foreground">HORA INICIO</Label>
-                  <Input type="time" className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-mono text-sm h-12" />
+                  <Input type="time" value={formHora} onChange={(e) => setFormHora(e.target.value)} className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-mono text-sm h-12" />
                 </div>
               </div>
               <div className="space-y-3">
                 <Label className="text-[10px] font-mono tracking-wider text-muted-foreground">ESPACIO REQUERIDO</Label>
-                <Select>
+                <Select value={formLugar} onValueChange={(v) => setFormLugar(v)}>
                   <SelectTrigger className="rounded-none border-t-0 border-r-0 border-l-0 border-b-2 border-border focus:ring-0 px-0 font-mono text-sm h-12 bg-transparent text-foreground">
                     <SelectValue placeholder="Seleccionar estudio/lounge" />
                   </SelectTrigger>
                   <SelectContent className="rounded-none bg-background border-border">
-                    <SelectItem value="beige" className="font-mono text-xs rounded-none focus:bg-accent/10 focus:text-accent">ESTUDIO BEIGE</SelectItem>
-                    <SelectItem value="negro" className="font-mono text-xs rounded-none focus:bg-accent/10 focus:text-accent">ESTUDIO NEGRO</SelectItem>
-                    <SelectItem value="lounge" className="font-mono text-xs rounded-none focus:bg-accent/10 focus:text-accent">GALERÍA / LOUNGE</SelectItem>
+                    <SelectItem value="Estudio Beige" className="font-mono text-xs rounded-none focus:bg-accent/10 focus:text-accent">ESTUDIO BEIGE</SelectItem>
+                    <SelectItem value="Estudio Negro" className="font-mono text-xs rounded-none focus:bg-accent/10 focus:text-accent">ESTUDIO NEGRO</SelectItem>
+                    <SelectItem value="Galería / Lounge" className="font-mono text-xs rounded-none focus:bg-accent/10 focus:text-accent">GALERÍA / LOUNGE</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <Button onClick={() => {
+                  if (!formNombre.trim() || !formFecha) {
+                    import('sonner').then(({ toast }) => {
+                      toast.error("CAMPOS REQUERIDOS", {
+                        description: "El título y la fecha del evento son obligatorios.",
+                      });
+                    });
+                    return;
+                  }
                   setEvents(prev => [{
                     id: Date.now().toString(),
-                    name: "Nuevo Programa",
-                    type: "showcase",
+                    name: formNombre.trim(),
+                    type: (formTipo as EventType) || "showcase",
                     status: "draft",
-                    date: new Date().toISOString().split('T')[0],
-                    time: "20:00",
-                    location: "Por asignar",
+                    date: formFecha,
+                    time: formHora || "20:00",
+                    location: formLugar || "Por asignar",
                     capacity: 50,
                     attendees: 0,
                     description: "Evento pendiente de detalles.",
                     agenda: [],
                     rsvpList: []
                   }, ...prev]);
+                  setFormNombre("");
+                  setFormTipo("");
+                  setFormFecha("");
+                  setFormHora("");
+                  setFormLugar("");
                   import('sonner').then(({ toast }) => {
                     toast.success("PROGRAMA PUBLICADO", {
                       description: "El evento ya es visible en el calendario del venue.",

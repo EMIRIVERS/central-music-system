@@ -11,8 +11,7 @@ import {
 } from "@/lib/ordersStore"
 import { OrderProgressDots } from "@/components/orders/OrderProgressDots"
 import { OrderStatusBadge }  from "@/components/orders/OrderStatusBadge"
-
-const CURRENT_ARTIST = "Octavio Cuadras"
+import { useCurrentUser } from "@/hooks/useCurrentUser"
 
 type TabType = "ACTIVOS" | "COMPLETADOS" | "TODOS"
 
@@ -143,9 +142,14 @@ function UserOrderDetail({ order, onClose, onRefresh }: UserOrderDetailProps) {
 // ── Main Component ────────────────────────────────────────────────────────────
 
 export default function UserPedidos() {
-  const [orders,        setOrders]        = useState<Order[]>(getOrdersByClient(CURRENT_ARTIST))
+  const { displayName: CURRENT_ARTIST } = useCurrentUser()
+  const [orders,        setOrders]        = useState<Order[]>([])
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null)
   const [activeTab,     setActiveTab]     = useState<TabType>("ACTIVOS")
+
+  useEffect(() => {
+    setOrders(getOrdersByClient(CURRENT_ARTIST))
+  }, [CURRENT_ARTIST])
 
   const refresh = () => {
     const updated = getOrdersByClient(CURRENT_ARTIST)

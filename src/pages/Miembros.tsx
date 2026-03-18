@@ -72,6 +72,10 @@ export default function Miembros() {
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<Member | null>(null);
   const [view, setView] = useState<"gallery" | "table">("gallery");
+  const [formNombre, setFormNombre] = useState("");
+  const [formRol, setFormRol] = useState("");
+  const [formPlan, setFormPlan] = useState("");
+  const [formEmail, setFormEmail] = useState("");
   const filtered = members.filter(
     (m) =>
       m.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -169,34 +173,46 @@ export default function Miembros() {
               <div className="space-y-8">
                 <div className="space-y-3">
                   <Label className="text-[10px] font-mono tracking-wider text-muted-foreground">IDENTIFICACIÓN PRINCIPAL</Label>
-                  <Input className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-display text-2xl h-14" placeholder="Nombre completo" />
+                  <Input value={formNombre} onChange={(e) => setFormNombre(e.target.value)} className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-display text-2xl h-14" placeholder="Nombre completo" />
                 </div>
                 <div className="space-y-3">
                   <Label className="text-[10px] font-mono tracking-wider text-muted-foreground">ROL / DISCIPLINA</Label>
-                  <Input className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-mono text-sm h-12" placeholder="Ej. Productor / Vocalista" />
+                  <Input value={formRol} onChange={(e) => setFormRol(e.target.value)} className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-mono text-sm h-12" placeholder="Ej. Productor / Vocalista" />
                 </div>
                 <div className="space-y-3">
                   <Label className="text-[10px] font-mono tracking-wider text-muted-foreground">PLAN ASIGNADO</Label>
-                  <Input className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-mono text-sm h-12" placeholder="Ej. VIP 001" />
+                  <Input value={formPlan} onChange={(e) => setFormPlan(e.target.value)} className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-mono text-sm h-12" placeholder="Ej. VIP 001" />
                 </div>
                 <div className="space-y-3">
                   <Label className="text-[10px] font-mono tracking-wider text-muted-foreground">CORREO ELECTRÓNICO</Label>
-                  <Input type="email" className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-mono text-sm h-12" placeholder="usuario@dominio.com" />
+                  <Input type="email" value={formEmail} onChange={(e) => setFormEmail(e.target.value)} className="rounded-none bg-transparent border-t-0 border-r-0 border-l-0 border-b-2 border-border focus-visible:border-foreground focus-visible:ring-0 px-0 font-mono text-sm h-12" placeholder="usuario@dominio.com" />
                 </div>
                 <Button onClick={() => {
+                  if (!formNombre.trim() || !formEmail.trim()) {
+                    import('sonner').then(({ toast }) => {
+                      toast.error("CAMPOS REQUERIDOS", {
+                        description: "Nombre y correo electrónico son obligatorios.",
+                      });
+                    });
+                    return;
+                  }
                   setMembers(prev => [{
                     id: Date.now().toString(),
-                    name: "Nuevo Miembro",
-                    artistProfile: "Pendiente",
+                    name: formNombre.trim(),
+                    artistProfile: formRol.trim() || "Pendiente",
                     status: "activo",
-                    plan: "VIP 001",
+                    plan: (formPlan.trim() as PlanType) || "VIP 001",
                     joinDate: new Date().toISOString().split('T')[0],
                     hoursUsed: 0,
-                    email: "mail@ejemplo.com",
+                    email: formEmail.trim(),
                     phone: "+52 00 0000 0000",
                     img: member01,
                     spec: "NUEVO"
                   }, ...prev]);
+                  setFormNombre("");
+                  setFormRol("");
+                  setFormPlan("");
+                  setFormEmail("");
                   import('sonner').then(({ toast }) => {
                     toast.success("MIEMBRO REGISTRADO", {
                       description: "El expediente se ha añadido al archivo.",

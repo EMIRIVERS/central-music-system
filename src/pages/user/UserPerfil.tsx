@@ -26,12 +26,14 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
+import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { EtherealShadow } from "@/components/ui/etheral-shadow";
 
 // REFINED: Member Hero (Focus on Studio Usage)
-const MemberHero = () => (
+const MemberHero = ({ displayName }: { displayName: string }) => (
   <section className="relative h-[85vh] flex flex-col justify-end p-8 lg:p-24 overflow-hidden border-b-4 border-border">
     {/* Cinematic Background */}
     <div className="absolute inset-0 z-0 overflow-hidden">
@@ -68,7 +70,7 @@ const MemberHero = () => (
            <span className="text-[13px] font-mono text-accent font-black tracking-[0.6em] uppercase italic">ESTUDIO_VERIFICADO_LEVEL_042</span>
         </div>
         <h1 className="text-[clamp(5rem,15vw,12rem)] font-display font-black tracking-tighter leading-[0.7] italic uppercase text-foreground">
-           OCTAVIO <br /> <span className="text-outline-foreground text-transparent stroke-foreground stroke-2">CUADRAS</span>
+           {displayName}
         </h1>
       </motion.div>
 
@@ -108,6 +110,8 @@ const MemberHero = () => (
 );
 
 export default function UserPerfil() {
+  const { displayName } = useCurrentUser();
+  const { signOut } = useAuth();
   const [activeTab, setActiveTab] = useState("TODAS");
   const navigate = useNavigate();
 
@@ -128,7 +132,7 @@ export default function UserPerfil() {
         />
       </div>
       
-      <MemberHero />
+      <MemberHero displayName={displayName} />
 
       <main className="max-w-[1700px] mx-auto p-6 lg:p-24 space-y-40 py-40 relative z-10">
         
@@ -144,7 +148,7 @@ export default function UserPerfil() {
                    <Activity className="h-5 w-5" /> MIEMBRO_ESTUDIO_VH
                 </div>
                 <h2 className="text-7xl lg:text-[10rem] font-display font-black tracking-[calc(-0.06em)] uppercase italic leading-[0.8]">
-                   OCTAVIO <br /> CUADRAS
+                   {displayName}
                 </h2>
               </div>
               <div className="space-y-12 max-w-2xl">
@@ -153,7 +157,7 @@ export default function UserPerfil() {
                  </p>
                  <div className="h-px w-40 bg-accent/40" />
                  <p className="text-[13px] font-mono text-muted-foreground uppercase leading-loose tracking-[0.15em] opacity-60">
-                    Como parte de la comunidad creativa de VH, Octavio utiliza los espacios para prototipar ideas que desafían los estándares convencionales. Su flujo de trabajo integra hardware analógico con técnicas de procesamiento digital avanzado.
+                    Como parte de la comunidad creativa de VH, {displayName} utiliza los espacios para prototipar ideas que desafían los estándares convencionales. Su flujo de trabajo integra hardware analógico con técnicas de procesamiento digital avanzado.
                  </p>
               </div>
            </div>
@@ -166,10 +170,10 @@ export default function UserPerfil() {
                   <p className="text-[12px] font-mono text-muted-foreground uppercase tracking-[0.5em] italic font-black border-b border-border pb-6">CANALES_MIEMBRO</p>
                  <div className="grid grid-cols-1 gap-6">
                     {[
-                      { name: "INSTAGRAM", handle: "@octaviocuadras", icon: Instagram, stats: "2.4M" },
-                      { name: "YOUTUBE", handle: "/octaviocuadras", icon: Youtube, stats: "1.8M" },
-                      { name: "SPOTIFY", handle: "Octavio Cuadras", icon: Music, stats: "12M ML" },
-                      { name: "TIKTOK", handle: "@octaviocuadras", icon: Activity, stats: "5.1M" }
+                      { name: "INSTAGRAM", handle: `@${displayName.toLowerCase().replace(/\s+/g, "")}`, icon: Instagram, stats: "2.4M" },
+                      { name: "YOUTUBE", handle: `/${displayName.toLowerCase().replace(/\s+/g, "")}`, icon: Youtube, stats: "1.8M" },
+                      { name: "SPOTIFY", handle: displayName, icon: Music, stats: "12M ML" },
+                      { name: "TIKTOK", handle: `@${displayName.toLowerCase().replace(/\s+/g, "")}`, icon: Activity, stats: "5.1M" }
                     ].map((app) => (
                       <button key={app.name} className="flex items-center justify-between p-8 border border-border bg-background hover:border-accent hover:bg-foreground hover:text-background transition-all group/btn relative overflow-hidden">
                          <div className="flex items-center gap-8 relative z-10">
@@ -323,7 +327,7 @@ export default function UserPerfil() {
             </div>
             <div className="pt-20 border-t-2 border-background/10 flex flex-col sm:flex-row justify-between items-center gap-12">
                <p className="text-[11px] font-mono text-background/20 uppercase tracking-[0.5em] italic font-bold"> VH_MEMBER_ID_A42_VH_INTL // 2026</p>
-               <Button variant="outline" className="h-16 rounded-none border-2 border-background/20 text-background hover:bg-background hover:text-foreground font-mono text-[11px] tracking-[0.5em] font-black uppercase px-10 transition-all" onClick={() => navigate('/login')}>CERRAR_SESIÓN</Button>
+               <Button variant="outline" className="h-16 rounded-none border-2 border-background/20 text-background hover:bg-background hover:text-foreground font-mono text-[11px] tracking-[0.5em] font-black uppercase px-10 transition-all" onClick={signOut}>CERRAR_SESIÓN</Button>
             </div>
          </div>
       </footer>
