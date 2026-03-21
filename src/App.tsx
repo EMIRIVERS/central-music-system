@@ -46,7 +46,7 @@ const App = () => (
             <Route path="/kiosk" element={<StudioKiosk />} />
             <Route path="/kiosk-preview" element={<KioskPreview />} />
 
-            <Route element={<ProtectedRoute />}>
+            {/* <Route element={<ProtectedRoute />}> */}
             <Route element={<AppLayout />}>
               <Route path="/" element={<Dashboard />} />
               <Route path="/miembros" element={<Miembros />} />
@@ -69,7 +69,7 @@ const App = () => (
               <Route path="/user/vault" element={<UserVault />} />
               <Route path="/user/perfil" element={<UserPerfil />} />
             </Route>
-            </Route>
+            {/* </Route> */}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

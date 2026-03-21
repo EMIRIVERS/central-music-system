@@ -3,9 +3,9 @@
   "configurations": [
     {
       "name": "visual-harmony-manager",
-      "runtimeExecutable": "bun",
-      "runtimeArgs": ["run", "dev"],
-      "port": 8080
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "npm run dev -- --port 5173 --strictPort"],
+      "port": 5173
     }
   ]
 }

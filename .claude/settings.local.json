@@ -15,7 +15,31 @@
       "Bash(npx tsc:*)",
       "Bash(npx vitest:*)",
       "Bash(git -C /c/Users/emiri/visual-harmony-manager add src/pages/user/UserPagos.tsx)",
-      "Bash(git -C:*)"
+      "Bash(git -C:*)",
+      "Bash(ls -la /c/Users/emiri/visual-harmony-manager/dist/assets/*.js)",
+      "Bash(npm install:*)",
+      "Bash(npx cap:*)",
+      "Bash(git push:*)",
+      "Bash(vercel:*)",
+      "Bash(grep -n \"throw\\\\|TODO\\\\|FIXME\\\\|not implemented\" /c/Users/emiri/visual-harmony-manager/src/lib/*.ts)",
+      "Bash(grep -E '\\\\.\\(tsx|ts\\)$')",
+      "Bash(grep:*)",
+      "Bash(xargs -I {} basename {})",
+      "Bash(for branch:*)",
+      "Bash(do)",
+      "Bash(echo \"=== $branch ===\")",
+      "Bash(git diff:*)",
+      "Bash(done)",
+      "Bash(for wt:*)",
+      "Bash(path=\"/c/Users/emiri/visual-harmony-manager/.claude/worktrees/$wt\")",
+      "Bash(echo \"=== $wt ===\")",
+      "Bash(do path=/c/Users/emiri/visual-harmony-manager/.claude/worktrees/$wt echo '=== $wt ===' git -C $path log --oneline)",
+      "Bash(where npm:*)",
+      "Bash(where node:*)",
+      "Bash(where npx:*)",
+      "Bash(netstat -ano)",
+      "Bash(tasklist /FI 'PID eq 51860')",
+      "Bash(tasklist)"
     ]
   }
 }
